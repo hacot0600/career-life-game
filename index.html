@@ -3,92 +3,151 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>職業人生ゲーム｜ゲームで地元企業を知る</title>
-  <meta name="description" content="サイコロをふって職業カードを集めよう。子どもたちが楽しみながら地元企業と仕事を知る、職業体験イベント「職業人生ゲーム」の公式サイトです。">
+  <title>職業人生ゲーム｜あそんで みつける しょうらいの おしごと</title>
+  <meta name="description" content="サイコロをふって職業カードを集める、子ども向けの職業体験すごろく「職業人生ゲーム」の公式サイトです。ミニ版のデモで遊べるほか、出店スケジュールを掲載しています。">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game.css">
 </head>
 <body class="home">
   <header id="site-header" class="site-header"></header>
 
   <main>
-    <!-- メインビジュアル：画面いっぱいの画像に一言。写真を増やすときは .hero-slide を追加すると自動でスライドする -->
-    <section class="hero">
-      <div class="hero-slide is-active" style="background-image:url(images/hero-cards.jpg)"></div>
+    <!-- メインビジュアル：横長の画面では --bg-wide、スマホのような縦長の画面では --bg-tall の画像を出す。
+         写真を増やすときは .hero-slide を追加すると自動でスライドする -->
+    <section class="hero" id="hero">
+      <div class="hero-slide is-active" style="--bg-wide:url(images/hero-banner.jpg);--bg-tall:url(images/hero-banner-tall.jpg)"></div>
       <div class="hero-content">
-        <h1 class="hero-copy">ゲームで地元企業を知る</h1>
+        <h1 class="hero-copy">職業人生ゲーム</h1>
+        <p class="hero-sub">あそんで みつける しょうらいの おしごと</p>
+        <a class="btn hero-schedule" href="#schedule">出店スケジュール</a>
       </div>
-      <a class="hero-scroll" href="#intro">SCROLL</a>
     </section>
 
-    <section class="section section-alt intro" id="intro">
+    <section class="section intro" id="intro">
       <div class="container intro-inner">
         <div class="intro-text">
-          <h2 class="intro-title">職業人生ゲームとは</h2>
+          <h2 class="intro-title">職業人生ゲームについて</h2>
           <p class="intro-lead">サイコロをふって職業カードを集める<br class="pc-only">子ども向けの職業体験すごろくです。</p>
-          <p>遊びながらたくさんの仕事と地元で活躍する企業に出会えます。<br>親子で一緒に「働くってどういうこと？」を考えるきっかけをつくります。</p>
+          <p>将来の夢やなりたい職業がまだはっきりしない子どもたちが増えています。学校の職業体験で触れられる仕事は限られていて、親や身近な大人の仕事以外を知る機会はなかなかありません。</p>
+          <p>そこで、遊びながらたくさんの仕事と地元の企業に出会えるすごろくをつくりました。職業カードの裏には、その仕事をしている地元の企業が載っています。</p>
+          <ul class="purpose-list intro-purpose">
+            <li><strong>働くことの楽しさを伝える</strong>「働くこと・生きること」の意義と楽しさを体験を通して伝えます。</li>
+            <li><strong>いろいろな仕事を知る</strong>普段身近ではない仕事や業界に触れます。</li>
+            <li><strong>地元企業の魅力を発見する</strong>地域で活躍する企業を知り、地元への愛着を深めます。</li>
+            <li><strong>親子で将来を考える</strong>遊び終わったら、親子で「どのカードが気になった？」と話してみてください。</li>
+          </ul>
           <dl class="intro-facts">
             <div><dt>対象</dt><dd>小学生と保護者</dd></div>
             <div><dt>プレイ時間</dt><dd>15〜30分</dd></div>
-            <div><dt>職業カード</dt><dd>多数種類</dd></div>
+            <div><dt>職業カード</dt><dd>運送や電気工事など</dd></div>
           </dl>
-          <a class="btn" href="about.html">くわしく見る</a>
-        </div>
-        <ul class="intro-squares">
-          <li><span class="sq sq-red" aria-hidden="true"></span><strong>カードマス</strong>職業カードを1枚引く</li>
-          <li><span class="sq sq-gold" aria-hidden="true"></span><strong>スペシャルマス</strong>職業カードを2枚引く</li>
-          <li><span class="sq sq-green" aria-hidden="true"></span><strong>おしごとマス</strong>カードが一致したら1pt</li>
-          <li><span class="sq sq-blue" aria-hidden="true"></span><strong>クイズマス</strong>正解したら1pt</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section org" id="organizer">
-      <div class="container org-inner">
-        <div class="org-logo">
-          <img src="images/aportar-logo.png" alt="AporTar" width="339" height="187">
-        </div>
-        <div class="org-text">
-          <h2 class="org-title">主催団体</h2>
-          <p class="org-name">AporTar</p>
-          <p class="org-sub">Regional contribution → Broad society</p>
-          <p>職業人生ゲームを企画・運営している団体です。<span class="placeholder-note">紹介文は仮です</span></p>
-          <a class="btn btn-outline" href="organizer.html">主催団体について</a>
+          <p class="intro-links">
+            <a class="btn" href="sponsors.html">おしごと一覧を見る</a>
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="supporter">
-      <div class="container org-inner org-reverse">
-        <div class="org-text">
-          <h2 class="org-title">賛助企業</h2>
-          <p class="org-name">MTK</p>
-          <p>職業人生ゲームの活動を支えてくださっている企業です。<span class="placeholder-note">紹介文は仮です</span></p>
-          <a class="btn btn-outline" href="support.html">賛助企業について</a>
+    <!-- デモ：game.js / game-data.js / game.css。data-mode="demo" でひとり用の短い盤面になる -->
+    <section class="section section-alt demo" id="demo">
+      <div class="container mg-root" id="mg-root" data-mode="demo">
+        <h2 class="section-title">まずは あそんでみよう</h2>
+        <p class="section-lead">1〜2分で遊べる、ミニ版の職業人生ゲームです。</p>
+
+        <div id="mg-setup" class="mg-screen mg-panel demo-start">
+          <form id="mg-setup-form">
+            <p>サイコロをふって すすもう。<br>カードを あつめて、クイズや おしごとマスで ポイントを ためよう！</p>
+            <button type="submit" class="btn mg-btn-big">あそんでみる</button>
+          </form>
         </div>
-        <div class="org-logo org-logo-alt">
-          <!-- MTKのロゴが届いたら <img src="images/mtk-logo.png" alt="MTK"> に差し替える -->
-          <span class="org-logo-placeholder">MTK</span>
+
+        <div id="mg-game" class="mg-screen" hidden>
+          <div class="mg-turn-bar mg-panel">
+            <div>
+              <span id="mg-turn-token" class="mg-token-dot"></span>
+              <strong id="mg-turn-name"></strong> の ばん
+            </div>
+            <div class="mg-dice-area">
+              <div id="mg-dice" class="mg-dice" aria-live="polite">🎲</div>
+              <button id="mg-roll-btn" class="btn">サイコロを ふる</button>
+            </div>
+          </div>
+          <div id="mg-board" class="mg-board" aria-label="ゲームばん"></div>
+          <div id="mg-scoreboard" class="mg-scoreboard"></div>
+        </div>
+
+        <div id="mg-result" class="mg-screen mg-panel" hidden>
+          <h3>ゴール！</h3>
+          <ol id="mg-ranking" class="mg-ranking"></ol>
+          <div id="mg-companies-panel" class="mg-companies-panel">
+            <h3>あつめた カードの かいしゃ</h3>
+            <p class="mg-muted">カードの うらには、その しごとを している 地元の会社が のっています。</p>
+            <ul id="mg-companies" class="mg-companies"></ul>
+            <a class="btn btn-outline" href="sponsors.html">おしごと一覧を見る</a>
+          </div>
+          <p class="mg-closing">きになる おしごとは あったかな？<br>イベントでは、ほんものの ボードで あそべるよ！</p>
+          <button id="mg-again-btn" class="btn mg-btn-big">もういちど あそぶ</button>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- 今後のスケジュール：予定は .schedule-item を足す。data-date は日にちが決まっていなければ "2027-05" のように月まで。
+         月ごとに表示し、矢印で予定のある月だけを行き来する。過ぎた予定は「終了」になる -->
+    <section class="section" id="schedule">
       <div class="container">
-        <h2 class="section-title">ニュース</h2>
-        <p class="section-lead">Instagramで最新の活動をお知らせしています。</p>
-        <!-- Instagramの埋め込みコードが決まったらここに差し替える -->
-        <div class="news-grid">
-          <div class="news-item">Instagramの最新投稿<br>（準備中）</div>
-          <div class="news-item">Instagramの最新投稿<br>（準備中）</div>
-          <div class="news-item">Instagramの最新投稿<br>（準備中）</div>
-          <div class="news-item">Instagramの最新投稿<br>（準備中）</div>
+        <h2 class="section-title">今後のスケジュール</h2>
+        <div class="schedule-nav" hidden>
+          <button type="button" class="schedule-arrow" data-step="-1" aria-label="前の月">←</button>
+          <span class="schedule-month" aria-live="polite"></span>
+          <button type="button" class="schedule-arrow" data-step="1" aria-label="次の月">→</button>
         </div>
-        <p class="center"><a class="btn btn-outline" href="contact.html">協賛・お問い合わせはこちら</a></p>
+        <ul class="schedule">
+          <li class="schedule-item" data-date="2026-09-27">
+            <div class="schedule-when"><span class="schedule-md"></span><span class="schedule-dow"></span></div>
+            <div class="schedule-body">
+              <h3 class="schedule-name">めぐりえフェス</h3>
+              <p class="schedule-place">会場：安満遺跡公園</p>
+            </div>
+          </li>
+          <li class="schedule-item" data-date="2026-10-17" data-end="2026-10-18">
+            <div class="schedule-when"><span class="schedule-md"></span><span class="schedule-dow"></span></div>
+            <div class="schedule-body">
+              <h3 class="schedule-name">食の文化祭 〜高槻ジャズとグルメフェア〜</h3>
+              <p class="schedule-place">10:00〜17:00 ／ 会場：高槻城公園</p>
+            </div>
+          </li>
+          <li class="schedule-item" data-date="2026-11-22">
+            <div class="schedule-when"><span class="schedule-md"></span><span class="schedule-dow"></span></div>
+            <div class="schedule-body">
+              <h3 class="schedule-name">古墳フェス はにコット</h3>
+              <p class="schedule-place">10:00〜16:00 ／ 会場：今城塚古墳公園（内堤）</p>
+            </div>
+          </li>
+          <li class="schedule-item" data-date="2027-05">
+            <div class="schedule-when"><span class="schedule-md"></span><span class="schedule-dow"></span></div>
+            <div class="schedule-body">
+              <h3 class="schedule-name">吹田産業フェア</h3>
+              <p class="schedule-place">会場：調整中<span class="placeholder-note">仮</span></p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
 
+  <!-- デモのカードやクイズを表示するダイアログ -->
+  <div id="mg-modal" class="mg-modal" hidden>
+    <div class="mg-modal-box" role="dialog" aria-modal="true" aria-labelledby="mg-modal-title">
+      <p id="mg-modal-kind" class="mg-modal-kind"></p>
+      <h2 id="mg-modal-title"></h2>
+      <div id="mg-modal-body"></div>
+      <div id="mg-modal-actions" class="mg-modal-actions"></div>
+    </div>
+  </div>
+
   <footer id="site-footer" class="site-footer"></footer>
   <script src="script.js"></script>
+  <script src="game-data.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>

@@ -1357,6 +1357,15 @@ h3 {
   z-index: 1;
 }
 
+/* トップのタイトルとサブタイトルの大きさ（はぜさんがプレビューで調整した値） */
+.home .hero-copy {
+  font-size: clamp(2.74rem, 8.9vw, 6.03rem);
+}
+
+.home .hero-sub {
+  font-size: clamp(0.84rem, 2.69vw, 1.34rem);
+}
+
 .home .hero-schedule {
   position: absolute;
   z-index: 1;

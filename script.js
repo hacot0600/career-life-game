@@ -12,7 +12,7 @@ const NAV_ITEMS = [
 // Instagram のURLが決まったらここを書き換える
 const INSTAGRAM = {
   game: "#",
-  aportar: "#",
+  aportar: "https://www.instagram.com/aportar10626/",
 };
 
 function currentPage() {
@@ -66,9 +66,9 @@ function renderFooter() {
         <p class="footer-logo">🎲 職業人生ゲーム</p>
         <p>あそんで みつける しょうらいの おしごと。子ども向けの職業体験すごろくです。</p>
         <div class="sns">
-          <a href="${INSTAGRAM.game}" class="sns-link" target="_blank" rel="noopener">
+          ${INSTAGRAM.game === "#" ? "" : `<a href="${INSTAGRAM.game}" class="sns-link" target="_blank" rel="noopener">
             <span class="sns-icon" aria-hidden="true">IG</span>職業人生ゲームのInstagram
-          </a>
+          </a>`}
           <a href="${INSTAGRAM.aportar}" class="sns-link" target="_blank" rel="noopener">
             <span class="sns-icon" aria-hidden="true">IG</span>AporTarのInstagram
           </a>

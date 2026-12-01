@@ -402,3 +402,89 @@
 @media (prefers-reduced-motion: reduce) {
   .mv-card, .mv-track, .logo-track { animation: none; }
 }
+
+/* ---------- 見直しで追加 ---------- */
+.mv-card figcaption { font-size: 14px; }
+.mv-photo {
+  position: absolute;
+  z-index: 3;
+  left: -4%;
+  bottom: -6%;
+  width: 30%;
+  margin: 0;
+  background: #fff;
+  padding: 6px 6px 8px;
+  border-radius: 10px;
+  transform: rotate(-4deg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+.mv-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.mv-photo figcaption {
+  font-family: var(--round);
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.jobs { background: var(--board); }
+.jobs-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.jobs-grid li {
+  background: #fff;
+  border-radius: 14px;
+  padding: 6px 6px 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+.jobs-grid img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 9px; }
+.jobs-grid span { display: block; margin-top: 6px; font-family: var(--round); font-weight: 800; }
+.center { text-align: center; }
+
+.how-org { margin-top: 12px !important; font-size: 0.92rem; color: var(--muted); }
+
+.closing {
+  background: var(--sq-red);
+  color: #fff;
+  text-align: center;
+  padding: 64px 0;
+}
+.closing-lead { margin: 0; font-family: var(--round); font-weight: 800; font-size: 1.2rem; }
+.closing-title { margin: 4px 0 10px; font-size: clamp(26px, 4.4vw, 44px); font-weight: 800; }
+.closing-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+.closing .btn-outline { background: #fff; color: var(--sq-red); border-color: #fff; }
+
+@media (max-width: 900px) {
+  .jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-aspect-ratio: 4/5), (max-width: 600px) {
+  .mv-photo { width: 34%; left: 33%; bottom: -10%; }
+  .mv-cards { margin-bottom: 40px; }
+}
+
+/* デモ：背景の盤面画像（Canvaの透かし入り）をやめて、無地にする */
+.home .demo { background: var(--cream); }
+.c-blue { left: 22%; }
+.mv-photo { left: -8%; bottom: -14%; width: 27%; }
+@media (max-aspect-ratio: 4/5), (max-width: 600px) {
+  .c-blue { left: 4%; }
+  .mv-photo { left: -2%; bottom: -12%; width: 30%; }
+  .mv-photo figcaption { font-size: 10px; }
+}
+@media (max-width: 600px) {
+  /* 遊び方はスマホでも2列にして、縦に長くなりすぎないようにする */
+  .how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
+  .how-step { padding: 22px 10px 14px; border-radius: 18px; }
+  .how-icon { width: 60px; height: 60px; border-radius: 16px; }
+  .how-icon svg { width: 38px; height: 38px; }
+  .how-step h3 { font-size: 1rem; }
+  .how-step p { font-size: 0.85rem; }
+}
+@media (max-width: 900px) { .how-facts { grid-template-columns: 1fr; } }

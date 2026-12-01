@@ -4,7 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>職業人生ゲーム｜あそんで みつける しょうらいの おしごと</title>
-  <meta name="description" content="サイコロをふって職業カードを集める、子ども向けの職業体験すごろく「職業人生ゲーム」の公式サイトです。ミニ版のデモで遊べるほか、出店スケジュールを掲載しています。">
+  <meta name="description" content="サイコロをふって職業カードを集める、子ども向けの職業体験すごろく「職業人生ゲーム」の公式サイトです。ミニ版のデモで遊べるほか、2027年5月の吹田産業フェアなど出店スケジュールを掲載しています。">
+  <meta property="og:title" content="職業人生ゲーム｜あそんで みつける しょうらいの おしごと">
+  <meta property="og:description" content="サイコロをふって、地元のおしごとに出会う。親子であそべる職業体験すごろくです。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hacot0600.github.io/career-life-game/">
+  <meta property="og:image" content="https://hacot0600.github.io/career-life-game/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -31,6 +37,7 @@
         <figure class="mv-card c-green"><img src="images/jobs/denki.jpg" alt=""><figcaption>電気屋</figcaption></figure>
         <figure class="mv-card c-blue"><img src="images/jobs/unso.jpg" alt=""><figcaption>運送業</figcaption></figure>
         <figure class="mv-card c-gold"><img src="images/jobs/seiniku.jpg" alt=""><figcaption>精肉屋</figcaption></figure>
+        <figure class="mv-photo"><img src="images/event/event-5.jpg" alt=""><figcaption>イベント会場で<br>ほんものの盤面であそべる！</figcaption></figure>
       </div>
       <div class="mv-strip" aria-hidden="true"><div class="mv-track" id="mv-track"></div></div>
     </section>
@@ -71,12 +78,32 @@
           <div>
             <h3>なぜ、このゲームをつくったの？</h3>
             <p>学校の職業体験で触れられる仕事は限られていて、親や身近な大人の仕事以外を知る機会はなかなかありません。遊びながらたくさんの仕事と地元の企業に出会い、「どのカードが気になった？」と親子で話すきっかけにしてほしいと考えています。</p>
+            <p class="how-org">企画・運営：<a href="organizer.html">AporTar</a>（高槻市・吹田市で地域のイベントを手伝っているボランティア団体）</p>
           </div>
           <dl class="how-facts">
             <div><dt>対象</dt><dd>小学生と保護者</dd></div>
-            <div><dt>プレイ時間</dt><dd>15〜30分</dd></div>
           </dl>
         </div>
+      </div>
+    </section>
+
+    <!-- 出会えるおしごと：カードのイラストと業種。全部はおしごと一覧へ -->
+    <section class="section jobs" id="jobs">
+      <div class="container">
+        <p class="kicker">出会えるおしごと</p>
+        <h2 class="section-title">どんなおしごとに 出会えるかな？</h2>
+        <p class="section-lead">カードには、高槻の会社のほんもののおしごとが描かれています。</p>
+        <ul class="jobs-grid">
+          <li><img src="images/jobs/insatsu.jpg" alt="" loading="lazy" width="380" height="285"><span>印刷会社</span></li>
+          <li><img src="images/jobs/ringyo.jpg" alt="" loading="lazy" width="380" height="285"><span>林業・木材加工</span></li>
+          <li><img src="images/jobs/zoen.jpg" alt="" loading="lazy" width="380" height="285"><span>造園業</span></li>
+          <li><img src="images/jobs/seiso.jpg" alt="" loading="lazy" width="380" height="285"><span>清掃会社</span></li>
+          <li><img src="images/jobs/fukushi.jpg" alt="" loading="lazy" width="380" height="285"><span>福祉</span></li>
+          <li><img src="images/jobs/gyoseishoshi.jpg" alt="" loading="lazy" width="380" height="285"><span>行政書士</span></li>
+          <li><img src="images/jobs/byoin.jpg" alt="" loading="lazy" width="380" height="285"><span>病院</span></li>
+          <li><img src="images/jobs/furugi.jpg" alt="" loading="lazy" width="380" height="285"><span>古着屋</span></li>
+        </ul>
+        <p class="center"><a class="btn" href="sponsors.html">16種類ぜんぶ見る</a></p>
       </div>
     </section>
 
@@ -130,7 +157,7 @@
         <ul class="stats-list">
           <li class="stat sq-red"><span class="stat-label">出会える おしごと</span><span class="stat-num">16<small>種類</small></span></li>
           <li class="stat sq-green"><span class="stat-label">出店したイベント</span><span class="stat-num">3<small>回</small></span></li>
-          <li class="stat sq-blue"><span class="stat-label">つぎの出店</span><span class="stat-num stat-text">吹田</span></li>
+          <li class="stat sq-blue"><span class="stat-label">1回のプレイ</span><span class="stat-num">15<small>〜30分</small></span></li>
         </ul>
       </div>
     </section>
@@ -170,7 +197,7 @@
       </div>
       <div class="container partners-foot">
         <a class="btn" href="sponsors.html">おしごと一覧を見る</a>
-        <p class="partners-wanted"><strong>吹田産業フェアの協賛企業を募集しています。</strong><a href="contact.html">お問い合わせはこちら</a></p>
+        <p class="partners-wanted"><strong>吹田産業フェアの協賛企業を募集しています。</strong>御社のおしごとが職業カードになり、カードのうらとこのサイトに会社名・ロゴが載ります。<br><a href="contact.html">お問い合わせはこちら</a></p>
       </div>
     </section>
 
@@ -244,6 +271,18 @@
           <details><summary>予約は必要ですか？</summary><p>イベントごとに異なります。最新情報はInstagramでお知らせします。</p></details>
           <details><summary>企業として協賛するにはどうすればいいですか？</summary><p><a href="contact.html">お問い合わせ</a>のページからご連絡ください。</p></details>
         </div>
+      </div>
+    </section>
+    <!-- しめくくり：つぎの出店とInstagram -->
+    <section class="closing" id="closing">
+      <div class="container">
+        <p class="closing-lead">2027年5月</p>
+        <h2 class="closing-title">吹田産業フェアで 会いましょう！</h2>
+        <p>日時や会場が決まったら、Instagramでお知らせします。</p>
+        <p class="closing-btns">
+          <a class="btn closing-btn" href="#schedule">スケジュールを見る</a>
+          <a class="btn btn-outline closing-btn" href="https://www.instagram.com/aportar10626/" target="_blank" rel="noopener">Instagramをフォロー</a>
+        </p>
       </div>
     </section>
   </main>

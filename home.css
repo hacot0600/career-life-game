@@ -488,3 +488,89 @@
   .how-step p { font-size: 0.85rem; }
 }
 @media (max-width: 900px) { .how-facts { grid-template-columns: 1fr; } }
+
+/* ---------- 盤面のキャラクター・アイコンで彩る（images/board/） ---------- */
+.bubble {
+  position: relative;
+  display: inline-block;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 6px 12px;
+  font-family: var(--round);
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+.mv-haniwa {
+  position: absolute;
+  right: 0;
+  bottom: -10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  flex-direction: row-reverse;
+}
+.mv-haniwa img { width: 74px; height: auto; animation: wiggle 3s ease-in-out infinite; transform-origin: bottom center; }
+.mv-haniwa .bubble::after {
+  content: "";
+  position: absolute;
+  right: -11px;
+  top: 14px;
+  border: 7px solid transparent;
+  border-left: 9px solid var(--ink);
+}
+@keyframes wiggle { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+.how .container { position: relative; }
+.deco { position: absolute; pointer-events: none; }
+.deco-flag { width: 86px; left: 0; top: -30px; transform: rotate(-8deg); }
+.deco-spark { width: 70px; right: 6%; top: -20px; }
+
+.jobs .container { position: relative; }
+.people {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(12px, 4vw, 48px);
+  margin-top: 28px;
+  margin-bottom: -72px;
+}
+.people img { height: 130px; width: auto; }
+.people img:nth-child(3) { height: 100px; }
+
+.flow-step { overflow: visible; }
+.flow-flag { position: absolute; width: 54px; top: -40px; right: 6px; }
+
+.faq-top .container { position: relative; }
+.faq-haniwa { display: flex; justify-content: center; align-items: flex-end; gap: 8px; margin-bottom: 6px; }
+.faq-haniwa img { width: 62px; animation: wiggle 3s ease-in-out infinite; transform-origin: bottom center; }
+.faq-haniwa .bubble::after {
+  content: "";
+  position: absolute;
+  right: -11px;
+  bottom: 10px;
+  border: 7px solid transparent;
+  border-left: 9px solid var(--ink);
+}
+
+.closing .container { position: relative; }
+.closing-flag { width: 90px; display: block; margin: 0 auto 6px; }
+
+@media (max-aspect-ratio: 4/5), (max-width: 600px) {
+  .mv-text { position: relative; }
+  .mv-haniwa { right: -2px; bottom: 30px; }
+  .mv-haniwa img { width: 54px; }
+  .mv-haniwa .bubble { font-size: 11px; padding: 4px 8px; }
+  .deco-flag { width: 56px; top: -40px; }
+  .deco-spark { width: 48px; top: -36px; }
+  .people img { height: 90px; }
+  .people img:nth-child(3) { height: 70px; }
+  .people { margin-bottom: -72px; }
+}
+@media (prefers-reduced-motion: reduce) { .mv-haniwa img, .faq-haniwa img { animation: none; } }
+@media (max-aspect-ratio: 4/5), (max-width: 600px) {
+  /* スマホではボタンに重ならないよう、はにわを「つぎの出店」の下に置く */
+  .mv-haniwa { position: static; justify-content: center; align-items: center; margin-top: 8px; }
+}

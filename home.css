@@ -757,3 +757,67 @@
 .how-icon.roll svg { animation: roll 0.7s ease-out; }
 @keyframes roll { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(270deg) scale(1.2); } 100% { transform: rotate(720deg) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .track, .track-pawn, .flip-inner { transition: none; } }
+
+/* ---------- おしごと図鑑：タイルを押すとカードが見られる ---------- */
+.jobs-grid li { padding: 0; }
+.job-tile {
+  display: block;
+  width: 100%;
+  padding: 6px 6px 10px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 14px;
+  transition: transform 0.2s;
+}
+.job-tile:hover { transform: translateY(-4px) rotate(-1deg); }
+.job-tile:focus-visible { outline: 3px solid var(--sq-blue); outline-offset: 2px; }
+@media (max-width: 600px) { .jobs-grid li:nth-child(n+9) { display: none; } }
+@media (max-width: 600px) { .jobs-grid.is-open li:nth-child(n+9) { display: block; } }
+.jobs-hint { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+.card-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(43, 33, 24, 0.7);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.card-modal[hidden] { display: none; }
+.card-modal-box { position: relative; display: grid; justify-items: center; gap: 16px; }
+.card-modal .flip { width: min(340px, 78vw, 52vh); }
+.card-modal-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+@media (min-width: 601px) { .jobs-more-wrap { display: none; } }
+
+/* 後半も色の面でリズムをつくる */
+.home .flow { background: var(--board); }
+.home .flow .flow-step { background: color-mix(in srgb, var(--c) 14%, #fff); }
+
+/* メニューボタンをサイトの色に */
+.home .menu-toggle { background: var(--ink); }
+.home .menu-toggle:hover { background: var(--sq-red); }
+
+/* スマホではカードの下に「うらがえす」ボタン */
+@media (max-width: 760px) {
+  .realcard-inner { display: flex; flex-direction: column; }
+  .realcard-text { display: contents; }
+  .realcard-text > * { width: 100%; }
+  .flip-btn { order: 2; width: auto !important; align-self: center; }
+  .realcard .flip { order: 1; }
+}

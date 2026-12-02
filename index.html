@@ -91,7 +91,7 @@
       </div>
     </section>
 
-    <!-- ほんものの職業カード：タップでうらがえる。画像は images/card-front.webp / card-back.jpg -->
+    <!-- ほんものの職業カード：タップでうらがえる。画像は images/cards/01-front.webp / card-back.jpg -->
     <section class="section realcard" id="card">
       <div class="container realcard-inner">
         <div class="realcard-text">
@@ -103,8 +103,8 @@
         </div>
         <div class="flip" id="flip" role="img" aria-label="職業カードの例（印刷会社 カンプリ）。おもてはおしごとのイラスト、うらは会社の紹介">
           <div class="flip-inner">
-            <img class="flip-face flip-front" src="images/card-front.webp" alt="" width="521" height="800" loading="lazy">
-            <img class="flip-face flip-back" src="images/card-back.webp" alt="" width="521" height="800" loading="lazy">
+            <img class="flip-face flip-front" src="images/cards/01-front.webp" alt="" width="521" height="800" loading="lazy">
+            <img class="flip-face flip-back" src="images/cards/01-back.webp" alt="" width="521" height="800" loading="lazy">
           </div>
         </div>
       </div>
@@ -116,17 +116,26 @@
         <p class="kicker">出会えるおしごと</p>
         <h2 class="section-title">どんなおしごとに 出会えるかな？</h2>
         <p class="section-lead">カードには、高槻の会社のほんもののおしごとが描かれています。</p>
-        <ul class="jobs-grid">
-          <li><img src="images/jobs/insatsu.webp" alt="" loading="lazy" width="380" height="285"><span>印刷会社</span></li>
-          <li><img src="images/jobs/ringyo.webp" alt="" loading="lazy" width="380" height="285"><span>林業・木材加工</span></li>
-          <li><img src="images/jobs/zoen.webp" alt="" loading="lazy" width="380" height="285"><span>造園業</span></li>
-          <li><img src="images/jobs/seiso.webp" alt="" loading="lazy" width="380" height="285"><span>清掃会社</span></li>
-          <li><img src="images/jobs/fukushi.webp" alt="" loading="lazy" width="380" height="285"><span>福祉</span></li>
-          <li><img src="images/jobs/gyoseishoshi.webp" alt="" loading="lazy" width="380" height="285"><span>行政書士</span></li>
-          <li><img src="images/jobs/byoin.webp" alt="" loading="lazy" width="380" height="285"><span>病院</span></li>
-          <li><img src="images/jobs/furugi.webp" alt="" loading="lazy" width="380" height="285"><span>古着屋</span></li>
+        <ul class="jobs-grid" id="jobs-grid">
+          <li><button type="button" class="job-tile" data-card="01" aria-label="印刷会社のカードを見る"><img src="images/jobs/insatsu.webp" alt="" loading="lazy" width="380" height="285"><span>印刷会社</span></button></li>
+          <li><button type="button" class="job-tile" data-card="02" aria-label="林業・木材加工のカードを見る"><img src="images/jobs/ringyo.webp" alt="" loading="lazy" width="380" height="285"><span>林業・木材加工</span></button></li>
+          <li><button type="button" class="job-tile" data-card="03" aria-label="造園業のカードを見る"><img src="images/jobs/zoen.webp" alt="" loading="lazy" width="380" height="285"><span>造園業</span></button></li>
+          <li><button type="button" class="job-tile" data-card="04" aria-label="清掃会社のカードを見る"><img src="images/jobs/seiso.webp" alt="" loading="lazy" width="380" height="285"><span>清掃会社</span></button></li>
+          <li><button type="button" class="job-tile" data-card="05" aria-label="福祉のカードを見る"><img src="images/jobs/fukushi.webp" alt="" loading="lazy" width="380" height="285"><span>福祉</span></button></li>
+          <li><button type="button" class="job-tile" data-card="06" aria-label="行政書士のカードを見る"><img src="images/jobs/gyoseishoshi.webp" alt="" loading="lazy" width="380" height="285"><span>行政書士</span></button></li>
+          <li><button type="button" class="job-tile" data-card="07" aria-label="病院のカードを見る"><img src="images/jobs/byoin.webp" alt="" loading="lazy" width="380" height="285"><span>病院</span></button></li>
+          <li><button type="button" class="job-tile" data-card="08" aria-label="古着屋のカードを見る"><img src="images/jobs/furugi.webp" alt="" loading="lazy" width="380" height="285"><span>古着屋</span></button></li>
+          <li><button type="button" class="job-tile" data-card="09" aria-label="不動産のカードを見る"><img src="images/jobs/fudosan.webp" alt="" loading="lazy" width="380" height="285"><span>不動産</span></button></li>
+          <li><button type="button" class="job-tile" data-card="10" aria-label="消防のカードを見る"><img src="images/jobs/shobo.webp" alt="" loading="lazy" width="380" height="285"><span>消防</span></button></li>
+          <li><button type="button" class="job-tile" data-card="11" aria-label="精肉屋・スーパーのカードを見る"><img src="images/jobs/seiniku.webp" alt="" loading="lazy" width="380" height="285"><span>精肉屋・スーパー</span></button></li>
+          <li><button type="button" class="job-tile" data-card="12" aria-label="電気屋のカードを見る"><img src="images/jobs/denki.webp" alt="" loading="lazy" width="380" height="285"><span>電気屋</span></button></li>
+          <li><button type="button" class="job-tile" data-card="13" aria-label="工務店のカードを見る"><img src="images/jobs/komuten.webp" alt="" loading="lazy" width="380" height="285"><span>工務店</span></button></li>
+          <li><button type="button" class="job-tile" data-card="14" aria-label="運送業のカードを見る"><img src="images/jobs/unso.webp" alt="" loading="lazy" width="380" height="285"><span>運送業</span></button></li>
+          <li><button type="button" class="job-tile" data-card="15" aria-label="自動車のカードを見る"><img src="images/jobs/jidosha.webp" alt="" loading="lazy" width="380" height="285"><span>自動車</span></button></li>
+          <li><button type="button" class="job-tile" data-card="16" aria-label="水道会社のカードを見る"><img src="images/jobs/suido.webp" alt="" loading="lazy" width="380" height="285"><span>水道会社</span></button></li>
         </ul>
-        <p class="center"><a class="btn" href="sponsors.html">16種類ぜんぶ見る</a></p>
+        <p class="center jobs-more-wrap"><button type="button" class="btn" id="jobs-more">16種類ぜんぶ見る</button></p>
+        <p class="center jobs-hint">絵をタップすると、ほんもののカードが見られます</p>
         <div class="people" aria-hidden="true">
           <img src="images/board/cleaner.webp" alt=""><img src="images/board/worker.webp" alt=""><img src="images/board/police.webp" alt=""><img src="images/board/doctor.webp" alt=""><img src="images/board/lawyer.webp" alt="">
         </div>
@@ -333,6 +342,20 @@
       <h2 id="mg-modal-title"></h2>
       <div id="mg-modal-body"></div>
       <div id="mg-modal-actions" class="mg-modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- おしごとカードを大きく見るダイアログ（home.js） -->
+  <div class="card-modal" id="card-modal" hidden>
+    <div class="card-modal-box" role="dialog" aria-modal="true" aria-label="職業カード">
+      <button type="button" class="card-modal-close" id="card-modal-close" aria-label="とじる">×</button>
+      <div class="flip" id="modal-flip">
+        <div class="flip-inner">
+          <img class="flip-face flip-front" id="modal-front" src="" alt="カードのおもて">
+          <img class="flip-face flip-back" id="modal-back" src="" alt="カードのうら">
+        </div>
+      </div>
+      <button type="button" class="btn" id="modal-flip-btn">うらがえす</button>
     </div>
   </div>
 

@@ -11,7 +11,7 @@
     if (el) el.innerHTML = html + html;
   }
   fill("mv-track", JOBS.map((n) => `<img src="images/jobs/${n}.webp" alt="">`).join(""));
-  fill("logo-track", LOGOS.map((n) => `<img src="images/sponsors/${n}.png" alt="" loading="lazy">`).join(""));
+  fill("logo-track", LOGOS.map((n) => `<img src="images/sponsors/${n}.webp" alt="" loading="lazy">`).join(""));
 
   const list = document.getElementById("scene-list");
   document.querySelectorAll(".scene-btn").forEach((btn) => {
@@ -149,6 +149,54 @@
       dice.classList.remove("roll");
       void dice.offsetWidth;
       dice.classList.add("roll");
+    });
+  }
+})();
+
+// ---------- おしごとの絵をタップすると、ほんもののカードを見られる ----------
+(function () {
+  const modal = document.getElementById("card-modal");
+  if (!modal) return;
+  const flip = document.getElementById("modal-flip");
+  const front = document.getElementById("modal-front");
+  const back = document.getElementById("modal-back");
+  const btn = document.getElementById("modal-flip-btn");
+  let opener = null;
+  const close = () => {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (opener) opener.focus();
+  };
+  document.querySelectorAll(".job-tile").forEach((tile) => {
+    tile.addEventListener("click", () => {
+      const n = tile.dataset.card;
+      opener = tile;
+      front.src = `images/cards/${n}-front.webp`;
+      back.src = `images/cards/${n}-back.webp`;
+      flip.classList.remove("is-flipped");
+      btn.textContent = "うらがえす";
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      btn.focus();
+    });
+  });
+  const toggle = () => {
+    const on = flip.classList.toggle("is-flipped");
+    btn.textContent = on ? "おもてに もどす" : "うらがえす";
+  };
+  btn.addEventListener("click", toggle);
+  flip.addEventListener("click", toggle);
+  document.getElementById("card-modal-close").addEventListener("click", close);
+  modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+
+  // スマホでは最初は8つだけ見せて、ボタンで全部ひらく
+  const grid = document.getElementById("jobs-grid");
+  const more = document.getElementById("jobs-more");
+  if (grid && more) {
+    more.addEventListener("click", () => {
+      grid.classList.add("is-open");
+      more.parentElement.hidden = true;
     });
   }
 })();

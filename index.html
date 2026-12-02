@@ -16,8 +16,19 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="game.css">
   <link rel="stylesheet" href="home.css">
+  <!-- オープニング：1回の訪問で1度だけ。動きを減らす設定の人には出さない -->
+  <script>try{if(!sessionStorage.getItem("op")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("op-run")}catch(e){}</script>
 </head>
 <body class="home">
+  <!-- オープニング：マスが並び、タイトルが1文字ずつ出て、幕が上がる（約3秒・タップで飛ばせる） -->
+  <div class="opening" id="opening" aria-hidden="true">
+    <div class="op-inner">
+      <div class="op-squares"><i class="sq-red"></i><i class="sq-gold"></i><i class="sq-green"></i><i class="sq-blue"></i><img src="images/board/haniwa.webp" alt=""></div>
+      <p class="op-title"><span>職</span><span>業</span><span>人</span><span>生</span><span>ゲ</span><span>ー</span><span>ム</span></p>
+      <p class="op-sub">あそんで みつける しょうらいの おしごと</p>
+    </div>
+    <button type="button" class="op-skip">スキップ</button>
+  </div>
   <header id="site-header" class="site-header"></header>
 
   <main>
@@ -29,23 +40,25 @@
         </ul>
         <h1 class="mv-title"><span>職業人生ゲーム</span></h1>
         <p class="mv-sub">サイコロをふって、<br><em>地元のおしごと</em>に出会う。<br>親子であそべる すごろくです。</p>
-        <a class="mv-cta" href="#demo">まずは あそんでみる</a>
+        <a class="mv-cta" href="#demo">まずは あそんでみる<span class="cta-dice" aria-hidden="true"><i></i><i></i><i></i></span></a>
         <div class="mv-haniwa" aria-hidden="true"><img src="images/board/haniwa.webp" alt=""><span class="bubble">いっしょに<br>あそぼう！</span></div>
         <p class="mv-next"><a href="#schedule"><span>つぎの出店</span>2027年5月　吹田産業フェア</a></p>
       </div>
       <img class="mv-path" src="images/board/path2.webp" alt="" aria-hidden="true">
-      <div class="mv-cards" aria-hidden="true">
-        <figure class="mv-card c-red"><img src="images/jobs/insatsu.webp" alt=""><figcaption>印刷会社</figcaption></figure>
-        <figure class="mv-card c-green"><img src="images/jobs/denki.webp" alt=""><figcaption>電気屋</figcaption></figure>
-        <figure class="mv-card c-blue"><img src="images/jobs/unso.webp" alt=""><figcaption>運送業</figcaption></figure>
-        <figure class="mv-card c-gold"><img src="images/jobs/seiniku.webp" alt=""><figcaption>精肉屋</figcaption></figure>
-        <figure class="mv-photo"><img src="images/event/event-5.webp" alt=""><figcaption>イベント会場で<br>ほんものの盤面であそべる！</figcaption></figure>
+      <div class="mv-cards">
+        <a class="round-badge" href="#schedule"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbschedule" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rbschedule">2027.5 吹田産業フェア ★ 出店決定 ★ 2027.5 吹田産業フェア ★ 出店決定 ★ </textPath></text></svg><span>吹田で<br><b>あそべる！</b></span></a>
+        <figure aria-hidden="true" class="mv-card c-red"><img src="images/jobs/insatsu.webp" alt=""><figcaption>印刷会社</figcaption></figure>
+        <figure aria-hidden="true" class="mv-card c-green"><img src="images/jobs/denki.webp" alt=""><figcaption>電気屋</figcaption></figure>
+        <figure aria-hidden="true" class="mv-card c-blue"><img src="images/jobs/unso.webp" alt=""><figcaption>運送業</figcaption></figure>
+        <figure aria-hidden="true" class="mv-card c-gold"><img src="images/jobs/seiniku.webp" alt=""><figcaption>精肉屋</figcaption></figure>
+        <figure aria-hidden="true" class="mv-photo"><img src="images/event/event-5.webp" alt=""><figcaption>イベント会場で<br>ほんものの盤面であそべる！</figcaption></figure>
       </div>
       <div class="mv-strip" aria-hidden="true"><div class="mv-track" id="mv-track"></div></div>
     </section>
 
     <!-- どんなゲーム？：盤面のマスと同じ色で、遊び方を1つずつ説明する -->
     <section class="section how" id="intro">
+      <div class="poke" aria-hidden="true"><img class="poke-a" src="images/jobs/shobo.webp" alt=""><img class="poke-b" src="images/jobs/byoin.webp" alt=""></div>
       <div class="container">
         <img class="deco deco-flag" src="images/board/flag.webp" alt="" aria-hidden="true">
         <img class="deco deco-spark" src="images/board/sparkle.webp" alt="" aria-hidden="true">
@@ -215,18 +228,8 @@
         <p class="section-lead">イベント会場のテントで、大きな盤面と職業カードを使ってあそびます。</p>
       </div>
       <div class="scene-wrap">
-        <div class="scene-list" id="scene-list" tabindex="0" aria-label="当日の写真">
-          <img src="images/event/event-2.webp" alt="のぼりが目印の職業人生ゲームのブース" loading="lazy">
-          <img src="images/event/event-5.webp" alt="スタッフがルールを説明している様子" loading="lazy">
-          <img src="images/event/event-4.webp" alt="カードを受け取って笑顔の参加者" loading="lazy">
-          <img src="images/event/event-6.webp" alt="盤面を囲んであそぶ様子" loading="lazy">
-          <img src="images/event/event-3.webp" alt="テントの下であそぶ様子" loading="lazy">
-          <img src="images/event/event-1.webp" alt="スタッフがカードを配る様子" loading="lazy">
-        </div>
-        <div class="scene-nav">
-          <button type="button" class="scene-btn" data-dir="-1" aria-label="前の写真">←</button>
-          <button type="button" class="scene-btn" data-dir="1" aria-label="次の写真">→</button>
-        </div>
+        <a class="round-badge" href="#flow"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbflow" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rbflow">REAL BOARD ★ ほんものの盤面 ★ REAL BOARD ★ ほんものの盤面 ★ </textPath></text></svg><span>当日の<br><b>ようす</b></span></a>
+        <div class="scene-flow" aria-label="当日の写真"><ul class="scene-track"><li class="s-tall"><img src="images/event/event-2.webp" alt="のぼりが目印の職業人生ゲームのブース" loading="lazy"></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt="" loading="lazy"></li><li class="s-wide"><img src="images/event/event-6.webp" alt="盤面を囲んであそぶ様子" loading="lazy"></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt="" loading="lazy"></li><li class="s-round"><img src="images/event/event-4.webp" alt="カードを受け取って笑顔の参加者" loading="lazy"></li><li class="s-tall"><img src="images/event/event-3.webp" alt="テントの下であそぶ様子" loading="lazy"></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt="" loading="lazy"></li><li class="s-wide"><img src="images/event/event-1.webp" alt="スタッフがカードを配る様子" loading="lazy"></li><li class="s-round"><img src="images/event/event-5.webp" alt="スタッフがルールを説明している様子" loading="lazy"></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt="" loading="lazy"></li></ul><ul class="scene-track" aria-hidden="true"><li class="s-tall"><img src="images/event/event-2.webp" alt="" loading="lazy"></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt="" loading="lazy"></li><li class="s-wide"><img src="images/event/event-6.webp" alt="" loading="lazy"></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt="" loading="lazy"></li><li class="s-round"><img src="images/event/event-4.webp" alt="" loading="lazy"></li><li class="s-tall"><img src="images/event/event-3.webp" alt="" loading="lazy"></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt="" loading="lazy"></li><li class="s-wide"><img src="images/event/event-1.webp" alt="" loading="lazy"></li><li class="s-round"><img src="images/event/event-5.webp" alt="" loading="lazy"></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt="" loading="lazy"></li></ul></div>
       </div>
     </section>
 

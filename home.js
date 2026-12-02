@@ -13,13 +13,6 @@
   fill("mv-track", JOBS.map((n) => `<img src="images/jobs/${n}.webp" alt="">`).join(""));
   fill("logo-track", LOGOS.map((n) => `<img src="images/sponsors/${n}.webp" alt="" loading="lazy">`).join(""));
 
-  const list = document.getElementById("scene-list");
-  document.querySelectorAll(".scene-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const step = list.querySelector("img").offsetWidth + 16;
-      list.scrollBy({ left: step * Number(btn.dataset.dir), behavior: "smooth" });
-    });
-  });
 })();
 
 // ---------- ページ全体をすごろくにする ----------
@@ -93,7 +86,7 @@
 (function () {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const targets = document.querySelectorAll(
-    ".how-step, .jobs-grid li, .stat, .flow-step, .realcard-text, .flip, .how-why, .scene-list img, .faq details, .closing-title"
+    ".how-step, .jobs-grid li, .stat, .flow-step, .realcard-text, .flip, .how-why, .faq details, .closing-title"
   );
   const countUp = (el) => {
     const to = Number(el.dataset.to);
@@ -199,4 +192,45 @@
       more.parentElement.hidden = true;
     });
   }
+})();
+
+// ---------- オープニング（タイトル画面） ----------
+(function () {
+  const root = document.documentElement;
+  const op = document.getElementById("opening");
+  if (!op) return;
+  if (!root.classList.contains("op-run")) { op.remove(); return; }
+  try { sessionStorage.setItem("op", "1"); } catch (e) {}
+  let done = false;
+  const end = () => {
+    if (done) return;
+    done = true;
+    op.classList.add("is-out");
+    setTimeout(() => { root.classList.remove("op-run"); op.remove(); }, 650);
+  };
+  op.addEventListener("click", end);
+  // 読み込みが遅くても、最後まで見えてから幕が上がる
+  const t0 = Date.now();
+  const later = () => setTimeout(end, Math.max(600, 2600 - (Date.now() - t0)));
+  if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+})();
+
+// ---------- メインビジュアルに次の面がかぶさる ----------
+(function () {
+  const mv = document.getElementById("hero");
+  if (!mv) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 画面より高いときは、下まで見えてから止まるように top をずらす
+  const fit = () => { mv.style.top = Math.min(0, window.innerHeight - mv.offsetHeight) + "px"; };
+  fit();
+  window.addEventListener("resize", fit);
+  if (reduce) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const p = Math.max(0, Math.min(1, (window.scrollY - Math.max(0, mv.offsetHeight - window.innerHeight)) / window.innerHeight));
+    mv.style.setProperty("--cover", p.toFixed(3));
+  };
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
 })();

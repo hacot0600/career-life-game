@@ -1013,3 +1013,8 @@
 /* かぶさる面はすべて不透明にして、後ろのメインビジュアルが文字と重ならないようにする */
 :where(.home main > section:not(.mv)) { background-color: var(--cream); }
 .home .mv.is-covered { visibility: hidden; }
+/* スマホは面と面のあいだを詰める */
+@media (max-width: 600px) {
+  .home .section { padding: 48px 0; }
+  .home .how { padding-top: 64px; }
+}

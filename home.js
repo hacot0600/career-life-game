@@ -11,7 +11,7 @@
     if (el) el.innerHTML = html + html;
   }
   fill("mv-track", JOBS.map((n) => `<img src="images/jobs/${n}.webp" alt="">`).join(""));
-  fill("logo-track", LOGOS.map((n) => `<img src="images/sponsors/${n}.webp" alt="" loading="lazy">`).join(""));
+  fill("logo-track", LOGOS.map((n) => `<img src="images/sponsors/${n}.webp" alt="">`).join(""));
 
 })();
 

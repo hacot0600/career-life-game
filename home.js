@@ -224,12 +224,12 @@
   const fit = () => { mv.style.top = Math.min(0, window.innerHeight - mv.offsetHeight) + "px"; };
   fit();
   window.addEventListener("resize", fit);
-  if (reduce) return;
   let ticking = false;
   const update = () => {
     ticking = false;
     const p = Math.max(0, Math.min(1, (window.scrollY - Math.max(0, mv.offsetHeight - window.innerHeight)) / window.innerHeight));
-    mv.style.setProperty("--cover", p.toFixed(3));
+    if (!reduce) mv.style.setProperty("--cover", p.toFixed(3));
+    mv.classList.toggle("is-covered", p >= 1);
   };
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();

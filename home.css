@@ -1010,3 +1010,6 @@
 @media (prefers-reduced-motion: reduce) {
   .round-badge svg, .cta-dice, .scene-track,   .scene-flow { overflow-x: auto; }
 }
+/* かぶさる面はすべて不透明にして、後ろのメインビジュアルが文字と重ならないようにする */
+:where(.home main > section:not(.mv)) { background-color: var(--cream); }
+.home .mv.is-covered { visibility: hidden; }

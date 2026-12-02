@@ -1018,3 +1018,7 @@
   .home .section { padding: 48px 0; }
   .home .how { padding-top: 64px; }
 }
+/* 丸バッジ：まん中の文字は内側の円におさめる */
+.round-badge span { max-width: 62%; }
+.round-badge b { font-size: 16px; white-space: nowrap; letter-spacing: -0.5px; }
+@media (max-width: 600px) { .round-badge b { font-size: 13px; } .round-badge text { font-size: 15px; } }

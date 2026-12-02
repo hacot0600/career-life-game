@@ -346,10 +346,11 @@
   async function rollDice() {
     const dice = $("dice");
     dice.classList.add("mg-rolling");
-    const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+    // 出目は1〜3だけ（短い時間で遊べるように）
+    const faces = ["⚀", "⚁", "⚂"];
     let value = 1;
     for (let i = 0; i < 10; i++) {
-      value = Math.floor(Math.random() * 6) + 1;
+      value = Math.floor(Math.random() * faces.length) + 1;
       dice.textContent = faces[value - 1];
       await wait(60);
     }

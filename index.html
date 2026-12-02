@@ -4,46 +4,153 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>職業人生ゲーム｜あそんで みつける しょうらいの おしごと</title>
-  <meta name="description" content="サイコロをふって職業カードを集める、子ども向けの職業体験すごろく「職業人生ゲーム」の公式サイトです。ミニ版のデモで遊べるほか、出店スケジュールを掲載しています。">
+  <meta name="description" content="サイコロをふって職業カードを集める、子ども向けの職業体験すごろく「職業人生ゲーム」の公式サイトです。ミニ版のデモで遊べるほか、2027年5月の吹田産業フェアなど出店スケジュールを掲載しています。">
+  <meta property="og:title" content="職業人生ゲーム｜あそんで みつける しょうらいの おしごと">
+  <meta property="og:description" content="サイコロをふって、地元のおしごとに出会う。親子であそべる職業体験すごろくです。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hacot0600.github.io/career-life-game/">
+  <meta property="og:image" content="https://hacot0600.github.io/career-life-game/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="home.css">
+  <!-- オープニング：1回の訪問で1度だけ。動きを減らす設定の人には出さない -->
+  <script>try{if(!sessionStorage.getItem("op")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("op-run")}catch(e){}</script>
 </head>
 <body class="home">
+  <!-- オープニング：マスが並び、タイトルが1文字ずつ出て、幕が上がる（約3秒・タップで飛ばせる） -->
+  <div class="opening" id="opening" aria-hidden="true">
+    <div class="op-inner">
+      <div class="op-squares"><i class="sq-red"></i><i class="sq-gold"></i><i class="sq-green"></i><i class="sq-blue"></i><img src="images/board/haniwa.webp" alt=""></div>
+      <p class="op-title"><span>職</span><span>業</span><span>人</span><span>生</span><span>ゲ</span><span>ー</span><span>ム</span></p>
+      <p class="op-sub">あそんで みつける しょうらいの おしごと</p>
+    </div>
+    <button type="button" class="op-skip">スキップ</button>
+  </div>
   <header id="site-header" class="site-header"></header>
 
   <main>
-    <!-- メインビジュアル：横長の画面では --bg-wide、スマホのような縦長の画面では --bg-tall の画像を出す。
-         写真を増やすときは .hero-slide を追加すると自動でスライドする -->
-    <section class="hero" id="hero">
-      <div class="hero-slide is-active" style="--bg-wide:url(images/hero-banner.jpg);--bg-tall:url(images/hero-banner-tall.jpg)"></div>
-      <div class="hero-content">
-        <h1 class="hero-copy">職業人生ゲーム</h1>
-        <p class="hero-sub">あそんで みつける しょうらいの おしごと</p>
-        <a class="btn hero-schedule" href="#schedule">出店スケジュール</a>
+    <!-- メインビジュアル：職業カードのイラストと盤面の4色でつくる。カードの絵は images/jobs/ -->
+    <section class="mv" id="hero">
+      <div class="mv-text">
+        <ul class="mv-chips" aria-hidden="true">
+          <li class="sq-red">カード</li><li class="sq-gold">スペシャル</li><li class="sq-green">おしごと</li><li class="sq-blue">クイズ</li>
+        </ul>
+        <h1 class="mv-title"><span>職業人生ゲーム</span></h1>
+        <p class="mv-sub">サイコロをふって、<br><em>地元のおしごと</em>に出会う。<br>親子であそべる すごろくです。</p>
+        <a class="mv-cta" href="#demo">まずは あそんでみる<span class="cta-dice" aria-hidden="true"><i></i><i></i><i></i></span></a>
+        <div class="mv-haniwa" aria-hidden="true"><img src="images/board/haniwa.webp" alt=""><span class="bubble">いっしょに<br>あそぼう！</span></div>
+        <p class="mv-next"><a href="#schedule"><span>つぎの出店</span>2027年5月　吹田産業フェア</a></p>
+      </div>
+      <img class="mv-path" src="images/board/path2.webp" alt="" aria-hidden="true">
+      <div class="mv-cards">
+        <a class="round-badge" href="#schedule"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbschedule" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rbschedule" textLength="480" lengthAdjust="spacingAndGlyphs">2027.5 吹田産業フェア ★ 出店決定 ★ </textPath></text></svg><span>吹田で<br><b>あそべる！</b></span></a>
+        <figure aria-hidden="true" class="mv-card c-red"><img src="images/jobs/insatsu.webp" alt=""><figcaption>印刷会社</figcaption></figure>
+        <figure aria-hidden="true" class="mv-card c-green"><img src="images/jobs/denki.webp" alt=""><figcaption>電気屋</figcaption></figure>
+        <figure aria-hidden="true" class="mv-card c-blue"><img src="images/jobs/unso.webp" alt=""><figcaption>運送業</figcaption></figure>
+        <figure aria-hidden="true" class="mv-card c-gold"><img src="images/jobs/seiniku.webp" alt=""><figcaption>精肉屋</figcaption></figure>
+        <figure aria-hidden="true" class="mv-photo"><img src="images/event/event-5.webp" alt=""><figcaption>イベント会場で<br>ほんものの盤面であそべる！</figcaption></figure>
+      </div>
+      <div class="mv-strip" aria-hidden="true"><div class="mv-track" id="mv-track"></div></div>
+    </section>
+
+    <!-- どんなゲーム？：盤面のマスと同じ色で、遊び方を1つずつ説明する -->
+    <section class="section how" id="intro">
+      <div class="poke" aria-hidden="true"><img class="poke-a" src="images/jobs/shobo.webp" alt=""><img class="poke-b" src="images/jobs/byoin.webp" alt=""></div>
+      <div class="container">
+        <img class="deco deco-flag" src="images/board/flag.webp" alt="" aria-hidden="true">
+        <img class="deco deco-spark" src="images/board/sparkle.webp" alt="" aria-hidden="true">
+        <p class="kicker">職業人生ゲームって？</p>
+        <h2 class="section-title">サイコロをふって、<br class="sp-only">おしごとカードを集めよう</h2>
+        <p class="section-lead">子ども向けの職業体験すごろくです。止まったマスで、いろいろなおしごとに出会います。</p>
+        <ol class="how-steps">
+          <li class="how-step">
+            <span class="how-num">1</span>
+            <div class="how-icon sq-white"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="7" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="17" cy="17" r="3.2"/><circle cx="24" cy="24" r="3.2"/><circle cx="31" cy="31" r="3.2"/></svg></div>
+            <h3>サイコロをふる</h3>
+            <p>出た目の数だけ、コマをすすめます。</p>
+          </li>
+          <li class="how-step">
+            <span class="how-num">2</span>
+            <div class="how-icon sq-red"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="12" width="20" height="28" rx="3" fill="#ffd54a" transform="rotate(-10 19 26)"/><rect x="20" y="9" width="20" height="28" rx="3" fill="#ff5fa2" transform="rotate(8 30 23)"/></svg></div>
+            <h3>カードマス</h3>
+            <p>職業カードをもらえます。カードのうらには、そのおしごとをしている地元の会社がのっています。</p>
+          </li>
+          <li class="how-step">
+            <span class="how-num">3</span>
+            <div class="how-icon sq-green"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="16" width="32" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M18 16v-4h12v4M8 25h32" fill="none" stroke="currentColor" stroke-width="4"/></svg></div>
+            <h3>おしごとマス</h3>
+            <p>読まれたおしごとのカードを持っていたら、ポイントゲット！</p>
+          </li>
+          <li class="how-step">
+            <span class="how-num">4</span>
+            <div class="how-icon sq-blue"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="36" text-anchor="middle" font-size="32" font-weight="800" fill="currentColor">?</text></svg></div>
+            <h3>クイズマス</h3>
+            <p>おしごとのクイズにちょうせん。正解でポイントゲット！</p>
+          </li>
+        </ol>
+        <div class="how-why">
+          <div>
+            <h3>なぜ、このゲームをつくったの？</h3>
+            <p>学校の職業体験で触れられる仕事は限られていて、親や身近な大人の仕事以外を知る機会はなかなかありません。遊びながらたくさんの仕事と地元の企業に出会い、「どのカードが気になった？」と親子で話すきっかけにしてほしいと考えています。</p>
+            <p class="how-org">企画・運営：<a href="organizer.html">AporTar</a>（高槻市・吹田市で地域のイベントを手伝っているボランティア団体）<br>共同企画：<a href="support.html">株式会社MTK</a>（高槻市の人材派遣会社・賛助企業）</p>
+          </div>
+          <dl class="how-facts">
+            <div><dt>対象</dt><dd>小学生と保護者</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
-    <section class="section intro" id="intro">
-      <div class="container intro-inner">
-        <div class="intro-text">
-          <h2 class="intro-title">職業人生ゲームについて</h2>
-          <p class="intro-lead">サイコロをふって職業カードを集める<br class="pc-only">子ども向けの職業体験すごろくです。</p>
-          <p>将来の夢やなりたい職業がまだはっきりしない子どもたちが増えています。学校の職業体験で触れられる仕事は限られていて、親や身近な大人の仕事以外を知る機会はなかなかありません。</p>
-          <p>そこで、遊びながらたくさんの仕事と地元の企業に出会えるすごろくをつくりました。職業カードの裏には、その仕事をしている地元の企業が載っています。</p>
-          <ul class="purpose-list intro-purpose">
-            <li><strong>働くことの楽しさを伝える</strong>「働くこと・生きること」の意義と楽しさを体験を通して伝えます。</li>
-            <li><strong>いろいろな仕事を知る</strong>普段身近ではない仕事や業界に触れます。</li>
-            <li><strong>地元企業の魅力を発見する</strong>地域で活躍する企業を知り、地元への愛着を深めます。</li>
-            <li><strong>親子で将来を考える</strong>遊び終わったら、親子で「どのカードが気になった？」と話してみてください。</li>
-          </ul>
-          <dl class="intro-facts">
-            <div><dt>対象</dt><dd>小学生と保護者</dd></div>
-            <div><dt>プレイ時間</dt><dd>15〜30分</dd></div>
-            <div><dt>職業カード</dt><dd>運送や電気工事など</dd></div>
-          </dl>
-          <p class="intro-links">
-            <a class="btn" href="sponsors.html">おしごと一覧を見る</a>
-          </p>
+    <!-- ほんものの職業カード：タップでうらがえる。画像は images/cards/01-front.webp / card-back.jpg -->
+    <section class="section realcard" id="card">
+      <div class="container realcard-inner">
+        <div class="realcard-text">
+          <p class="kicker kicker-left">ほんものの職業カード</p>
+          <h2 class="section-title title-left">カードのうらには、<br>地元の会社がいる</h2>
+          <p><span class="face-tag tag-front">おもて</span>おしごとのイラストと、「どんなときに たすけてくれるか」が書いてあります。</p>
+          <p><span class="face-tag tag-back">うら</span>そのおしごとをしている高槻の会社の写真と紹介。QRコードから、会社のホームページも見られます。</p>
+          <button type="button" class="btn flip-btn" id="flip-btn">カードを うらがえす</button>
+        </div>
+        <div class="flip" id="flip" role="img" aria-label="職業カードの例（印刷会社 カンプリ）。おもてはおしごとのイラスト、うらは会社の紹介">
+          <div class="flip-inner">
+            <img class="flip-face flip-front" src="images/cards/01-front.webp" alt="" width="521" height="800" loading="lazy">
+            <img class="flip-face flip-back" src="images/cards/01-back.webp" alt="" width="521" height="800" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 出会えるおしごと：カードのイラストと業種。全部はおしごと一覧へ -->
+    <section class="section jobs" id="jobs">
+      <div class="container">
+        <p class="kicker">出会えるおしごと</p>
+        <h2 class="section-title">どんなおしごとに 出会えるかな？</h2>
+        <p class="section-lead">カードには、高槻の会社のほんもののおしごとが描かれています。</p>
+        <ul class="jobs-grid" id="jobs-grid">
+          <li><button type="button" class="job-tile" data-card="01" aria-label="印刷会社のカードを見る"><img src="images/jobs/insatsu.webp" alt="" loading="lazy" width="380" height="285"><span>印刷会社</span></button></li>
+          <li><button type="button" class="job-tile" data-card="02" aria-label="林業・木材加工のカードを見る"><img src="images/jobs/ringyo.webp" alt="" loading="lazy" width="380" height="285"><span>林業・木材加工</span></button></li>
+          <li><button type="button" class="job-tile" data-card="03" aria-label="造園業のカードを見る"><img src="images/jobs/zoen.webp" alt="" loading="lazy" width="380" height="285"><span>造園業</span></button></li>
+          <li><button type="button" class="job-tile" data-card="04" aria-label="清掃会社のカードを見る"><img src="images/jobs/seiso.webp" alt="" loading="lazy" width="380" height="285"><span>清掃会社</span></button></li>
+          <li><button type="button" class="job-tile" data-card="05" aria-label="福祉のカードを見る"><img src="images/jobs/fukushi.webp" alt="" loading="lazy" width="380" height="285"><span>福祉</span></button></li>
+          <li><button type="button" class="job-tile" data-card="06" aria-label="行政書士のカードを見る"><img src="images/jobs/gyoseishoshi.webp" alt="" loading="lazy" width="380" height="285"><span>行政書士</span></button></li>
+          <li><button type="button" class="job-tile" data-card="07" aria-label="病院のカードを見る"><img src="images/jobs/byoin.webp" alt="" loading="lazy" width="380" height="285"><span>病院</span></button></li>
+          <li><button type="button" class="job-tile" data-card="08" aria-label="古着屋のカードを見る"><img src="images/jobs/furugi.webp" alt="" loading="lazy" width="380" height="285"><span>古着屋</span></button></li>
+          <li><button type="button" class="job-tile" data-card="09" aria-label="不動産のカードを見る"><img src="images/jobs/fudosan.webp" alt="" loading="lazy" width="380" height="285"><span>不動産</span></button></li>
+          <li><button type="button" class="job-tile" data-card="10" aria-label="消防のカードを見る"><img src="images/jobs/shobo.webp" alt="" loading="lazy" width="380" height="285"><span>消防</span></button></li>
+          <li><button type="button" class="job-tile" data-card="11" aria-label="精肉屋・スーパーのカードを見る"><img src="images/jobs/seiniku.webp" alt="" loading="lazy" width="380" height="285"><span>精肉屋・スーパー</span></button></li>
+          <li><button type="button" class="job-tile" data-card="12" aria-label="電気屋のカードを見る"><img src="images/jobs/denki.webp" alt="" loading="lazy" width="380" height="285"><span>電気屋</span></button></li>
+          <li><button type="button" class="job-tile" data-card="13" aria-label="工務店のカードを見る"><img src="images/jobs/komuten.webp" alt="" loading="lazy" width="380" height="285"><span>工務店</span></button></li>
+          <li><button type="button" class="job-tile" data-card="14" aria-label="運送業のカードを見る"><img src="images/jobs/unso.webp" alt="" loading="lazy" width="380" height="285"><span>運送業</span></button></li>
+          <li><button type="button" class="job-tile" data-card="15" aria-label="自動車のカードを見る"><img src="images/jobs/jidosha.webp" alt="" loading="lazy" width="380" height="285"><span>自動車</span></button></li>
+          <li><button type="button" class="job-tile" data-card="16" aria-label="水道会社のカードを見る"><img src="images/jobs/suido.webp" alt="" loading="lazy" width="380" height="285"><span>水道会社</span></button></li>
+        </ul>
+        <p class="center jobs-more-wrap"><button type="button" class="btn" id="jobs-more">16種類ぜんぶ見る</button></p>
+        <p class="center jobs-hint">絵をタップすると、ほんもののカードが見られます</p>
+        <div class="people" aria-hidden="true">
+          <img src="images/board/cleaner.webp" alt=""><img src="images/board/worker.webp" alt=""><img src="images/board/police.webp" alt=""><img src="images/board/doctor.webp" alt=""><img src="images/board/lawyer.webp" alt="">
         </div>
       </div>
     </section>
@@ -51,10 +158,20 @@
     <!-- デモ：game.js / game-data.js / game.css。data-mode="demo" でひとり用の短い盤面になる -->
     <section class="section section-alt demo" id="demo">
       <div class="container mg-root" id="mg-root" data-mode="demo">
+        <p class="kicker">ミニゲーム</p>
         <h2 class="section-title">まずは あそんでみよう</h2>
         <p class="section-lead">1〜2分で遊べる、ミニ版の職業人生ゲームです。</p>
 
         <div id="mg-setup" class="mg-screen mg-panel demo-start">
+          <div class="demo-visual" aria-hidden="true">
+            <img class="demo-path" src="images/board/path.webp" alt="">
+            <img class="demo-kids" src="images/board/kids.webp" alt="">
+            <div class="demo-time"><img src="images/board/clock.webp" alt=""><span>1〜2分</span></div>
+          </div>
+          <p class="demo-icons-label">こんな おしごとが でてくるよ</p>
+          <ul class="demo-icons" aria-hidden="true">
+            <li><img src="images/board/icon-print.webp" alt=""></li><li><img src="images/board/icon-tree.webp" alt=""></li><li><img src="images/board/icon-truck.webp" alt=""></li><li><img src="images/board/icon-denki.webp" alt=""></li><li><img src="images/board/icon-meat.webp" alt=""></li><li><img src="images/board/icon-care.webp" alt=""></li><li><img src="images/board/icon-hammer.webp" alt=""></li><li><img src="images/board/icon-water.webp" alt=""></li>
+          </ul>
           <form id="mg-setup-form">
             <p>サイコロをふって すすもう。<br>カードを あつめて、クイズや おしごとマスで ポイントを ためよう！</p>
             <button type="submit" class="btn mg-btn-big">あそんでみる</button>
@@ -91,10 +208,52 @@
       </div>
     </section>
 
+    <!-- これまでの実績：数字は出店のたびに書き換える -->
+    <section class="section stats" id="stats">
+      <div class="container">
+        <p class="kicker">これまでの職業人生ゲーム</p>
+        <ul class="stats-list">
+          <li class="stat sq-red"><span class="stat-label">出会える おしごと</span><span class="stat-num">16<small>種類</small></span></li>
+          <li class="stat sq-green"><span class="stat-label">出店したイベント</span><span class="stat-num">3<small>回</small></span></li>
+          <li class="stat sq-blue"><span class="stat-label">1回のプレイ</span><span class="stat-num">15<small>〜30分</small></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 当日の様子：写真は images/event/。横にスクロールする -->
+    <section class="section section-alt scene" id="scene">
+      <div class="container">
+        <p class="kicker">当日の様子</p>
+        <h2 class="section-title">ほんもののボードで あそべます</h2>
+        <p class="section-lead">イベント会場のテントで、大きな盤面と職業カードを使ってあそびます。</p>
+      </div>
+      <div class="scene-wrap">
+        <a class="round-badge" href="#flow"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbflow" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rbflow" textLength="480" lengthAdjust="spacingAndGlyphs">REAL BOARD ★ ほんものの盤面 ★ </textPath></text></svg><span>当日の<br><b>ようす</b></span></a>
+        <div class="scene-flow" aria-label="当日の写真"><ul class="scene-track"><li class="s-tall"><img src="images/event/event-2.webp" alt="のぼりが目印の職業人生ゲームのブース"></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt=""></li><li class="s-wide"><img src="images/event/event-6.webp" alt="盤面を囲んであそぶ様子"></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt=""></li><li class="s-round"><img src="images/event/event-4.webp" alt="カードを受け取って笑顔の参加者"></li><li class="s-tall"><img src="images/event/event-3.webp" alt="テントの下であそぶ様子"></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt=""></li><li class="s-wide"><img src="images/event/event-1.webp" alt="スタッフがカードを配る様子"></li><li class="s-round"><img src="images/event/event-5.webp" alt="スタッフがルールを説明している様子"></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt=""></li></ul><ul class="scene-track" aria-hidden="true"><li class="s-tall"><img src="images/event/event-2.webp" alt=""></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt=""></li><li class="s-wide"><img src="images/event/event-6.webp" alt=""></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt=""></li><li class="s-round"><img src="images/event/event-4.webp" alt=""></li><li class="s-tall"><img src="images/event/event-3.webp" alt=""></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt=""></li><li class="s-wide"><img src="images/event/event-1.webp" alt=""></li><li class="s-round"><img src="images/event/event-5.webp" alt=""></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt=""></li></ul></div>
+      </div>
+    </section>
+
+    <!-- 協賛企業：ロゴは images/sponsors/。script.js が自動で流す -->
+    <section class="section partners" id="partners">
+      <div class="container">
+        <p class="kicker">協賛企業</p>
+        <h2 class="section-title">地元の会社が、カードになっています</h2>
+        <p class="section-lead">職業カードは、高槻の企業・お店のみなさまのご協力でつくっています。</p>
+      </div>
+      <div class="logo-strip" aria-label="協賛企業のロゴ">
+        <div class="logo-track" id="logo-track"></div>
+      </div>
+      <div class="container partners-foot">
+        <a class="btn" href="sponsors.html">おしごと一覧を見る</a>
+        <p class="partners-wanted"><strong>吹田産業フェアの協賛企業を募集しています。</strong>御社のおしごとが職業カードになり、カードのうらとこのサイトに会社名・ロゴが載ります。<br><a href="contact.html">お問い合わせはこちら</a></p>
+      </div>
+    </section>
+
     <!-- 今後のスケジュール：予定は .schedule-item を足す。data-date は日にちが決まっていなければ "2027-05" のように月まで。
          月ごとに表示し、矢印で予定のある月だけを行き来する。過ぎた予定は「終了」になる -->
     <section class="section" id="schedule">
       <div class="container">
+        <p class="kicker">出店スケジュール</p>
         <h2 class="section-title">今後のスケジュール</h2>
         <div class="schedule-nav" hidden>
           <button type="button" class="schedule-arrow" data-step="-1" aria-label="前の月">←</button>
@@ -133,6 +292,50 @@
         </ul>
       </div>
     </section>
+    <!-- 参加の流れ：すごろくのマスのように並べる -->
+    <section class="section section-alt flow" id="flow">
+      <div class="container">
+        <p class="kicker">参加の流れ</p>
+        <h2 class="section-title">当日は こんなふうに あそべます</h2>
+        <ol class="flow-steps">
+          <li class="flow-step sq-red"><img class="flow-flag" src="images/board/flag.webp" alt="" aria-hidden="true"><span class="flow-num">START</span><h3>ブースをさがす</h3><p>オレンジ色の「職業人生ゲーム」ののぼりが目印です。</p></li>
+          <li class="flow-step sq-gold"><span class="flow-num">2</span><h3>スタッフに声をかける</h3><p>空いている席にご案内します。ルールはスタッフが説明します。</p></li>
+          <li class="flow-step sq-green"><span class="flow-num">3</span><h3>親子であそぶ</h3><p>1回15〜30分。何人でも参加できます。</p></li>
+          <li class="flow-step sq-blue"><img class="flow-flag" src="images/board/goal-flag.webp" alt="" aria-hidden="true"><span class="flow-num">GOAL</span><h3>カードの会社を見てみる</h3><p>気になったおしごとを、家族で話してみてください。</p></li>
+        </ol>
+        <p class="flow-note">会場や時間はイベントごとに異なります。<a href="#schedule">今後のスケジュール</a>をご確認ください。</p>
+      </div>
+    </section>
+
+    <!-- よくある質問：faq.html と同じ内容。増やすときは両方に足す -->
+    <section class="section faq-top" id="faq">
+      <div class="container">
+        <p class="kicker">よくある質問</p>
+        <div class="faq-haniwa" aria-hidden="true"><span class="bubble">なんでも<br>きいてね！</span><img src="images/board/haniwa.webp" alt=""></div>
+        <h2 class="section-title">気になることは ありますか？</h2>
+        <div class="faq faq-list">
+          <details><summary>何歳から遊べますか？</summary><p>小学生とその保護者の方を対象にしています。親子で一緒にご参加ください。</p></details>
+          <details><summary>どれくらい時間がかかりますか？</summary><p>1回あたり15〜30分ほどです。</p></details>
+          <details><summary>参加費はかかりますか？</summary><p>イベントごとに異なります。各イベントの案内をご確認ください。</p></details>
+          <details><summary>予約は必要ですか？</summary><p>イベントごとに異なります。最新情報はInstagramでお知らせします。</p></details>
+          <details><summary>企業として協賛するにはどうすればいいですか？</summary><p><a href="contact.html">お問い合わせ</a>のページからご連絡ください。</p></details>
+        </div>
+      </div>
+    </section>
+    <!-- しめくくり：つぎの出店とInstagram -->
+    <section class="closing" id="closing">
+      <div class="container">
+        <img class="closing-kids" src="images/board/kids.webp" alt="" aria-hidden="true">
+        <img class="closing-flag" src="images/board/goal-flag.webp" alt="" aria-hidden="true">
+        <p class="closing-lead">2027年5月</p>
+        <h2 class="closing-title">吹田産業フェアで 会いましょう！</h2>
+        <p>日時や会場が決まったら、Instagramでお知らせします。</p>
+        <p class="closing-btns">
+          <a class="btn closing-btn" href="#schedule">スケジュールを見る</a>
+          <a class="btn btn-outline closing-btn" href="https://www.instagram.com/aportar10626/" target="_blank" rel="noopener">Instagramをフォロー</a>
+        </p>
+      </div>
+    </section>
   </main>
 
   <!-- デモのカードやクイズを表示するダイアログ -->
@@ -145,9 +348,27 @@
     </div>
   </div>
 
+  <!-- おしごとカードを大きく見るダイアログ（home.js） -->
+  <div class="card-modal" id="card-modal" hidden>
+    <div class="card-modal-box" role="dialog" aria-modal="true" aria-label="職業カード">
+      <button type="button" class="card-modal-close" id="card-modal-close" aria-label="とじる">×</button>
+      <div class="flip" id="modal-flip">
+        <div class="flip-inner">
+          <img class="flip-face flip-front" id="modal-front" src="" alt="カードのおもて">
+          <img class="flip-face flip-back" id="modal-back" src="" alt="カードのうら">
+        </div>
+      </div>
+      <button type="button" class="btn" id="modal-flip-btn">うらがえす</button>
+    </div>
+  </div>
+
+  <!-- すごろくの進みぐあい：スクロールに合わせて はにわが マスを進む（home.js） -->
+  <nav class="track" id="track" aria-label="ページ内のマス"></nav>
+
   <footer id="site-footer" class="site-footer"></footer>
   <script src="script.js"></script>
   <script src="game-data.js"></script>
   <script src="game.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>

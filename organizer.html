@@ -4,36 +4,166 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>主催について｜職業人生ゲーム</title>
+  <meta name="description" content="職業人生ゲームを企画・運営しているAporTarの紹介です。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Yomogi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="org.css">
 </head>
-<body>
+<body class="home org-page">
   <header id="site-header" class="site-header"></header>
 
   <main>
-    <div class="page-header">
-      <h1>主催について</h1>
-      <p>職業人生ゲームを企画・運営しています。</p>
-    </div>
+    <!-- 1. 大きな一文と、ポップする丸い写真。写真を替えるときは .pop の img を書きかえる -->
+    <section class="org-hero">
+      <div class="pops" aria-hidden="true">
+        <img class="pop p1" src="images/event/event-2.webp" alt="">
+        <img class="pop p2" src="images/jobs/shobo.webp" alt="">
+        <img class="pop p3" src="images/event/event-6.webp" alt="">
+        <img class="pop p4" src="images/jobs/byoin.webp" alt="">
+        <img class="pop p5" src="images/event/event-4.webp" alt="">
+        <img class="pop p6" src="images/jobs/seiniku.webp" alt="">
+        <img class="pop p7" src="images/event/event-3.webp" alt="">
+        <img class="pop p8" src="images/jobs/unso.webp" alt="">
+      </div>
+      <div class="org-hero-text">
+        <p class="org-kicker">主催について</p>
+        <img class="oh-logo" src="images/aportar-logo.webp" alt="AporTar">
+        <h1 class="org-line"><span>地域のおとなと </span><span>子どもを、</span><span>あそびで つなぐ。</span></h1>
+        <svg class="org-squiggle" viewBox="0 0 520 70" aria-hidden="true"><path d="M8 30 C 120 10, 200 40, 260 28 C 300 20, 300 64, 270 62 C 240 60, 250 20, 300 24 C 380 30, 450 14, 512 8" fill="none" stroke="#f5b400" stroke-width="5" stroke-linecap="round"/></svg>
+        <p class="org-sub">職業人生ゲームを企画・運営している、<br class="sp-only">高槻市・吹田市のボランティア団体です。</p>
+        <p class="org-tmp">※ この一文と文章は仮です</p>
+      </div>
+    </section>
 
-    <section class="section">
-      <div class="container prose">
-        <h2>AporTar</h2>
-        <p><span class="placeholder-note">団体紹介文は仮です</span></p>
-        <p>【シープハウス】<br>現代版寺子屋として高槻市にあるお寺で子供たちの居場所づくりのお手伝いをしています！<br><br>【地域のイベントボランティア】<br>主に吹田市や高槻市で行われているイベントに参加して地域活性のお手伝いをしています！</p>
+    <!-- 2. わたしたちについて：境目に写真をまたがせる。長い文は「続きを読む」でひらく -->
+    <section class="org-about">
+      <figure class="bridge bridge-top" aria-hidden="true"><img src="images/event/event-1.webp" alt=""></figure>
+      <div class="container">
+        <p class="kicker light">わたしたちについて</p>
+        <h2 class="org-h2">AporTarって どんな団体？</h2>
+        <div class="more" id="about-more">
+          <p>AporTarは、高槻市・吹田市を中心に、地域のイベントや子どもの居場所づくりをお手伝いしているボランティア団体です。（仮）</p>
+          <p>「子どもたちが、まだ知らない地元のおとなに出会うきっかけをつくりたい」。そんな想いから、地元の会社のおしごとをすごろくで体験できる「職業人生ゲーム」を作りました。（仮）</p>
+          <p>ここには、団体を始めたきっかけや、大切にしていることを書きます。メンバーと相談して決まった内容に差しかえます。（仮）</p>
+          <p>長い文章は、この「続きを読む」でひらく形にしておくと、ページが長くなりすぎず、読みたい人だけが読めます。（仮）</p>
+        </div>
+        <button type="button" class="more-btn" aria-expanded="false" aria-controls="about-more">続きを読む <span>＋</span></button>
+      </div>
+      <figure class="bridge bridge-bottom" aria-hidden="true"><img src="images/event/event-6.webp" alt=""></figure>
+    </section>
 
-        <h2>メンバー</h2>
-        <div class="card">
-          <p><span class="placeholder-note">掲載してよいメンバー情報を確認中です</span></p>
-          <p>【幹部】<br>代表：<br>副代表1：<br>副代表2：<br><br>【イベント班】<br>リーダー：<br>メンバー1：<br>メンバー2：<br><br>【広報】<br>メンバー1：<br>メンバー2：<br>メンバー3：</p>
+    <!-- 3. 活動：アイコンを押すと、下の説明と写真が切りかわる -->
+    <section class="org-acts">
+      <div class="container">
+        <p class="kicker">活動</p>
+        <h2 class="org-h2 dark">どんなことを しているの？</h2>
+        <div class="act-tabs" role="tablist" aria-label="活動">
+          <button role="tab" class="act-tab sq-red" aria-selected="true" aria-controls="act-game" id="tab-game">
+            <span class="act-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="15.5" cy="15.5" r="1.6"/></svg></span>
+            職業人生ゲーム
+          </button>
+          <button role="tab" class="act-tab sq-green" aria-selected="false" aria-controls="act-sheep" id="tab-sheep">
+            <span class="act-icon"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+            シープハウス
+          </button>
+          <button role="tab" class="act-tab sq-blue" aria-selected="false" aria-controls="act-event" id="tab-event">
+            <span class="act-icon"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            地域イベントの<br>ボランティア
+          </button>
         </div>
 
-        <h2>SNS</h2>
-        <p>活動の様子はInstagramで発信しています。ページ下のリンクからご覧ください。</p>
+        <div class="act-panel" id="act-game" role="tabpanel" aria-labelledby="tab-game">
+          <div class="act-visual">
+            <button type="button" class="zoom" data-src="images/event/event-5.webp" aria-label="写真を大きく見る"><img src="images/event/event-5.webp" alt="イベント会場で職業人生ゲームを説明している様子"><span class="zoom-mark">拡大</span></button>
+            <p class="act-overlay">地元の会社が、<br>カードになる。</p>
+          </div>
+          <div class="act-text">
+            <h3>職業人生ゲーム</h3>
+            <p>地元の会社のほんもののおしごとを、すごろくとカードで体験できるゲームです。イベント会場に大きな盤面を持っていき、親子であそんでもらっています。</p>
+            <div class="act-thumbs">
+              <button type="button" class="zoom" data-src="images/event/event-2.webp" aria-label="写真を大きく見る"><img src="images/event/event-2.webp" alt="のぼりが目印のブース"></button>
+              <button type="button" class="zoom" data-src="images/event/event-4.webp" aria-label="写真を大きく見る"><img src="images/event/event-4.webp" alt="カードを受け取る参加者"></button>
+              <button type="button" class="zoom" data-src="images/event/event-3.webp" aria-label="写真を大きく見る"><img src="images/event/event-3.webp" alt="テントの下であそぶ様子"></button>
+            </div>
+            <a class="btn" href="index.html">ゲームについて見る</a>
+          </div>
+        </div>
+
+        <div class="act-panel" id="act-sheep" role="tabpanel" aria-labelledby="tab-sheep" hidden>
+          <div class="act-visual is-empty"><span>シープハウスの写真が入ります</span><p class="act-overlay">お寺で、<br>子どもの居場所を。</p></div>
+          <div class="act-text">
+            <h3>シープハウス</h3>
+            <p>現代版の寺子屋として、高槻市にあるお寺で、子どもたちの居場所づくりをお手伝いしています。（仮）</p>
+            <div class="act-thumbs empty"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+
+        <div class="act-panel" id="act-event" role="tabpanel" aria-labelledby="tab-event" hidden>
+          <div class="act-visual is-empty"><span>イベントボランティアの写真が入ります</span><p class="act-overlay">地域のおまつりを、<br>いっしょにもりあげる。</p></div>
+          <div class="act-text">
+            <h3>地域イベントのボランティア</h3>
+            <p>主に吹田市や高槻市で行われているイベントに参加して、地域を元気にするお手伝いをしています。（仮）</p>
+            <div class="act-thumbs empty"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 数字で見るAporTar：数字が決まったら書きかえる -->
+    <section class="org-nums">
+      <div class="container">
+        <p class="kicker light">数字で見るAporTar</p>
+        <ul class="nums">
+          <li class="sq-red"><span class="num-label">活動をはじめて</span><span class="num">6<small>年</small></span></li>
+          <li class="sq-green"><span class="num-label">お手伝いしたイベント</span><span class="num">50<small>回以上</small></span></li>
+          <li class="sq-blue"><span class="num-label">いっしょに活動する仲間</span><span class="num">400<small>人以上</small></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. どんな人たちがやっているか：代表のひとこと -->
+    <section class="org-people">
+      <div class="container">
+        <p class="kicker">メンバー</p>
+        <h2 class="org-h2 dark">どんな人たちが やっているの？</h2>
+        <div class="leader">
+          <div class="leader-photo"><span>代表の写真</span></div>
+          <div class="leader-text">
+            <p class="leader-msg">「ここに、代表からのひとことが入ります。子どもたちや保護者のみなさん、協賛企業のみなさんに向けたメッセージです。」（仮）</p>
+            <p class="leader-name">AporTar 代表<b>○○ ○○</b></p>
+          </div>
+        </div>
+        <p class="org-tmp">※ 名前や写真を出すかは相談中です。出さない場合は「○人で活動しています」のような形にします</p>
+      </div>
+    </section>
+
+    <!-- 6. いっしょに作っている人たち -->
+    <section class="org-with">
+      <div class="container">
+        <p class="kicker">つながり</p>
+        <h2 class="org-h2 dark">いっしょに作っている人たち</h2>
+        <ul class="with-list">
+          <li><a href="support.html" class="with-card sq-gold"><span class="with-tag">共同企画・賛助企業</span><b>株式会社MTK</b><span>高槻市の人材派遣会社です</span></a></li>
+          <li><a href="sponsors.html" class="with-card sq-red"><span class="with-tag">協賛企業</span><b>おしごと図鑑</b><span>カードになってくれた地元の会社</span></a></li>
+          <li><a href="https://www.instagram.com/aportar10626/" target="_blank" rel="noopener" class="with-card sq-blue"><span class="with-tag">Instagram</span><b>@aportar10626</b><span>活動のようすを発信しています</span></a></li>
+          <li><a href="contact.html" class="with-card sq-green"><span class="with-tag">お問い合わせ</span><b>ご連絡はこちら</b><span>出店や協賛のご相談もどうぞ</span></a></li>
+        </ul>
       </div>
     </section>
   </main>
 
+  <!-- 写真を大きく見る -->
+  <div class="img-modal" id="img-modal" hidden>
+    <div class="img-modal-box" role="dialog" aria-modal="true" aria-label="写真">
+      <button type="button" class="card-modal-close" id="img-modal-close" aria-label="とじる">×</button>
+      <img id="img-modal-img" src="" alt="">
+    </div>
+  </div>
+
   <footer id="site-footer" class="site-footer"></footer>
   <script src="script.js"></script>
+  <script src="org.js"></script>
 </body>
 </html>

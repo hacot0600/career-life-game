@@ -1,4 +1,4 @@
-// トップページ専用：メインビジュアルの帯、協賛企業のロゴ、当日の写真の矢印
+// トップページ専用：メインビジュアルの帯、当日の写真の矢印
 (function () {
   // おしごとのイラスト（images/jobs/）。増やすときはここに足す
   const JOBS = ["insatsu", "ringyo", "zoen", "seiso", "fukushi", "gyoseishoshi", "byoin", "furugi", "fudosan", "shobo", "seiniku", "denki", "komuten", "unso", "jidosha", "suido", "zoen2"];
@@ -20,14 +20,13 @@
   // マスの順番。id はセクションの id、label はマスの名前
   const STEPS = [
     { id: "intro", label: "あそびかた" },
+    { id: "demo", label: "ミニゲーム" },
     { id: "card", label: "カード" },
     { id: "jobs", label: "おしごと" },
-    { id: "demo", label: "ミニゲーム" },
     { id: "stats", label: "これまで" },
     { id: "scene", label: "当日の様子" },
-    { id: "partners", label: "協賛企業" },
-    { id: "schedule", label: "スケジュール" },
     { id: "flow", label: "参加の流れ" },
+    { id: "schedule", label: "スケジュール" },
     { id: "faq", label: "よくある質問" },
     { id: "closing", label: "GOAL" },
   ];

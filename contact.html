@@ -4,33 +4,100 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>お問い合わせ｜職業人生ゲーム</title>
+  <meta name="description" content="職業人生ゲームへのお問い合わせと、協賛のご案内です。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Yomogi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="contact.css">
 </head>
-<body>
+<body class="home ct-page">
   <header id="site-header" class="site-header"></header>
 
   <main>
-    <div class="page-header">
-      <h1>お問い合わせ</h1>
-      <p>イベントへの参加や協賛について、お気軽にご連絡ください。</p>
-    </div>
+    <!-- 1. はじめに：どちらの方か選んでもらう -->
+    <section class="ct-hero">
+      <div class="container">
+        <p class="kicker">お問い合わせ</p>
+        <h1 class="ct-title">どんなことでも、<br class="sp-only">お気軽に どうぞ。</h1>
+        <p class="ct-lead">あてはまる方を選んでください。</p>
+        <div class="ct-choices">
+          <a class="ct-choice sq-red" href="#family">
+            <img src="images/board/girl-face.webp" alt="" aria-hidden="true">
+            <span class="ct-choice-for">親子・一般の方</span>
+            <b>あそびに 行きたい</b>
+            <span class="ct-choice-sub">参加や当日のことについて</span>
+            <span class="ct-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a class="ct-choice sq-blue" href="#company">
+            <span class="ct-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16M9 21v-5h6v5M8 8h2M14 8h2M8 12h2M14 12h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="ct-choice-for">企業・お店の方</span>
+            <b>協賛を 考えている</b>
+            <span class="ct-choice-sub">カードになる会社を募集中です</span>
+            <span class="ct-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-    <section class="section">
-      <div class="container prose">
-        <h2>協賛のご案内</h2>
-        <div class="card">
-          <p>協賛金</p>
-          <p class="price">1口 15,000円</p>
-          <ul class="benefit-list">
-            <li>職業カードの裏面に企業ロゴと紹介文を掲載します</li>
-            <li>子どもたちにわかりやすい言葉で、事業内容や魅力を伝えます</li>
-            <li>地元の親子に向けた認知度アップ・採用ブランディングの機会になります</li>
-            <li>このサイトの「おしごと一覧」ページに掲載します</li>
+    <!-- 2. 親子・一般の方：まずはよくある質問。index.html・faq.html と同じ内容 -->
+    <section class="section ct-family" id="family">
+      <div class="container">
+        <p class="kicker">親子・一般の方へ</p>
+        <h2 class="section-title">まずは よくある質問を<br class="sp-only">見てみてください</h2>
+        <div class="faq faq-list">
+          <details><summary>何歳から遊べますか？</summary><p>小学生とその保護者の方を対象にしています。親子で一緒にご参加ください。</p></details>
+          <details><summary>どれくらい時間がかかりますか？</summary><p>1回あたり15〜30分ほどです。</p></details>
+          <details><summary>参加費はかかりますか？</summary><p>イベントごとに異なります。各イベントの案内をご確認ください。</p></details>
+          <details><summary>予約は必要ですか？</summary><p>イベントごとに異なります。最新情報はInstagramでお知らせします。</p></details>
+        </div>
+        <p class="ct-next">解決しなかったときは、<a href="#form">下のフォーム</a>からどうぞ。</p>
+      </div>
+    </section>
+
+    <!-- 3. 企業・お店の方：協賛のご案内 -->
+    <section class="section ct-company" id="company">
+      <div class="container">
+        <p class="kicker">企業・お店の方へ</p>
+        <h2 class="section-title">御社のおしごとが、<br class="sp-only">カードになります</h2>
+        <p class="section-lead">職業人生ゲームでは、子どもたちがあそびの中で地元の会社に出会います。協賛いただいた会社のおしごとは、イラスト入りの「職業カード」になります。</p>
+
+        <div class="ct-card-row">
+          <div class="ct-cards" aria-label="職業カードの例（印刷会社 カンプリ）">
+            <img class="ct-card front" src="images/cards/01-front.webp" alt="カードのおもて：おしごとのイラスト" width="521" height="800" loading="lazy">
+            <img class="ct-card back" src="images/cards/01-back.webp" alt="カードのうら：会社の写真と紹介" width="521" height="800" loading="lazy">
+          </div>
+          <ul class="ct-benefits">
+            <li class="sq-red"><b>カードのうらに 会社を紹介</b><span>会社名・ロゴ・写真と、子どもにわかる言葉でおしごとを紹介します。</span></li>
+            <li class="sq-green"><b>おしごと一覧に 掲載</b><span>このサイトの<a href="sponsors.html">おしごと一覧</a>にも載ります。</span></li>
+            <li class="sq-gold"><b>地元の親子に 知ってもらえる</b><span>イベント会場で、親子が一緒にカードを見て話します。</span></li>
           </ul>
         </div>
 
-        <h2>お問い合わせフォーム</h2>
-        <div class="form-embed card">
+        <div class="ct-price">
+          <p class="ct-price-label">協賛金</p>
+          <p class="ct-price-num">1口 <b>15,000</b>円</p>
+          <p class="ct-price-note">いまは <b>吹田産業フェア（2027年5月）</b>に向けて、吹田の企業・お店を募集しています。</p>
+        </div>
+
+        <h3 class="ct-sub">協賛までの流れ</h3>
+        <ol class="ct-steps">
+          <li class="sq-red"><span>1</span><b>フォームから連絡</b><small>会社名の欄もご記入ください</small></li>
+          <li class="sq-gold"><span>2</span><b>ご説明・打ち合わせ</b><small>おしごとの内容をうかがいます</small></li>
+          <li class="sq-green"><span>3</span><b>カードをつくる</b><small>イラストと紹介文をつくります</small></li>
+          <li class="sq-blue"><span>4</span><b>イベントで使われる</b><small>子どもたちがカードに出会います</small></li>
+        </ol>
+        <p class="ct-tmp">※ 流れは仮です。実際の手順に合わせて直します</p>
+      </div>
+    </section>
+
+    <!-- 4. フォーム（Googleフォーム） -->
+    <section class="section ct-form" id="form">
+      <div class="container">
+        <p class="kicker">フォーム</p>
+        <h2 class="section-title">お問い合わせフォーム</h2>
+        <p class="section-lead">親子・一般の方も、企業の方も、こちらからご連絡ください。</p>
+        <div class="form-embed">
           <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfTiD3aFvL4E648sovrdSvlRffPIRJu-kLLGPMNiMInuebyIw/viewform?embedded=true" title="お問い合わせフォーム" loading="lazy">読み込んでいます…</iframe>
         </div>
         <p class="form-embed-note">フォームが表示されない場合は<a href="https://docs.google.com/forms/d/e/1FAIpQLSfTiD3aFvL4E648sovrdSvlRffPIRJu-kLLGPMNiMInuebyIw/viewform" target="_blank" rel="noopener">こちらから開いてください</a>。</p>

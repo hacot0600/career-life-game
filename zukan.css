@@ -44,7 +44,7 @@
 .zk-count { margin: 14px 0 0; font-weight: 700; }
 .zk-count b { font-family: var(--round); font-size: 34px; color: var(--sq-red); margin-right: 2px; }
 .zk-fan { height: 360px; }
-.zk-fan > img {
+.zk-fan > img[class^="f"] {
   position: absolute;
   width: 46%;
   max-width: 220px;
@@ -62,9 +62,10 @@
 .zk-fan .f3 { transform: translateX(-50%) rotate(16deg); }
 .zk-fan:hover .f1 { transform: translateX(-50%) rotate(-24deg); }
 .zk-fan:hover .f3 { transform: translateX(-50%) rotate(24deg); }
-.zk-haniwa { position: absolute; z-index: 3; left: 0; bottom: -20px; width: 86px; animation: mv-float 4s ease-in-out infinite; }
-.zk-haniwa img { width: 100%; }
-.zk-haniwa .bubble { position: absolute; left: 85%; top: -18px; white-space: nowrap; }
+.zk-kid { position: absolute; z-index: 3; left: 0; bottom: -30px; width: 70px; animation: mv-float 4s ease-in-out infinite; }
+.zk-kid img { width: 100%; }
+.zk-girl { position: absolute; z-index: 3; right: 0; bottom: -30px; width: 70px; animation: mv-float 4.6s ease-in-out infinite; }
+.zk-kid .bubble { position: absolute; left: 85%; top: -18px; white-space: nowrap; }
 
 /* ---------- 地域タブ ---------- */
 .zk-body { padding: 0 0 80px; }
@@ -215,8 +216,9 @@
   .zk-hero { grid-template-columns: 1fr; text-align: center; padding: 80px 6vw 70px; }
   .zk-hero { padding: 72px 6vw 56px; gap: 18px; }
   .zk-fan { height: 210px; }
-  .zk-fan > img { width: 30%; top: 10px; }
-  .zk-haniwa { width: 64px; left: 4%; bottom: -30px; }
+  .zk-fan > img[class^="f"] { width: 30%; top: 10px; }
+  .zk-kid { width: 50px; left: 4%; bottom: -36px; }
+  .zk-girl { width: 50px; right: 4%; bottom: -36px; }
   .zk-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 16px; }
   .zk-grid .zk-item:nth-child(n) { transform: none; }
   .zk-grid .zk-item:nth-child(even) { transform: translateY(26px); }
@@ -231,7 +233,7 @@
   .zk-chip { font-size: 14px; padding: 6px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .zk-haniwa { animation: none; }
+  .zk-kid, .zk-girl { animation: none; }
 }
 /* カードの後ろの色が画面の外にはみ出して、横に動いてしまうのを防ぐ */
 .zk-body { overflow-x: hidden; overflow-x: clip; }

@@ -503,7 +503,7 @@
   line-height: 1.4;
   text-align: center;
 }
-.mv-haniwa {
+.mv-kid {
   position: absolute;
   right: 0;
   bottom: -10px;
@@ -512,8 +512,8 @@
   gap: 4px;
   flex-direction: row-reverse;
 }
-.mv-haniwa img { width: 74px; height: auto; animation: wiggle 3s ease-in-out infinite; transform-origin: bottom center; }
-.mv-haniwa .bubble::after {
+.mv-kid img { width: 66px; height: auto; animation: wiggle 3s ease-in-out infinite; transform-origin: bottom center; }
+.mv-kid .bubble::after {
   content: "";
   position: absolute;
   right: -11px;
@@ -544,9 +544,9 @@
 .flow-flag { position: absolute; width: 54px; top: -40px; right: 6px; }
 
 .faq-top .container { position: relative; }
-.faq-haniwa { display: flex; justify-content: center; align-items: flex-end; gap: 8px; margin-bottom: 6px; }
-.faq-haniwa img { width: 62px; animation: wiggle 3s ease-in-out infinite; transform-origin: bottom center; }
-.faq-haniwa .bubble::after {
+.faq-kid { display: flex; justify-content: center; align-items: flex-end; gap: 8px; margin-bottom: 6px; }
+.faq-kid img { width: 52px; animation: wiggle 3s ease-in-out infinite; transform-origin: bottom center; }
+.faq-kid .bubble::after {
   content: "";
   position: absolute;
   right: -11px;
@@ -560,19 +560,19 @@
 
 @media (max-aspect-ratio: 4/5), (max-width: 600px) {
   .mv-text { position: relative; }
-  .mv-haniwa { right: -2px; bottom: 30px; }
-  .mv-haniwa img { width: 54px; }
-  .mv-haniwa .bubble { font-size: 11px; padding: 4px 8px; }
+  .mv-kid { right: -2px; bottom: 30px; }
+  .mv-kid img { width: 48px; }
+  .mv-kid .bubble { font-size: 11px; padding: 4px 8px; }
   .deco-flag { width: 56px; top: -40px; }
   .deco-spark { width: 48px; top: -36px; }
   .people img { height: 90px; }
   .people img:nth-child(3) { height: 70px; }
   .people { margin-bottom: -72px; }
 }
-@media (prefers-reduced-motion: reduce) { .mv-haniwa img, .faq-haniwa img { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .mv-kid img, .faq-kid img { animation: none; } }
 @media (max-aspect-ratio: 4/5), (max-width: 600px) {
-  /* スマホではボタンに重ならないよう、はにわを「つぎの出店」の下に置く */
-  .mv-haniwa { position: static; justify-content: center; align-items: center; margin-top: 8px; }
+  /* スマホではボタンに重ならないよう、女の子を「つぎの出店」の下に置く */
+  .mv-kid { position: static; justify-content: center; align-items: center; margin-top: 8px; }
 }
 
 /* ---------- デモの入口：始める前にイメージできるように ---------- */
@@ -685,8 +685,10 @@
   position: absolute;
   left: -30px;
   top: 0;
-  width: 26px;
+  width: 28px;
   height: auto;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
   transition: transform 0.45s cubic-bezier(.3, 1.6, .5, 1);
   pointer-events: none;
 }
@@ -705,7 +707,7 @@
   }
   .track.is-on { transform: translateY(0); }
   .track-sq { width: 20px; height: 20px; font-size: 10px; }
-  .track-pawn { left: 0; top: auto; bottom: -26px; width: 20px; }
+  .track-pawn { left: 0; top: auto; bottom: -26px; width: 22px; }
 }
 
 /* ---------- ほんものの職業カード ---------- */
@@ -859,7 +861,7 @@
 .op-squares i:nth-child(2) { animation-delay: 0.3s; }
 .op-squares i:nth-child(3) { animation-delay: 0.45s; }
 .op-squares i:nth-child(4) { animation-delay: 0.6s; }
-.op-squares img { width: 60px; margin-left: 4px; animation: op-hop 0.9s 0.7s ease-out both; }
+.op-squares img { width: 46px; margin-left: 4px; animation: op-hop 0.9s 0.7s ease-out both; }
 @keyframes op-pop { from { transform: translateY(-60px) scale(0.3); opacity: 0; } }
 @keyframes op-hop {
   0% { transform: translate(-260px, 0); opacity: 0; }
@@ -896,7 +898,7 @@
 }
 @media (max-width: 600px) {
   .op-squares i { width: 40px; height: 40px; }
-  .op-squares img { width: 46px; }
+  .op-squares img { width: 36px; }
 }
 
 /* ---------- 動く目印：ボタンの横でサイコロがはねる ---------- */

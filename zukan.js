@@ -53,3 +53,17 @@
   modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
 })();
+
+// カードが画面に入ったら、後ろの色の図形を持ち上げる（動きを減らす設定の人には動かさない）
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  document.body.classList.add("js-pop");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("is-in");
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll(".zk-item").forEach((el) => io.observe(el));
+})();

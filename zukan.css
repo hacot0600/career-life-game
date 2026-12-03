@@ -237,3 +237,9 @@
 }
 /* カードの後ろの色が画面の外にはみ出して、横に動いてしまうのを防ぐ */
 .zk-body { overflow-x: hidden; overflow-x: clip; }
+
+/* ---------- カードが画面に入ると、後ろの色がふわっと持ち上がる ---------- */
+.js-pop .zk-card::before { transform: translateY(40px) rotate(-4deg) scale(0.85); opacity: 0; transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.4s; }
+.js-pop .zk-item:nth-child(even) .zk-card::before { transform: translateY(40px) rotate(5deg) scale(0.85); }
+.js-pop .zk-item.is-in .zk-card::before { transform: rotate(-4deg); opacity: 0.9; }
+.js-pop .zk-item.is-in:nth-child(even) .zk-card::before { transform: rotate(5deg); }

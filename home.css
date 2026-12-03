@@ -1024,3 +1024,7 @@
 .round-badge span { max-width: 62%; }
 .round-badge b { font-size: 16px; white-space: nowrap; letter-spacing: -0.5px; }
 @media (max-width: 600px) { .round-badge b { font-size: 13px; } .round-badge text { font-size: 15px; } }
+
+/* 2026-12 バランス調整 */
+.home .lead-target { color: var(--ink); background: linear-gradient(transparent 60%, var(--board) 60%); padding: 0 2px; }
+.home .faq-top { background: #fff; }

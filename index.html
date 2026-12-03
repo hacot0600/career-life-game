@@ -64,7 +64,7 @@
         <img class="deco deco-spark" src="images/board/sparkle.webp" alt="" aria-hidden="true">
         <p class="kicker">職業人生ゲームって？</p>
         <h2 class="section-title">サイコロをふって、<br class="sp-only">おしごとカードを集めよう</h2>
-        <p class="section-lead">子ども向けの職業体験すごろくです。止まったマスで、いろいろなおしごとに出会います。</p>
+        <p class="section-lead"><b class="lead-target">小学生と保護者</b>が いっしょにあそぶ、職業体験すごろくです。止まったマスで、いろいろなおしごとに出会います。</p>
         <ol class="how-steps">
           <li class="how-step">
             <span class="how-num">1</span>
@@ -97,60 +97,6 @@
             <p>学校の職業体験で触れられる仕事は限られていて、親や身近な大人の仕事以外を知る機会はなかなかありません。遊びながらたくさんの仕事と地元の企業に出会い、「どのカードが気になった？」と親子で話すきっかけにしてほしいと考えています。</p>
             <p class="how-org">企画・運営：<a href="organizer.html">AporTar</a>（高槻市・吹田市で地域のイベントを手伝っているボランティア団体）<br>共同企画：<a href="https://mtk-jp.co.jp/" target="_blank" rel="noopener">株式会社MTK</a>（高槻市の人材派遣会社）</p>
           </div>
-          <dl class="how-facts">
-            <div><dt>対象</dt><dd>小学生と保護者</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- ほんものの職業カード：タップでうらがえる。画像は images/cards/01-front.webp / card-back.jpg -->
-    <section class="section realcard" id="card">
-      <div class="container realcard-inner">
-        <div class="realcard-text">
-          <p class="kicker kicker-left">ほんものの職業カード</p>
-          <h2 class="section-title title-left">カードのうらには、<br>地元の会社がいる</h2>
-          <p><span class="face-tag tag-front">おもて</span>おしごとのイラストと、「どんなときに たすけてくれるか」が書いてあります。</p>
-          <p><span class="face-tag tag-back">うら</span>そのおしごとをしている高槻の会社の写真と紹介。QRコードから、会社のホームページも見られます。</p>
-          <button type="button" class="btn flip-btn" id="flip-btn">カードを うらがえす</button>
-        </div>
-        <div class="flip" id="flip" role="img" aria-label="職業カードの例（印刷会社 カンプリ）。おもてはおしごとのイラスト、うらは会社の紹介">
-          <div class="flip-inner">
-            <img class="flip-face flip-front" src="images/cards/01-front.webp" alt="" width="521" height="800" loading="lazy">
-            <img class="flip-face flip-back" src="images/cards/01-back.webp" alt="" width="521" height="800" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 出会えるおしごと：カードのイラストと業種。全部はおしごと一覧へ -->
-    <section class="section jobs" id="jobs">
-      <div class="container">
-        <p class="kicker">出会えるおしごと</p>
-        <h2 class="section-title">どんなおしごとに 出会えるかな？</h2>
-        <p class="section-lead">カードには、高槻の会社のほんもののおしごとが描かれています。</p>
-        <ul class="jobs-grid" id="jobs-grid">
-          <li><button type="button" class="job-tile" data-card="01" aria-label="印刷会社のカードを見る"><img src="images/jobs/insatsu.webp" alt="" loading="lazy" width="380" height="285"><span>印刷会社</span></button></li>
-          <li><button type="button" class="job-tile" data-card="02" aria-label="林業・木材加工のカードを見る"><img src="images/jobs/ringyo.webp" alt="" loading="lazy" width="380" height="285"><span>林業・木材加工</span></button></li>
-          <li><button type="button" class="job-tile" data-card="03" aria-label="造園業のカードを見る"><img src="images/jobs/zoen.webp" alt="" loading="lazy" width="380" height="285"><span>造園業</span></button></li>
-          <li><button type="button" class="job-tile" data-card="04" aria-label="清掃会社のカードを見る"><img src="images/jobs/seiso.webp" alt="" loading="lazy" width="380" height="285"><span>清掃会社</span></button></li>
-          <li><button type="button" class="job-tile" data-card="05" aria-label="福祉のカードを見る"><img src="images/jobs/fukushi.webp" alt="" loading="lazy" width="380" height="285"><span>福祉</span></button></li>
-          <li><button type="button" class="job-tile" data-card="06" aria-label="行政書士のカードを見る"><img src="images/jobs/gyoseishoshi.webp" alt="" loading="lazy" width="380" height="285"><span>行政書士</span></button></li>
-          <li><button type="button" class="job-tile" data-card="07" aria-label="病院のカードを見る"><img src="images/jobs/byoin.webp" alt="" loading="lazy" width="380" height="285"><span>病院</span></button></li>
-          <li><button type="button" class="job-tile" data-card="08" aria-label="古着屋のカードを見る"><img src="images/jobs/furugi.webp" alt="" loading="lazy" width="380" height="285"><span>古着屋</span></button></li>
-          <li><button type="button" class="job-tile" data-card="09" aria-label="不動産のカードを見る"><img src="images/jobs/fudosan.webp" alt="" loading="lazy" width="380" height="285"><span>不動産</span></button></li>
-          <li><button type="button" class="job-tile" data-card="10" aria-label="消防のカードを見る"><img src="images/jobs/shobo.webp" alt="" loading="lazy" width="380" height="285"><span>消防</span></button></li>
-          <li><button type="button" class="job-tile" data-card="11" aria-label="精肉屋・スーパーのカードを見る"><img src="images/jobs/seiniku.webp" alt="" loading="lazy" width="380" height="285"><span>精肉屋・スーパー</span></button></li>
-          <li><button type="button" class="job-tile" data-card="12" aria-label="電気屋のカードを見る"><img src="images/jobs/denki.webp" alt="" loading="lazy" width="380" height="285"><span>電気屋</span></button></li>
-          <li><button type="button" class="job-tile" data-card="13" aria-label="工務店のカードを見る"><img src="images/jobs/komuten.webp" alt="" loading="lazy" width="380" height="285"><span>工務店</span></button></li>
-          <li><button type="button" class="job-tile" data-card="14" aria-label="運送業のカードを見る"><img src="images/jobs/unso.webp" alt="" loading="lazy" width="380" height="285"><span>運送業</span></button></li>
-          <li><button type="button" class="job-tile" data-card="15" aria-label="自動車のカードを見る"><img src="images/jobs/jidosha.webp" alt="" loading="lazy" width="380" height="285"><span>自動車</span></button></li>
-          <li><button type="button" class="job-tile" data-card="16" aria-label="水道会社のカードを見る"><img src="images/jobs/suido.webp" alt="" loading="lazy" width="380" height="285"><span>水道会社</span></button></li>
-        </ul>
-        <p class="center jobs-more-wrap"><button type="button" class="btn" id="jobs-more">16種類ぜんぶ見る</button></p>
-        <p class="center jobs-hint">絵をタップすると、ほんもののカードが見られます</p>
-        <div class="people" aria-hidden="true">
-          <img src="images/board/cleaner.webp" alt=""><img src="images/board/worker.webp" alt=""><img src="images/board/police.webp" alt=""><img src="images/board/doctor.webp" alt=""><img src="images/board/lawyer.webp" alt="">
         </div>
       </div>
     </section>
@@ -208,6 +154,58 @@
       </div>
     </section>
 
+    <!-- ほんものの職業カード：タップでうらがえる。画像は images/cards/01-front.webp / card-back.jpg -->
+    <section class="section realcard" id="card">
+      <div class="container realcard-inner">
+        <div class="realcard-text">
+          <p class="kicker kicker-left">ほんものの職業カード</p>
+          <h2 class="section-title title-left">カードのうらには、<br>地元の会社がいる</h2>
+          <p><span class="face-tag tag-front">おもて</span>おしごとのイラストと、「どんなときに たすけてくれるか」が書いてあります。</p>
+          <p><span class="face-tag tag-back">うら</span>そのおしごとをしている高槻の会社の写真と紹介。QRコードから、会社のホームページも見られます。</p>
+          <button type="button" class="btn flip-btn" id="flip-btn">カードを うらがえす</button>
+        </div>
+        <div class="flip" id="flip" role="img" aria-label="職業カードの例（印刷会社 カンプリ）。おもてはおしごとのイラスト、うらは会社の紹介">
+          <div class="flip-inner">
+            <img class="flip-face flip-front" src="images/cards/01-front.webp" alt="" width="521" height="800" loading="lazy">
+            <img class="flip-face flip-back" src="images/cards/01-back.webp" alt="" width="521" height="800" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 出会えるおしごと：カードのイラストと業種。全部はおしごと一覧へ -->
+    <section class="section jobs" id="jobs">
+      <div class="container">
+        <p class="kicker">出会えるおしごと</p>
+        <h2 class="section-title">どんなおしごとに 出会えるかな？</h2>
+        <p class="section-lead">カードには、高槻の会社のほんもののおしごとが描かれています。</p>
+        <ul class="jobs-grid" id="jobs-grid">
+          <li><button type="button" class="job-tile" data-card="01" aria-label="印刷会社のカードを見る"><img src="images/jobs/insatsu.webp" alt="" loading="lazy" width="380" height="285"><span>印刷会社</span></button></li>
+          <li><button type="button" class="job-tile" data-card="02" aria-label="林業・木材加工のカードを見る"><img src="images/jobs/ringyo.webp" alt="" loading="lazy" width="380" height="285"><span>林業・木材加工</span></button></li>
+          <li><button type="button" class="job-tile" data-card="03" aria-label="造園業のカードを見る"><img src="images/jobs/zoen.webp" alt="" loading="lazy" width="380" height="285"><span>造園業</span></button></li>
+          <li><button type="button" class="job-tile" data-card="04" aria-label="清掃会社のカードを見る"><img src="images/jobs/seiso.webp" alt="" loading="lazy" width="380" height="285"><span>清掃会社</span></button></li>
+          <li><button type="button" class="job-tile" data-card="05" aria-label="福祉のカードを見る"><img src="images/jobs/fukushi.webp" alt="" loading="lazy" width="380" height="285"><span>福祉</span></button></li>
+          <li><button type="button" class="job-tile" data-card="06" aria-label="行政書士のカードを見る"><img src="images/jobs/gyoseishoshi.webp" alt="" loading="lazy" width="380" height="285"><span>行政書士</span></button></li>
+          <li><button type="button" class="job-tile" data-card="07" aria-label="病院のカードを見る"><img src="images/jobs/byoin.webp" alt="" loading="lazy" width="380" height="285"><span>病院</span></button></li>
+          <li><button type="button" class="job-tile" data-card="08" aria-label="古着屋のカードを見る"><img src="images/jobs/furugi.webp" alt="" loading="lazy" width="380" height="285"><span>古着屋</span></button></li>
+          <li><button type="button" class="job-tile" data-card="09" aria-label="不動産のカードを見る"><img src="images/jobs/fudosan.webp" alt="" loading="lazy" width="380" height="285"><span>不動産</span></button></li>
+          <li><button type="button" class="job-tile" data-card="10" aria-label="消防のカードを見る"><img src="images/jobs/shobo.webp" alt="" loading="lazy" width="380" height="285"><span>消防</span></button></li>
+          <li><button type="button" class="job-tile" data-card="11" aria-label="精肉屋・スーパーのカードを見る"><img src="images/jobs/seiniku.webp" alt="" loading="lazy" width="380" height="285"><span>精肉屋・スーパー</span></button></li>
+          <li><button type="button" class="job-tile" data-card="12" aria-label="電気屋のカードを見る"><img src="images/jobs/denki.webp" alt="" loading="lazy" width="380" height="285"><span>電気屋</span></button></li>
+          <li><button type="button" class="job-tile" data-card="13" aria-label="工務店のカードを見る"><img src="images/jobs/komuten.webp" alt="" loading="lazy" width="380" height="285"><span>工務店</span></button></li>
+          <li><button type="button" class="job-tile" data-card="14" aria-label="運送業のカードを見る"><img src="images/jobs/unso.webp" alt="" loading="lazy" width="380" height="285"><span>運送業</span></button></li>
+          <li><button type="button" class="job-tile" data-card="15" aria-label="自動車のカードを見る"><img src="images/jobs/jidosha.webp" alt="" loading="lazy" width="380" height="285"><span>自動車</span></button></li>
+          <li><button type="button" class="job-tile" data-card="16" aria-label="水道会社のカードを見る"><img src="images/jobs/suido.webp" alt="" loading="lazy" width="380" height="285"><span>水道会社</span></button></li>
+        </ul>
+        <p class="center jobs-more-wrap"><button type="button" class="btn" id="jobs-more">16種類ぜんぶ見る</button></p>
+        <p class="center jobs-hint">絵をタップすると、ほんもののカードが見られます</p>
+        <div class="people" aria-hidden="true">
+          <img src="images/board/cleaner.webp" alt=""><img src="images/board/worker.webp" alt=""><img src="images/board/police.webp" alt=""><img src="images/board/doctor.webp" alt=""><img src="images/board/lawyer.webp" alt="">
+        </div>
+      </div>
+    </section>
+
+
     <!-- これまでの実績：数字は出店のたびに書き換える -->
     <section class="section stats" id="stats">
       <div class="container">
@@ -233,19 +231,19 @@
       </div>
     </section>
 
-    <!-- 協賛企業：ロゴは images/sponsors/。script.js が自動で流す -->
-    <section class="section partners" id="partners">
+
+    <!-- 参加の流れ：すごろくのマスのように並べる -->
+    <section class="section section-alt flow" id="flow">
       <div class="container">
-        <p class="kicker">協賛企業</p>
-        <h2 class="section-title">地元の会社が、カードになっています</h2>
-        <p class="section-lead">職業カードは、高槻の企業・お店のみなさまのご協力でつくっています。</p>
-      </div>
-      <div class="logo-strip" aria-label="協賛企業のロゴ">
-        <div class="logo-track" id="logo-track"></div>
-      </div>
-      <div class="container partners-foot">
-        <a class="btn" href="sponsors.html">おしごと一覧を見る</a>
-        <p class="partners-wanted"><strong>吹田産業フェアの協賛企業を募集しています。</strong>御社のおしごとが職業カードになり、カードのうらとこのサイトに会社名・ロゴが載ります。<br><a href="contact.html">お問い合わせはこちら</a></p>
+        <p class="kicker">参加の流れ</p>
+        <h2 class="section-title">当日は こんなふうに あそべます</h2>
+        <ol class="flow-steps">
+          <li class="flow-step sq-red"><img class="flow-flag" src="images/board/flag.webp" alt="" aria-hidden="true"><span class="flow-num">START</span><h3>ブースをさがす</h3><p>オレンジ色の「職業人生ゲーム」ののぼりが目印です。</p></li>
+          <li class="flow-step sq-gold"><span class="flow-num">2</span><h3>スタッフに声をかける</h3><p>空いている席にご案内します。ルールはスタッフが説明します。</p></li>
+          <li class="flow-step sq-green"><span class="flow-num">3</span><h3>親子であそぶ</h3><p>1回15〜30分。何人でも参加できます。</p></li>
+          <li class="flow-step sq-blue"><img class="flow-flag" src="images/board/goal-flag.webp" alt="" aria-hidden="true"><span class="flow-num">GOAL</span><h3>カードの会社を見てみる</h3><p>気になったおしごとを、家族で話してみてください。</p></li>
+        </ol>
+        <p class="flow-note">会場や時間はイベントごとに異なります。<a href="#schedule">今後のスケジュール</a>をご確認ください。</p>
       </div>
     </section>
 
@@ -292,22 +290,8 @@
         </ul>
       </div>
     </section>
-    <!-- 参加の流れ：すごろくのマスのように並べる -->
-    <section class="section section-alt flow" id="flow">
-      <div class="container">
-        <p class="kicker">参加の流れ</p>
-        <h2 class="section-title">当日は こんなふうに あそべます</h2>
-        <ol class="flow-steps">
-          <li class="flow-step sq-red"><img class="flow-flag" src="images/board/flag.webp" alt="" aria-hidden="true"><span class="flow-num">START</span><h3>ブースをさがす</h3><p>オレンジ色の「職業人生ゲーム」ののぼりが目印です。</p></li>
-          <li class="flow-step sq-gold"><span class="flow-num">2</span><h3>スタッフに声をかける</h3><p>空いている席にご案内します。ルールはスタッフが説明します。</p></li>
-          <li class="flow-step sq-green"><span class="flow-num">3</span><h3>親子であそぶ</h3><p>1回15〜30分。何人でも参加できます。</p></li>
-          <li class="flow-step sq-blue"><img class="flow-flag" src="images/board/goal-flag.webp" alt="" aria-hidden="true"><span class="flow-num">GOAL</span><h3>カードの会社を見てみる</h3><p>気になったおしごとを、家族で話してみてください。</p></li>
-        </ol>
-        <p class="flow-note">会場や時間はイベントごとに異なります。<a href="#schedule">今後のスケジュール</a>をご確認ください。</p>
-      </div>
-    </section>
 
-    <!-- よくある質問：faq.html と同じ内容。増やすときは両方に足す -->
+    <!-- よくある質問：faq.html・contact.html と同じ内容。増やすときは3か所に足す -->
     <section class="section faq-top" id="faq">
       <div class="container">
         <p class="kicker">よくある質問</p>
@@ -318,7 +302,6 @@
           <details><summary>どれくらい時間がかかりますか？</summary><p>1回あたり15〜30分ほどです。</p></details>
           <details><summary>参加費はかかりますか？</summary><p>イベントごとに異なります。各イベントの案内をご確認ください。</p></details>
           <details><summary>予約は必要ですか？</summary><p>イベントごとに異なります。最新情報はInstagramでお知らせします。</p></details>
-          <details><summary>企業として協賛するにはどうすればいいですか？</summary><p><a href="contact.html">お問い合わせ</a>のページからご連絡ください。</p></details>
         </div>
       </div>
     </section>
@@ -328,10 +311,10 @@
         <img class="closing-kids" src="images/board/kids.webp" alt="" aria-hidden="true">
         <img class="closing-flag" src="images/board/goal-flag.webp" alt="" aria-hidden="true">
         <p class="closing-lead">2027年5月</p>
-        <h2 class="closing-title">吹田産業フェアで 会いましょう！</h2>
+        <h2 class="closing-title">吹田産業フェアで<br class="sp-only"> 会いましょう！</h2>
         <p>日時や会場が決まったら、Instagramでお知らせします。</p>
         <p class="closing-btns">
-          <a class="btn closing-btn" href="#schedule">スケジュールを見る</a>
+          <a class="btn closing-btn" href="sponsors.html">おしごと一覧を見る</a>
           <a class="btn btn-outline closing-btn" href="https://www.instagram.com/aportar10626/" target="_blank" rel="noopener">Instagramをフォロー</a>
         </p>
       </div>

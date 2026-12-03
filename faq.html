@@ -4,38 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>よくある質問｜職業人生ゲーム</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Yomogi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="contact.css">
 </head>
-<body>
+<body class="home ct-page">
   <header id="site-header" class="site-header"></header>
 
   <main>
-    <div class="page-header">
-      <h1>よくある質問</h1>
-    </div>
+    <section class="ct-hero ct-hero-sm">
+      <div class="container">
+        <p class="kicker">よくある質問</p>
+        <h1 class="ct-title">気になることは<br class="sp-only"> ありますか？</h1>
+        <img class="ct-hero-kid" src="images/board/boy.webp" alt="" aria-hidden="true">
+      </div>
+    </section>
 
-    <section class="section">
-      <div class="container prose faq">
-        <details>
-          <summary>何歳から遊べますか？</summary>
-          <p>小学生とその保護者の方を対象にしています。親子で一緒にご参加ください。</p>
-        </details>
-        <details>
-          <summary>どれくらい時間がかかりますか？</summary>
-          <p>1回あたり15〜30分ほどです。</p>
-        </details>
-        <details>
-          <summary>参加費はかかりますか？</summary>
-          <p>イベントごとに異なります。各イベントの案内をご確認ください。</p>
-        </details>
-        <details>
-          <summary>予約は必要ですか？</summary>
-          <p>イベントごとに異なります。最新情報はInstagramでお知らせします。</p>
-        </details>
-        <details>
-          <summary>企業として協賛するにはどうすればいいですか？</summary>
-          <p><a href="contact.html">お問い合わせ</a>のページからご連絡ください。</p>
-        </details>
+    <!-- index.html・contact.html と同じ内容。増やすときは3か所に足す -->
+    <section class="section ct-family">
+      <div class="container">
+        <div class="faq faq-list">
+          <details><summary>何歳から遊べますか？</summary><p>小学生とその保護者の方を対象にしています。親子で一緒にご参加ください。</p></details>
+          <details><summary>どれくらい時間がかかりますか？</summary><p>1回あたり15〜30分ほどです。</p></details>
+          <details><summary>参加費はかかりますか？</summary><p>イベントごとに異なります。各イベントの案内をご確認ください。</p></details>
+          <details><summary>予約は必要ですか？</summary><p>イベントごとに異なります。最新情報はInstagramでお知らせします。</p></details>
+        </div>
+        <p class="ct-next ct-next-sm">ほかに知りたいことは <a href="contact.html#form">お問い合わせ</a> からどうぞ。<br>協賛をお考えの企業の方は <a href="contact.html#company">協賛のご案内</a> をご覧ください。</p>
       </div>
     </section>
   </main>

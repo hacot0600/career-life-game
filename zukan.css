@@ -233,3 +233,5 @@
 @media (prefers-reduced-motion: reduce) {
   .zk-haniwa { animation: none; }
 }
+/* カードの後ろの色が画面の外にはみ出して、横に動いてしまうのを防ぐ */
+.zk-body { overflow-x: hidden; overflow-x: clip; }

@@ -252,3 +252,6 @@ main { overflow-x: hidden; overflow-x: clip; }
   .org-line span:nth-child(-n+2) { display: inline; }
   .org-line span:nth-child(2)::after { content: ""; display: block; }
 }
+@media (max-width: 760px) {
+  .nums .num-label { white-space: nowrap; font-size: 13px; }
+}

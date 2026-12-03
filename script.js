@@ -5,7 +5,6 @@ const NAV_ITEMS = [
   { href: "index.html#intro", label: "職業人生ゲームについて" },
   { href: "sponsors.html", label: "おしごと一覧" },
   { href: "organizer.html", label: "主催について" },
-  { href: "support.html", label: "賛助企業" },
   { href: "faq.html", label: "よくある質問" },
 ];
 

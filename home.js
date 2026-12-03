@@ -55,7 +55,7 @@
         (st, i) =>
           `<a href="#${st.id}" class="track-sq sq-${COLORS[i % 4]}" data-i="${i}" title="${st.label}"><span>${st.id === "closing" ? "G" : i + 1}</span></a>`
       ).join("") +
-      '<img class="track-pawn" id="track-pawn" src="images/board/haniwa.webp" alt="">';
+      '<img class="track-pawn" id="track-pawn" src="images/board/girl-face.webp" alt="">';
     const pawn = document.getElementById("track-pawn");
     const squares = [...track.querySelectorAll(".track-sq")];
     const move = (i) => {

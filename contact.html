@@ -20,16 +20,16 @@
       <div class="container">
         <p class="kicker">お問い合わせ</p>
         <h1 class="ct-title">どんなことでも、<br class="sp-only">お気軽に どうぞ。</h1>
-        <p class="ct-lead">あてはまる方を選んでください。</p>
-        <div class="ct-choices">
-          <a class="ct-choice sq-red" href="#family">
+        <p class="ct-lead">あてはまる方を選ぶと、下の内容が切りかわります。</p>
+        <div class="ct-choices" role="tablist" aria-label="お問い合わせの種類">
+          <a class="ct-choice sq-red" href="#family" role="tab" data-tab="family" aria-controls="family">
             <img src="images/board/girl-face.webp" alt="" aria-hidden="true">
             <span class="ct-choice-for">親子・一般の方</span>
             <b>あそびに 行きたい</b>
             <span class="ct-choice-sub">参加や当日のことについて</span>
             <span class="ct-arrow" aria-hidden="true">↓</span>
           </a>
-          <a class="ct-choice sq-blue" href="#company">
+          <a class="ct-choice sq-blue" href="#company" role="tab" data-tab="company" aria-controls="company">
             <span class="ct-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16M9 21v-5h6v5M8 8h2M14 8h2M8 12h2M14 12h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <span class="ct-choice-for">企業・お店の方</span>
             <b>協賛を 考えている</b>
@@ -40,8 +40,8 @@
       </div>
     </section>
 
-    <!-- 2. 親子・一般の方：まずはよくある質問。index.html・faq.html と同じ内容 -->
-    <section class="section ct-family" id="family">
+    <!-- 2. 親子・一般の方：よくある質問。index.html と同じ内容。上のボタンで 3 と切りかわる（contact.js） -->
+    <section class="section ct-family ct-panel" id="family" role="tabpanel">
       <div class="container">
         <p class="kicker">親子・一般の方へ</p>
         <h2 class="section-title">まずは よくある質問を<br class="sp-only">見てみてください</h2>
@@ -56,7 +56,7 @@
     </section>
 
     <!-- 3. 企業・お店の方：協賛のご案内 -->
-    <section class="section ct-company" id="company">
+    <section class="section ct-company ct-panel" id="company" role="tabpanel">
       <div class="container">
         <p class="kicker">企業・お店の方へ</p>
         <h2 class="section-title">御社のおしごとが、<br class="sp-only">カードになります</h2>
@@ -82,7 +82,7 @@
 
         <h3 class="ct-sub">協賛までの流れ</h3>
         <ol class="ct-steps">
-          <li class="sq-red"><span>1</span><b>フォームから連絡</b><small>会社名の欄もご記入ください</small></li>
+          <li class="sq-red"><span>1</span><b>フォームから連絡</b><small>種類は「協賛について」を選んでください</small></li>
           <li class="sq-gold"><span>2</span><b>ご説明・打ち合わせ</b><small>おしごとの内容をうかがいます</small></li>
           <li class="sq-green"><span>3</span><b>カードをつくる</b><small>イラストと紹介文をつくります</small></li>
           <li class="sq-blue"><span>4</span><b>イベントで使われる</b><small>子どもたちがカードに出会います</small></li>
@@ -96,7 +96,7 @@
       <div class="container">
         <p class="kicker">フォーム</p>
         <h2 class="section-title">お問い合わせフォーム</h2>
-        <p class="section-lead">親子・一般の方も、企業の方も、こちらからご連絡ください。</p>
+        <p class="section-lead">最初に種類を選ぶと、あなたに合った質問に切りかわります。</p>
         <div class="form-embed">
           <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfTiD3aFvL4E648sovrdSvlRffPIRJu-kLLGPMNiMInuebyIw/viewform?embedded=true" title="お問い合わせフォーム" loading="lazy">読み込んでいます…</iframe>
         </div>
@@ -107,5 +107,6 @@
 
   <footer id="site-footer" class="site-footer"></footer>
   <script src="script.js"></script>
+  <script src="contact.js"></script>
 </body>
 </html>

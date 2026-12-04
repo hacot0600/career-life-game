@@ -11,7 +11,6 @@ const PAGES = [
   { path: "index.html", label: "トップ" },
   { path: "sponsors.html", label: "各地の協賛企業" },
   { path: "organizer.html", label: "主催団体" },
-  { path: "faq.html", label: "よくある質問" },
   { path: "contact.html", label: "お問い合わせ" },
 ];
 

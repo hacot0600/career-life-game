@@ -5,7 +5,7 @@ const NAV_ITEMS = [
   { href: "index.html#intro", label: "職業人生ゲームについて" },
   { href: "sponsors.html", label: "おしごと一覧" },
   { href: "organizer.html", label: "主催について" },
-  { href: "faq.html", label: "よくある質問" },
+  { href: "index.html#faq", label: "よくある質問" },
 ];
 
 // Instagram のURLが決まったらここを書き換える

@@ -1028,3 +1028,5 @@
 /* 2026-12 バランス調整 */
 .home .lead-target { color: var(--ink); background: linear-gradient(transparent 60%, var(--board) 60%); padding: 0 2px; }
 .home .faq-top { background: #fff; }
+.home .faq-ask { text-align: center; margin-top: 28px; }
+.home .faq-ask p { margin: 0 0 12px; font-weight: 700; }

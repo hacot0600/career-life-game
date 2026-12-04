@@ -68,11 +68,13 @@
 
 /* ---------- 2. わたしたちについて（境目に写真をまたがせる） ---------- */
 .org-about { position: relative; background: var(--sq-green); color: #fff; padding: 150px 0 170px; }
+.home main > section.org-about { z-index: 3; } /* 下の写真が次のセクションにかぶるように */
 .org-about .container { max-width: 720px; }
 .bridge { position: absolute; z-index: 3; margin: 0; width: min(300px, 46vw); }
 .bridge img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; border: 4px solid #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2); }
 .bridge-top { right: 8vw; top: 0; transform: translateY(-50%) rotate(4deg); }
 .bridge-bottom { left: 8vw; bottom: 0; transform: translateY(50%) rotate(-4deg); }
+.bridge-bottom2 { left: auto; right: 6vw; width: min(240px, 38vw); transform: translateY(62%) rotate(5deg); }
 .js-pop .bridge img { opacity: 0; transform: translateY(30px); transition: 0.7s cubic-bezier(0.3, 1.4, 0.5, 1); }
 .js-pop .bridge.is-in img { opacity: 1; transform: none; }
 .more { position: relative; max-height: 9.5em; overflow: hidden; line-height: 1.9; transition: max-height 0.5s ease; }

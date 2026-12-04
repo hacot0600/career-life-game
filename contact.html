@@ -40,7 +40,7 @@
       </div>
     </section>
 
-    <!-- 2. 親子・一般の方：よくある質問。index.html と同じ内容。上のボタンで 3 と切りかわる（contact.js） -->
+    <!-- 2. 親子・一般の方：よくある質問。index.html と同じ内容。上のボタンで 3 と切りかわる（contact.js）。親子の方にはフォームを出さず、InstagramのDMへ -->
     <section class="section ct-family ct-panel" id="family" role="tabpanel">
       <div class="container">
         <p class="kicker">親子・一般の方へ</p>
@@ -51,11 +51,11 @@
           <details><summary>参加費はかかりますか？</summary><p>イベントごとに異なります。各イベントの案内をご確認ください。</p></details>
           <details><summary>予約は必要ですか？</summary><p>イベントごとに異なります。最新情報はInstagramでお知らせします。</p></details>
         </div>
-        <p class="ct-next">解決しなかったときは、<a href="#form">下のフォーム</a>からどうぞ。</p>
+        <div class="faq-ask ct-ask"><p>ほかに 気になることは、<br class="sp-only">InstagramのDMで お気軽にどうぞ。</p><a class="btn" href="https://www.instagram.com/aportar10626/" target="_blank" rel="noopener">InstagramでDMを送る</a></div>
       </div>
     </section>
 
-    <!-- 3. 企業・お店の方：協賛のご案内 -->
+    <!-- 3. 企業・お店の方：協賛のご案内とフォーム（フォームは協賛の方だけ） -->
     <section class="section ct-company ct-panel" id="company" role="tabpanel">
       <div class="container">
         <p class="kicker">企業・お店の方へ</p>
@@ -82,25 +82,21 @@
 
         <h3 class="ct-sub">協賛までの流れ</h3>
         <ol class="ct-steps">
-          <li class="sq-red"><span>1</span><b>フォームから連絡</b><small>種類は「協賛について」を選んでください</small></li>
+          <li class="sq-red"><span>1</span><b><a href="#form">下のフォーム</a>から連絡</b><small>種類は「協賛について」を選んでください</small></li>
           <li class="sq-gold"><span>2</span><b>ご説明・打ち合わせ</b><small>おしごとの内容をうかがいます</small></li>
           <li class="sq-green"><span>3</span><b>カードをつくる</b><small>イラストと紹介文をつくります</small></li>
           <li class="sq-blue"><span>4</span><b>イベントで使われる</b><small>子どもたちがカードに出会います</small></li>
         </ol>
         <p class="ct-tmp">※ 流れは仮です。実際の手順に合わせて直します</p>
-      </div>
-    </section>
 
-    <!-- 4. フォーム（Googleフォーム） -->
-    <section class="section ct-form" id="form">
-      <div class="container">
-        <p class="kicker">フォーム</p>
-        <h2 class="section-title">お問い合わせフォーム</h2>
-        <p class="section-lead">最初に種類を選ぶと、あなたに合った質問に切りかわります。</p>
-        <div class="form-embed">
-          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfTiD3aFvL4E648sovrdSvlRffPIRJu-kLLGPMNiMInuebyIw/viewform?embedded=true" title="お問い合わせフォーム" loading="lazy">読み込んでいます…</iframe>
+        <div class="ct-form" id="form">
+          <h3 class="ct-sub">協賛のお問い合わせフォーム</h3>
+          <p class="ct-form-lead">お気軽にご連絡ください。担当からご説明します。</p>
+          <div class="form-embed">
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfTiD3aFvL4E648sovrdSvlRffPIRJu-kLLGPMNiMInuebyIw/viewform?embedded=true" title="お問い合わせフォーム" loading="lazy">読み込んでいます…</iframe>
+          </div>
+          <p class="form-embed-note">フォームが表示されない場合は<a href="https://docs.google.com/forms/d/e/1FAIpQLSfTiD3aFvL4E648sovrdSvlRffPIRJu-kLLGPMNiMInuebyIw/viewform" target="_blank" rel="noopener">こちらから開いてください</a>。</p>
         </div>
-        <p class="form-embed-note">フォームが表示されない場合は<a href="https://docs.google.com/forms/d/e/1FAIpQLSfTiD3aFvL4E648sovrdSvlRffPIRJu-kLLGPMNiMInuebyIw/viewform" target="_blank" rel="noopener">こちらから開いてください</a>。</p>
       </div>
     </section>
   </main>

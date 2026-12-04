@@ -26,5 +26,5 @@
     history.replaceState(null, "", "#" + t.dataset.tab);
   }));
 
-  show(location.hash === "#company" ? "company" : "family", false);
+  show(location.hash === "#company" || location.hash === "#form" ? "company" : "family", false);
 })();

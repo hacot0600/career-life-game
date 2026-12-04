@@ -153,6 +153,7 @@
   const front = document.getElementById("modal-front");
   const back = document.getElementById("modal-back");
   const btn = document.getElementById("modal-flip-btn");
+  const hp = document.getElementById("modal-hp");
   let opener = null;
   const close = () => {
     modal.hidden = true;
@@ -165,6 +166,8 @@
       opener = tile;
       front.src = `images/cards/${n}-front.webp`;
       back.src = `images/cards/${n}-back.webp`;
+      hp.hidden = !tile.dataset.url;
+      if (tile.dataset.url) hp.href = tile.dataset.url;
       flip.classList.remove("is-flipped");
       btn.textContent = "うらがえす";
       modal.hidden = false;

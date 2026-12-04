@@ -974,7 +974,6 @@
 /* ---------- 当日の様子：大きさと形のちがう画像が流れる ---------- */
 .scene-wrap { margin-top: 70px; }
 .scene-flow { display: flex; overflow: hidden; padding: 20px 0; }
-.scene-flow:hover .scene-track { animation-play-state: paused; }
 .scene-track {
   flex: none;
   display: flex;

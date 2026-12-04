@@ -790,6 +790,9 @@
 }
 .card-modal[hidden] { display: none; }
 .card-modal-box { position: relative; display: grid; justify-items: center; gap: 16px; }
+.card-modal-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.card-modal-btns .btn-hp { background: #fff; color: var(--ink); }
+.card-modal-btns .btn-hp[hidden] { display: none; }
 .card-modal .flip { width: min(340px, 78vw, 52vh); }
 .card-modal-close {
   position: absolute;

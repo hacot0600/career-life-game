@@ -24,6 +24,7 @@
   const front = document.getElementById("modal-front");
   const back = document.getElementById("modal-back");
   const btn = document.getElementById("modal-flip-btn");
+  const hp = document.getElementById("modal-hp");
   let opener = null;
   const close = () => {
     modal.hidden = true;
@@ -37,6 +38,8 @@
       front.src = `images/cards/${n}-front.webp`;
       back.src = `images/cards/${n}-back.webp`;
       flip.classList.remove("is-flipped");
+      hp.hidden = !b.dataset.url;
+      if (b.dataset.url) hp.href = b.dataset.url;
       btn.textContent = "うらがえす";
       modal.hidden = false;
       document.body.style.overflow = "hidden";

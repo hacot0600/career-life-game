@@ -122,6 +122,7 @@
 .act-tab[aria-selected="true"] .act-icon { background: #fff; color: var(--c); }
 .act-tab::after { content: "▼"; font-size: 11px; opacity: 0.6; }
 .act-panel { display: grid; grid-template-columns: 1.1fr 1fr; gap: 34px; align-items: center; }
+.act-panel[hidden] { display: none; }
 .act-panel.is-show { animation: fadeup 0.45s ease; }
 @keyframes fadeup { from { opacity: 0; transform: translateY(14px); } }
 .act-visual { position: relative; border-radius: 24px; overflow: hidden; border: 3px solid var(--ink); aspect-ratio: 4 / 3; background: #fff; }

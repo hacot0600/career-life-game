@@ -1032,3 +1032,43 @@
 .home .faq-top { background: #fff; }
 .home .faq-ask { text-align: center; margin-top: 28px; }
 .home .faq-ask p { margin: 0 0 12px; font-weight: 700; }
+
+/* ---------- つぎの出店（MVのすぐ下） ---------- */
+.visit { background: var(--board); padding: 8px 16px 48px; position: relative; z-index: 3; }
+.visit-card {
+  max-width: 760px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 0 6px 0 var(--ink);
+  padding: 24px clamp(18px, 4vw, 36px);
+  text-align: center;
+}
+.visit-kicker { margin: 0; font-family: var(--round); font-weight: 800; color: var(--sq-red); }
+.visit-title { margin: 4px 0 16px; font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.2; }
+.visit-list { margin: 0 0 20px; display: grid; gap: 0; text-align: left; }
+.visit-list > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 2px dashed var(--line, #f1dfc4); }
+.visit-list > div:first-child { border-top: 0; }
+.visit-list dt { font-weight: 800; color: var(--muted, #6b5d50); }
+.visit-list dd { margin: 0; font-weight: 700; }
+.visit-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+@media (max-width: 600px) {
+  .visit-list > div { grid-template-columns: 5.5em minmax(0, 1fr); gap: 8px; }
+  .visit-btns .btn { width: 100%; }
+}
+
+/* 職業カード（おしごとの中に入れた） */
+.jobs .realcard { background: #fff; border: 3px solid var(--ink); border-radius: 24px; padding: clamp(18px, 4vw, 32px); margin: 8px 0 32px; }
+
+/* 当日の写真の説明 */
+.scene-track li { position: relative; }
+.s-cap {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  white-space: nowrap; background: var(--ink); color: #fff;
+  font-weight: 800; font-size: 13px; padding: 3px 12px; border-radius: 999px;
+}
+.s-round .s-cap { bottom: 26px; }
+@media (max-width: 760px) {
+  .jobs .realcard-inner { gap: 12px; }
+  .jobs .realcard-text p { order: 3; margin: 0; }
+}

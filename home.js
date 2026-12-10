@@ -21,7 +21,6 @@
   const STEPS = [
     { id: "intro", label: "あそびかた" },
     { id: "demo", label: "ミニゲーム" },
-    { id: "card", label: "カード" },
     { id: "jobs", label: "おしごと" },
     { id: "stats", label: "これまで" },
     { id: "scene", label: "当日の様子" },

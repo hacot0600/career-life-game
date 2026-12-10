@@ -51,12 +51,32 @@
         <figure aria-hidden="true" class="mv-card c-green"><img src="images/jobs/denki.webp" alt=""><figcaption>電気屋</figcaption></figure>
         <figure aria-hidden="true" class="mv-card c-blue"><img src="images/jobs/unso.webp" alt=""><figcaption>運送業</figcaption></figure>
         <figure aria-hidden="true" class="mv-card c-gold"><img src="images/jobs/seiniku.webp" alt=""><figcaption>精肉屋</figcaption></figure>
-        <figure aria-hidden="true" class="mv-photo"><img src="images/event/event-5.webp" alt=""><figcaption>イベント会場で<br>ほんものの盤面であそべる！</figcaption></figure>
+        <figure aria-hidden="true" class="mv-photo"><img src="images/event/event-5.webp" alt=""><span class="s-cap">ルールは スタッフが説明</span><figcaption>イベント会場で<br>ほんものの盤面であそべる！</figcaption></figure>
       </div>
       <div class="mv-strip" aria-hidden="true"><div class="mv-track" id="mv-track"></div></div>
     </section>
 
     <!-- どんなゲーム？：盤面のマスと同じ色で、遊び方を1つずつ説明する -->
+    <!-- つぎの出店の案内：MVのすぐ下。日程・会場が変わったらここと #schedule を書きかえる -->
+    <section class="visit" id="visit" aria-label="つぎの出店">
+      <div class="container visit-card">
+        <p class="visit-kicker">つぎは ここで あそべる！</p>
+        <h2 class="visit-title">吹田産業フェア</h2>
+        <dl class="visit-list">
+          <div><dt>日にち</dt><dd>2027年5月22日（土）・23日（日）</dd></div>
+          <div><dt>時間</dt><dd>10:00〜16:00</dd></div>
+          <div><dt>会場</dt><dd>吹田市文化会館（メイシアター）・いずみの園公園</dd></div>
+          <div><dt>対象</dt><dd>小学生と保護者</dd></div>
+          <div><dt>あそぶ時間</dt><dd>1回15〜30分</dd></div>
+          <div><dt>人数</dt><dd>何人でも参加できます</dd></div>
+        </dl>
+        <div class="visit-btns">
+          <a class="btn" href="#flow">当日の流れを見る</a>
+          <a class="btn btn-outline" href="https://suita.jp/" target="_blank" rel="noopener">フェア公式サイト ↗</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section how" id="intro">
       <div class="poke" aria-hidden="true"><img class="poke-a" src="images/jobs/shobo.webp" alt=""><img class="poke-b" src="images/jobs/byoin.webp" alt=""></div>
       <div class="container">
@@ -162,12 +182,14 @@
       </div>
     </section>
 
-    <!-- ほんものの職業カード：タップでうらがえる。画像は images/cards/01-front.webp / card-back.jpg -->
-    <section class="section realcard" id="card">
-      <div class="container realcard-inner">
+    <!-- 出会えるおしごと：ほんもののカード（タップでうらがえる）と、カードのイラスト一覧。全部はおしごと一覧へ -->
+    <section class="section jobs" id="jobs">
+      <div class="container">
+        <p class="kicker">出会えるおしごと</p>
+        <h2 class="section-title">どんなおしごとに 出会えるかな？</h2>
+        <p class="section-lead">ゲームでもらえる職業カードには、高槻の会社のほんもののおしごとが描かれています。</p>
+        <div class="realcard realcard-inner">
         <div class="realcard-text">
-          <p class="kicker kicker-left">ほんものの職業カード</p>
-          <h2 class="section-title title-left">カードのうらには、<br>地元の会社がいる</h2>
           <p><span class="face-tag tag-front">おもて</span>おしごとのイラストと、「どんなときに たすけてくれるか」が書いてあります。</p>
           <p><span class="face-tag tag-back">うら</span>そのおしごとをしている高槻の会社の写真と紹介。QRコードから、会社のホームページも見られます。</p>
           <button type="button" class="btn flip-btn" id="flip-btn">カードを うらがえす</button>
@@ -179,14 +201,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- 出会えるおしごと：カードのイラストと業種。全部はおしごと一覧へ -->
-    <section class="section jobs" id="jobs">
-      <div class="container">
-        <p class="kicker">出会えるおしごと</p>
-        <h2 class="section-title">どんなおしごとに 出会えるかな？</h2>
-        <p class="section-lead">カードには、高槻の会社のほんもののおしごとが描かれています。</p>
         <ul class="jobs-grid" id="jobs-grid">
           <li><button type="button" class="job-tile" data-card="01" data-url="https://www.kanpuri.co.jp/" aria-label="印刷会社のカードを見る"><img src="images/jobs/insatsu.webp" alt="" loading="lazy" width="380" height="285"><span>印刷会社</span></button></li>
           <li><button type="button" class="job-tile" data-card="02" data-url="https://daikoumokuzai.co.jp/smarts/index/" aria-label="林業・木材加工のカードを見る"><img src="images/jobs/ringyo.webp" alt="" loading="lazy" width="380" height="285"><span>林業・木材加工</span></button></li>
@@ -221,7 +235,6 @@
         <ul class="stats-list">
           <li class="stat sq-red"><span class="stat-label">出会える おしごと</span><span class="stat-num">16<small>種類</small></span></li>
           <li class="stat sq-green"><span class="stat-label">出店したイベント</span><span class="stat-num">3<small>回</small></span></li>
-          <li class="stat sq-blue"><span class="stat-label">1回のプレイ</span><span class="stat-num">15<small>〜30分</small></span></li>
         </ul>
       </div>
     </section>
@@ -235,7 +248,7 @@
       </div>
       <div class="scene-wrap">
         <a class="round-badge" href="#flow"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbflow" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rbflow" textLength="480" lengthAdjust="spacingAndGlyphs">REAL BOARD ★ ほんものの盤面 ★ </textPath></text></svg><span>当日の<br><b>ようす</b></span></a>
-        <div class="scene-flow" aria-label="当日の写真"><ul class="scene-track"><li class="s-tall"><img src="images/event/event-2.webp" alt="のぼりが目印の職業人生ゲームのブース"></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt=""></li><li class="s-wide"><img src="images/event/event-6.webp" alt="盤面を囲んであそぶ様子"></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt=""></li><li class="s-round"><img src="images/event/event-4.webp" alt="カードを受け取って笑顔の参加者"></li><li class="s-tall"><img src="images/event/event-3.webp" alt="テントの下であそぶ様子"></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt=""></li><li class="s-wide"><img src="images/event/event-1.webp" alt="スタッフがカードを配る様子"></li><li class="s-round"><img src="images/event/event-5.webp" alt="スタッフがルールを説明している様子"></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt=""></li></ul><ul class="scene-track" aria-hidden="true"><li class="s-tall"><img src="images/event/event-2.webp" alt=""></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt=""></li><li class="s-wide"><img src="images/event/event-6.webp" alt=""></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt=""></li><li class="s-round"><img src="images/event/event-4.webp" alt=""></li><li class="s-tall"><img src="images/event/event-3.webp" alt=""></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt=""></li><li class="s-wide"><img src="images/event/event-1.webp" alt=""></li><li class="s-round"><img src="images/event/event-5.webp" alt=""></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt=""></li></ul></div>
+        <div class="scene-flow" aria-label="当日の写真"><ul class="scene-track"><li class="s-tall"><img src="images/event/event-2.webp" alt="のぼりが目印の職業人生ゲームのブース"><span class="s-cap">のぼりが目印</span></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt=""></li><li class="s-wide"><img src="images/event/event-6.webp" alt="盤面を囲んであそぶ様子"><span class="s-cap">盤面をかこんで あそぶ</span></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt=""></li><li class="s-round"><img src="images/event/event-4.webp" alt="カードを受け取って笑顔の参加者"><span class="s-cap">カードを もらえる</span></li><li class="s-tall"><img src="images/event/event-3.webp" alt="テントの下であそぶ様子"><span class="s-cap">テントの下で あそぶ</span></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt=""></li><li class="s-wide"><img src="images/event/event-1.webp" alt="スタッフがカードを配る様子"><span class="s-cap">スタッフが カードを配る</span></li><li class="s-round"><img src="images/event/event-5.webp" alt="スタッフがルールを説明している様子"><span class="s-cap">ルールは スタッフが説明</span></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt=""></li></ul><ul class="scene-track" aria-hidden="true"><li class="s-tall"><img src="images/event/event-2.webp" alt=""><span class="s-cap">のぼりが目印</span></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt=""></li><li class="s-wide"><img src="images/event/event-6.webp" alt=""><span class="s-cap">盤面をかこんで あそぶ</span></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt=""></li><li class="s-round"><img src="images/event/event-4.webp" alt=""><span class="s-cap">カードを もらえる</span></li><li class="s-tall"><img src="images/event/event-3.webp" alt=""><span class="s-cap">テントの下で あそぶ</span></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt=""></li><li class="s-wide"><img src="images/event/event-1.webp" alt=""><span class="s-cap">スタッフが カードを配る</span></li><li class="s-round"><img src="images/event/event-5.webp" alt=""><span class="s-cap">ルールは スタッフが説明</span></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt=""></li></ul></div>
       </div>
     </section>
 
@@ -308,6 +321,8 @@
         <div class="faq faq-list">
           <details><summary>何歳から遊べますか？</summary><p>小学生とその保護者の方を対象にしています。親子で一緒にご参加ください。</p></details>
           <details><summary>どれくらい時間がかかりますか？</summary><p>1回あたり15〜30分ほどです。</p></details>
+          <details><summary>ルールを知らなくても遊べますか？</summary><p>はい。ルールはスタッフが説明しますので、はじめてでも大丈夫です。</p></details>
+          <details><summary>何人で参加できますか？</summary><p>何人でも参加できます。ご家族やお友だちと一緒にどうぞ。</p></details>
           <details><summary>参加費はかかりますか？</summary><p>イベントごとに異なります。各イベントの案内をご確認ください。</p></details>
           <details><summary>予約は必要ですか？</summary><p>イベントごとに異なります。最新情報はInstagramでお知らせします。</p></details>
         </div>

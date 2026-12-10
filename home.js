@@ -19,10 +19,9 @@
 (function () {
   // マスの順番。id はセクションの id、label はマスの名前
   const STEPS = [
-    { id: "intro", label: "あそびかた" },
     { id: "demo", label: "ミニゲーム" },
+    { id: "intro", label: "あそびかた" },
     { id: "jobs", label: "おしごと" },
-    { id: "stats", label: "これまで" },
     { id: "scene", label: "当日の様子" },
     { id: "flow", label: "参加の流れ" },
     { id: "schedule", label: "スケジュール" },
@@ -212,7 +211,7 @@
   op.addEventListener("click", end);
   // 読み込みが遅くても、最後まで見えてから幕が上がる
   const t0 = Date.now();
-  const later = () => setTimeout(end, Math.max(600, 2600 - (Date.now() - t0)));
+  const later = () => setTimeout(end, Math.max(500, 2100 - (Date.now() - t0)));
   if (document.readyState === "complete") later(); else window.addEventListener("load", later);
 })();
 

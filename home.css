@@ -776,8 +776,9 @@
 }
 .job-tile:hover { transform: translateY(-4px) rotate(-1deg); }
 .job-tile:focus-visible { outline: 3px solid var(--sq-blue); outline-offset: 2px; }
-@media (max-width: 600px) { .jobs-grid li:nth-child(n+9) { display: none; } }
-@media (max-width: 600px) { .jobs-grid.is-open li:nth-child(n+9) { display: block; } }
+/* 最初はスマホ4枚・PC8枚。ボタンで16枚ぜんぶ */
+.jobs-grid:not(.is-open) li:nth-child(n+9) { display: none; }
+@media (max-width: 600px) { .jobs-grid:not(.is-open) li:nth-child(n+5) { display: none; } }
 .jobs-hint { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
 .card-modal {
   position: fixed;
@@ -808,7 +809,7 @@
   font-weight: 800;
   cursor: pointer;
 }
-@media (min-width: 601px) { .jobs-more-wrap { display: none; } }
+
 
 /* 後半も色の面でリズムをつくる */
 .home .flow { background: var(--board); }
@@ -1072,3 +1073,16 @@
   .jobs .realcard-inner { gap: 12px; }
   .jobs .realcard-text p { order: 3; margin: 0; }
 }
+
+/* カレンダーに入れる */
+.cal-btns { display: grid; justify-items: center; gap: 8px; margin: 4px 0 12px; }
+.cal-btn { background: var(--sq-red); min-width: min(100%, 320px); }
+.cal-alt { font-size: 14px; font-weight: 700; color: inherit; }
+.visit-links { margin: 0; font-size: 14px; font-weight: 700; }
+.visit-sub { display: block; font-size: 14px; font-weight: 600; color: var(--muted, #6b5d50); margin-top: 2px; }
+.closing .cal-btn { background: #fff; color: var(--sq-red); }
+.closing .cal-alt { color: #fff; }
+.nw { display: inline-block; white-space: nowrap; }
+.closing-lead { line-height: 1.5; }
+@media (max-width: 600px) { .visit-list > div { grid-template-columns: 3.5em minmax(0, 1fr); } }
+@media (max-width: 600px) { .jobs .flip { width: min(250px, 64vw); } }

@@ -42,21 +42,41 @@
         <p class="mv-sub">サイコロをふって、<br><em>地元のおしごと</em>に出会う。<br>親子であそべる すごろくです。</p>
         <a class="mv-cta" href="#demo">まずは あそんでみる<span class="cta-dice" aria-hidden="true"><i></i><i></i><i></i></span></a>
         <div class="mv-kid" aria-hidden="true"><img src="images/board/girl.webp" alt=""><span class="bubble">いっしょに<br>あそぼう！</span></div>
-        <p class="mv-next"><a href="#schedule"><span>つぎの出店</span>2027年5月　吹田産業フェア</a></p>
+        <p class="mv-next"><a href="#schedule"><span>つぎの出店</span>2027年5月22日・23日　吹田産業フェア</a></p>
       </div>
       <img class="mv-path" src="images/board/path2.webp" alt="" aria-hidden="true">
       <div class="mv-cards">
-        <a class="round-badge" href="#schedule"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbschedule" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rbschedule" textLength="480" lengthAdjust="spacingAndGlyphs">2027.5 吹田産業フェア ★ 出店決定 ★ </textPath></text></svg><span>吹田で<br><b>あそべる！</b></span></a>
+        <a class="round-badge" href="#schedule"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbschedule" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rbschedule" textLength="480" lengthAdjust="spacingAndGlyphs">2027.5.22-23 吹田産業フェア ★ 出店決定 ★ </textPath></text></svg><span>吹田で<br><b>あそべる！</b></span></a>
         <figure aria-hidden="true" class="mv-card c-red"><img src="images/jobs/insatsu.webp" alt=""><figcaption>印刷会社</figcaption></figure>
         <figure aria-hidden="true" class="mv-card c-green"><img src="images/jobs/denki.webp" alt=""><figcaption>電気屋</figcaption></figure>
         <figure aria-hidden="true" class="mv-card c-blue"><img src="images/jobs/unso.webp" alt=""><figcaption>運送業</figcaption></figure>
         <figure aria-hidden="true" class="mv-card c-gold"><img src="images/jobs/seiniku.webp" alt=""><figcaption>精肉屋</figcaption></figure>
-        <figure aria-hidden="true" class="mv-photo"><img src="images/event/event-5.webp" alt=""><figcaption>イベント会場で<br>ほんものの盤面であそべる！</figcaption></figure>
+        <figure aria-hidden="true" class="mv-photo"><img src="images/event/event-5.webp" alt=""><span class="s-cap">ルールは スタッフが説明</span><figcaption>イベント会場で<br>ほんものの盤面であそべる！</figcaption></figure>
       </div>
       <div class="mv-strip" aria-hidden="true"><div class="mv-track" id="mv-track"></div></div>
     </section>
 
     <!-- どんなゲーム？：盤面のマスと同じ色で、遊び方を1つずつ説明する -->
+    <!-- つぎの出店の案内：MVのすぐ下。日程・会場が変わったらここと #schedule を書きかえる -->
+    <section class="visit" id="visit" aria-label="つぎの出店">
+      <div class="container visit-card">
+        <p class="visit-kicker">つぎは ここで あそべる！</p>
+        <h2 class="visit-title">吹田産業フェア</h2>
+        <dl class="visit-list">
+          <div><dt>日にち</dt><dd>2027年5月22日（土）・23日（日）</dd></div>
+          <div><dt>時間</dt><dd>10:00〜16:00</dd></div>
+          <div><dt>会場</dt><dd>吹田市文化会館（メイシアター）・いずみの園公園</dd></div>
+          <div><dt>対象</dt><dd>小学生と保護者</dd></div>
+          <div><dt>あそぶ時間</dt><dd>1回15〜30分</dd></div>
+          <div><dt>人数</dt><dd>何人でも参加できます</dd></div>
+        </dl>
+        <div class="visit-btns">
+          <a class="btn" href="#flow">当日の流れを見る</a>
+          <a class="btn btn-outline" href="https://suita.jp/" target="_blank" rel="noopener">フェア公式サイト ↗</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section how" id="intro">
       <div class="poke" aria-hidden="true"><img class="poke-a" src="images/jobs/shobo.webp" alt=""><img class="poke-b" src="images/jobs/byoin.webp" alt=""></div>
       <div class="container">
@@ -142,24 +162,34 @@
         <div id="mg-result" class="mg-screen mg-panel" hidden>
           <h3>ゴール！</h3>
           <ol id="mg-ranking" class="mg-ranking"></ol>
+          <!-- ゴール後の吹田への案内。日程・会場が決まったら mg-invite-date を書きかえる -->
+          <div class="mg-invite">
+            <p class="mg-invite-kicker">つづきは イベントで！</p>
+            <p class="mg-invite-title">ほんものの ボードで<br>あそぼう</p>
+            <p class="mg-invite-date"><span>つぎの出店</span><b>2027年5月22日（土）・23日（日）</b> <b>吹田産業フェア</b></p>
+            <p class="mg-muted">ほんものは もっと 大きな ボードで、たくさんの おしごとカードが あるよ。</p>
+            <a class="btn mg-btn-big" href="#schedule">日にちと場所を見る</a>
+            <a class="btn btn-outline" href="https://www.instagram.com/aportar10626/" target="_blank" rel="noopener">Instagramで お知らせを受けとる</a>
+          </div>
           <div id="mg-companies-panel" class="mg-companies-panel">
             <h3>あつめた カードの かいしゃ</h3>
             <p class="mg-muted">カードの うらには、その しごとを している 地元の会社が のっています。</p>
             <ul id="mg-companies" class="mg-companies"></ul>
             <a class="btn btn-outline" href="sponsors.html">おしごと一覧を見る</a>
           </div>
-          <p class="mg-closing">きになる おしごとは あったかな？<br>イベントでは、ほんものの ボードで あそべるよ！</p>
           <button id="mg-again-btn" class="btn mg-btn-big">もういちど あそぶ</button>
         </div>
       </div>
     </section>
 
-    <!-- ほんものの職業カード：タップでうらがえる。画像は images/cards/01-front.webp / card-back.jpg -->
-    <section class="section realcard" id="card">
-      <div class="container realcard-inner">
+    <!-- 出会えるおしごと：ほんもののカード（タップでうらがえる）と、カードのイラスト一覧。全部はおしごと一覧へ -->
+    <section class="section jobs" id="jobs">
+      <div class="container">
+        <p class="kicker">出会えるおしごと</p>
+        <h2 class="section-title">どんなおしごとに 出会えるかな？</h2>
+        <p class="section-lead">ゲームでもらえる職業カードには、高槻の会社のほんもののおしごとが描かれています。</p>
+        <div class="realcard realcard-inner">
         <div class="realcard-text">
-          <p class="kicker kicker-left">ほんものの職業カード</p>
-          <h2 class="section-title title-left">カードのうらには、<br>地元の会社がいる</h2>
           <p><span class="face-tag tag-front">おもて</span>おしごとのイラストと、「どんなときに たすけてくれるか」が書いてあります。</p>
           <p><span class="face-tag tag-back">うら</span>そのおしごとをしている高槻の会社の写真と紹介。QRコードから、会社のホームページも見られます。</p>
           <button type="button" class="btn flip-btn" id="flip-btn">カードを うらがえす</button>
@@ -171,14 +201,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- 出会えるおしごと：カードのイラストと業種。全部はおしごと一覧へ -->
-    <section class="section jobs" id="jobs">
-      <div class="container">
-        <p class="kicker">出会えるおしごと</p>
-        <h2 class="section-title">どんなおしごとに 出会えるかな？</h2>
-        <p class="section-lead">カードには、高槻の会社のほんもののおしごとが描かれています。</p>
         <ul class="jobs-grid" id="jobs-grid">
           <li><button type="button" class="job-tile" data-card="01" data-url="https://www.kanpuri.co.jp/" aria-label="印刷会社のカードを見る"><img src="images/jobs/insatsu.webp" alt="" loading="lazy" width="380" height="285"><span>印刷会社</span></button></li>
           <li><button type="button" class="job-tile" data-card="02" data-url="https://daikoumokuzai.co.jp/smarts/index/" aria-label="林業・木材加工のカードを見る"><img src="images/jobs/ringyo.webp" alt="" loading="lazy" width="380" height="285"><span>林業・木材加工</span></button></li>
@@ -213,7 +235,6 @@
         <ul class="stats-list">
           <li class="stat sq-red"><span class="stat-label">出会える おしごと</span><span class="stat-num">16<small>種類</small></span></li>
           <li class="stat sq-green"><span class="stat-label">出店したイベント</span><span class="stat-num">3<small>回</small></span></li>
-          <li class="stat sq-blue"><span class="stat-label">1回のプレイ</span><span class="stat-num">15<small>〜30分</small></span></li>
         </ul>
       </div>
     </section>
@@ -227,7 +248,7 @@
       </div>
       <div class="scene-wrap">
         <a class="round-badge" href="#flow"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbflow" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rbflow" textLength="480" lengthAdjust="spacingAndGlyphs">REAL BOARD ★ ほんものの盤面 ★ </textPath></text></svg><span>当日の<br><b>ようす</b></span></a>
-        <div class="scene-flow" aria-label="当日の写真"><ul class="scene-track"><li class="s-tall"><img src="images/event/event-2.webp" alt="のぼりが目印の職業人生ゲームのブース"></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt=""></li><li class="s-wide"><img src="images/event/event-6.webp" alt="盤面を囲んであそぶ様子"></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt=""></li><li class="s-round"><img src="images/event/event-4.webp" alt="カードを受け取って笑顔の参加者"></li><li class="s-tall"><img src="images/event/event-3.webp" alt="テントの下であそぶ様子"></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt=""></li><li class="s-wide"><img src="images/event/event-1.webp" alt="スタッフがカードを配る様子"></li><li class="s-round"><img src="images/event/event-5.webp" alt="スタッフがルールを説明している様子"></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt=""></li></ul><ul class="scene-track" aria-hidden="true"><li class="s-tall"><img src="images/event/event-2.webp" alt=""></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt=""></li><li class="s-wide"><img src="images/event/event-6.webp" alt=""></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt=""></li><li class="s-round"><img src="images/event/event-4.webp" alt=""></li><li class="s-tall"><img src="images/event/event-3.webp" alt=""></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt=""></li><li class="s-wide"><img src="images/event/event-1.webp" alt=""></li><li class="s-round"><img src="images/event/event-5.webp" alt=""></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt=""></li></ul></div>
+        <div class="scene-flow" aria-label="当日の写真"><ul class="scene-track"><li class="s-tall"><img src="images/event/event-2.webp" alt="のぼりが目印の職業人生ゲームのブース"><span class="s-cap">のぼりが目印</span></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt=""></li><li class="s-wide"><img src="images/event/event-6.webp" alt="盤面を囲んであそぶ様子"><span class="s-cap">盤面をかこんで あそぶ</span></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt=""></li><li class="s-round"><img src="images/event/event-4.webp" alt="カードを受け取って笑顔の参加者"><span class="s-cap">カードを もらえる</span></li><li class="s-tall"><img src="images/event/event-3.webp" alt="テントの下であそぶ様子"><span class="s-cap">テントの下で あそぶ</span></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt=""></li><li class="s-wide"><img src="images/event/event-1.webp" alt="スタッフがカードを配る様子"><span class="s-cap">スタッフが カードを配る</span></li><li class="s-round"><img src="images/event/event-5.webp" alt="スタッフがルールを説明している様子"><span class="s-cap">ルールは スタッフが説明</span></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt=""></li></ul><ul class="scene-track" aria-hidden="true"><li class="s-tall"><img src="images/event/event-2.webp" alt=""><span class="s-cap">のぼりが目印</span></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt=""></li><li class="s-wide"><img src="images/event/event-6.webp" alt=""><span class="s-cap">盤面をかこんで あそぶ</span></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt=""></li><li class="s-round"><img src="images/event/event-4.webp" alt=""><span class="s-cap">カードを もらえる</span></li><li class="s-tall"><img src="images/event/event-3.webp" alt=""><span class="s-cap">テントの下で あそぶ</span></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt=""></li><li class="s-wide"><img src="images/event/event-1.webp" alt=""><span class="s-cap">スタッフが カードを配る</span></li><li class="s-round"><img src="images/event/event-5.webp" alt=""><span class="s-cap">ルールは スタッフが説明</span></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt=""></li></ul></div>
       </div>
     </section>
 
@@ -280,11 +301,11 @@
               <p class="schedule-place">10:00〜16:00 ／ 会場：今城塚古墳公園（内堤）</p>
             </div>
           </li>
-          <li class="schedule-item" data-date="2027-05">
+          <li class="schedule-item" data-date="2027-05-22" data-end="2027-05-23">
             <div class="schedule-when"><span class="schedule-md"></span><span class="schedule-dow"></span></div>
             <div class="schedule-body">
               <h3 class="schedule-name">吹田産業フェア</h3>
-              <p class="schedule-place">会場：調整中<span class="placeholder-note">仮</span></p>
+              <p class="schedule-place">10:00〜16:00 ／ 会場：吹田市文化会館（メイシアター）・いずみの園公園 ／ <a href="https://suita.jp/" target="_blank" rel="noopener">フェア公式サイト ↗</a></p>
             </div>
           </li>
         </ul>
@@ -300,6 +321,8 @@
         <div class="faq faq-list">
           <details><summary>何歳から遊べますか？</summary><p>小学生とその保護者の方を対象にしています。親子で一緒にご参加ください。</p></details>
           <details><summary>どれくらい時間がかかりますか？</summary><p>1回あたり15〜30分ほどです。</p></details>
+          <details><summary>ルールを知らなくても遊べますか？</summary><p>はい。ルールはスタッフが説明しますので、はじめてでも大丈夫です。</p></details>
+          <details><summary>何人で参加できますか？</summary><p>何人でも参加できます。ご家族やお友だちと一緒にどうぞ。</p></details>
           <details><summary>参加費はかかりますか？</summary><p>イベントごとに異なります。各イベントの案内をご確認ください。</p></details>
           <details><summary>予約は必要ですか？</summary><p>イベントごとに異なります。最新情報はInstagramでお知らせします。</p></details>
         </div>
@@ -311,9 +334,9 @@
       <div class="container">
         <img class="closing-kids" src="images/board/kids.webp" alt="" aria-hidden="true">
         <img class="closing-flag" src="images/board/goal-flag.webp" alt="" aria-hidden="true">
-        <p class="closing-lead">2027年5月</p>
+        <p class="closing-lead">2027年5月22日（土）・23日（日）</p>
         <h2 class="closing-title">吹田産業フェアで<br class="sp-only"> 会いましょう！</h2>
-        <p>日時や会場が決まったら、Instagramでお知らせします。</p>
+        <p>会場のどこで遊べるかが決まったら、Instagramでお知らせします。</p>
         <p class="closing-btns">
           <a class="btn closing-btn" href="sponsors.html">おしごと一覧を見る</a>
           <a class="btn btn-outline closing-btn" href="https://www.instagram.com/aportar10626/" target="_blank" rel="noopener">Instagramをフォロー</a>

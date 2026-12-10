@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AporTar//Career Life Game//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:suita-2027-day1@career-life-game
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=Asia/Tokyo:20270522T100000
+DTEND;TZID=Asia/Tokyo:20270522T160000
+SUMMARY:職業人生ゲーム（吹田産業フェア）
+LOCATION:吹田市文化会館（メイシアター）・いずみの園公園\, 大阪府吹田市泉町2-29-1
+DESCRIPTION:親子であそべる職業体験すごろく。1回15〜30分。https://hacot0600.github.io/career-life-game/
+URL:https://hacot0600.github.io/career-life-game/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:あしたは吹田産業フェアで職業人生ゲーム
+TRIGGER:-PT14H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:suita-2027-day2@career-life-game
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=Asia/Tokyo:20270523T100000
+DTEND;TZID=Asia/Tokyo:20270523T160000
+SUMMARY:職業人生ゲーム（吹田産業フェア）
+LOCATION:吹田市文化会館（メイシアター）・いずみの園公園\, 大阪府吹田市泉町2-29-1
+DESCRIPTION:親子であそべる職業体験すごろく。1回15〜30分。https://hacot0600.github.io/career-life-game/
+URL:https://hacot0600.github.io/career-life-game/
+END:VEVENT
+END:VCALENDAR

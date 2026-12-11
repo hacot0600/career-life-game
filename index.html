@@ -16,20 +16,9 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="game.css">
   <link rel="stylesheet" href="home.css">
-  <!-- オープニング：1回の訪問で1度だけ。動きを減らす設定の人には出さない -->
-  <script>try{if(!sessionStorage.getItem("op")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("op-run")}catch(e){}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"職業人生ゲーム（吹田産業フェア）","description":"サイコロをふって地元のおしごとに出会う、親子であそべる職業体験すごろく。","startDate":"2027-05-22T10:00:00+09:00","endDate":"2027-05-23T16:00:00+09:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"吹田市文化会館（メイシアター）・いずみの園公園","address":{"@type":"PostalAddress","streetAddress":"泉町2-29-1","addressLocality":"吹田市","addressRegion":"大阪府","addressCountry":"JP"}},"organizer":{"@type":"Organization","name":"AporTar","url":"https://hacot0600.github.io/career-life-game/organizer.html"},"image":"https://hacot0600.github.io/career-life-game/images/og.jpg","url":"https://hacot0600.github.io/career-life-game/"}</script>
 </head>
 <body class="home">
-  <!-- オープニング：マスが並び、タイトルが1文字ずつ出て、幕が上がる（約3秒・タップで飛ばせる） -->
-  <div class="opening" id="opening" aria-hidden="true">
-    <div class="op-inner">
-      <div class="op-squares"><i class="sq-red"></i><i class="sq-gold"></i><i class="sq-green"></i><i class="sq-blue"></i><img src="images/board/boy.webp" alt=""></div>
-      <p class="op-title"><span>職</span><span>業</span><span>人</span><span>生</span><span>ゲ</span><span>ー</span><span>ム</span></p>
-      <p class="op-sub">あそんで みつける しょうらいの おしごと</p>
-    </div>
-    <button type="button" class="op-skip">スキップ</button>
-  </div>
   <header id="site-header" class="site-header"></header>
 
   <main>
@@ -43,11 +32,11 @@
         <p class="mv-sub">サイコロをふって、<br><em>地元のおしごと</em>に出会う。<br>親子であそべる すごろくです。</p>
         <a class="mv-cta" href="#demo">まずは あそんでみる<span class="cta-dice" aria-hidden="true"><i></i><i></i><i></i></span></a>
         <div class="mv-kid" aria-hidden="true"><img src="images/board/girl.webp" alt=""><span class="bubble">いっしょに<br>あそぼう！</span></div>
-        <p class="mv-next"><a href="#schedule"><span>つぎの出店</span>2027年5月22日・23日　吹田産業フェア</a></p>
+        <p class="mv-next"><a href="#visit"><span>つぎの出店</span><b class="nw">5月22日（土）・23日（日）</b> <b class="nw">吹田産業フェア</b></a></p>
       </div>
       <img class="mv-path" src="images/board/path2.webp" alt="" aria-hidden="true">
       <div class="mv-cards">
-        <a class="round-badge" href="#schedule"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbschedule" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rbschedule" textLength="480" lengthAdjust="spacingAndGlyphs">2027.5.22-23 吹田産業フェア ★ 出店決定 ★ </textPath></text></svg><span>吹田で<br><b>あそべる！</b></span></a>
+        <a class="round-badge" href="#visit"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbschedule" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rbschedule" textLength="480" lengthAdjust="spacingAndGlyphs">2027.5.22-23 吹田産業フェア ★ 出店決定 ★ </textPath></text></svg><span>吹田で<br><b>あそべる！</b></span></a>
         <figure aria-hidden="true" class="mv-card c-red"><img src="images/jobs/insatsu.webp" alt=""><figcaption>印刷会社</figcaption></figure>
         <figure aria-hidden="true" class="mv-card c-green"><img src="images/jobs/denki.webp" alt=""><figcaption>電気屋</figcaption></figure>
         <figure aria-hidden="true" class="mv-card c-blue"><img src="images/jobs/unso.webp" alt=""><figcaption>運送業</figcaption></figure>
@@ -67,9 +56,10 @@
           <div><dt>日にち</dt><dd><span class="nw">5月22日（土）</span><span class="nw">・23日（日）</span><span class="visit-sub">2027年 ／ 10:00〜16:00</span></dd></div>
           <div><dt>会場</dt><dd><span class="nw">メイシアター（吹田市文化会館）</span><span class="nw">・いずみの園公園</span><span class="visit-sub">阪急「吹田」駅すぐ ／ <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%B9%E7%94%B0%E5%B8%82%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8%20%E3%83%A1%E3%82%A4%E3%82%B7%E3%82%A2%E3%82%BF%E3%83%BC" target="_blank" rel="noopener" class="nw">地図を見る ↗</a></span></dd></div>
           <div><dt>対象</dt><dd>小学生と保護者<span class="visit-sub"><span class="nw">1回15〜30分</span> ／ <span class="nw">何人でも参加できます</span></span></dd></div>
+          <div><dt>参加費<br>予約</dt><dd>調整中です<span class="visit-sub">決まりしだい、このページとInstagramでお知らせします</span></dd></div>
         </dl>
         <div class="cal-btns"><a class="btn cal-btn" href="events/suita-2027.ics">カレンダーに入れる</a><a class="cal-alt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E8%81%B7%E6%A5%AD%E4%BA%BA%E7%94%9F%E3%82%B2%E3%83%BC%E3%83%A0%EF%BC%88%E5%90%B9%E7%94%B0%E7%94%A3%E6%A5%AD%E3%83%95%E3%82%A7%E3%82%A2%EF%BC%89&amp;dates=20270522T100000%2F20270522T160000&amp;ctz=Asia%2FTokyo&amp;recur=RRULE%3AFREQ%3DDAILY%3BCOUNT%3D2&amp;location=%E5%90%B9%E7%94%B0%E5%B8%82%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8%EF%BC%88%E3%83%A1%E3%82%A4%E3%82%B7%E3%82%A2%E3%82%BF%E3%83%BC%EF%BC%89%E3%83%BB%E3%81%84%E3%81%9A%E3%81%BF%E3%81%AE%E5%9C%92%E5%85%AC%E5%9C%92&amp;details=%E8%A6%AA%E5%AD%90%E3%81%A7%E3%81%82%E3%81%9D%E3%81%B9%E3%82%8B%E8%81%B7%E6%A5%AD%E4%BD%93%E9%A8%93%E3%81%99%E3%81%94%E3%82%8D%E3%81%8F%E3%80%821%E5%9B%9E15%E3%80%9C30%E5%88%86%E3%80%82+https%3A%2F%2Fhacot0600.github.io%2Fcareer-life-game%2F" target="_blank" rel="noopener">Googleカレンダーの方はこちら</a></div>
-        <p class="visit-links"><a href="#flow">当日の流れ</a> ／ <a href="https://suita.jp/" target="_blank" rel="noopener">フェア公式サイト ↗</a></p>
+        <p class="visit-links"><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fhacot0600.github.io%2Fcareer-life-game%2F" target="_blank" rel="noopener">LINEで家族に送る</a> ／ <a href="#flow">当日の流れ</a> ／ <a href="https://suita.jp/" target="_blank" rel="noopener">フェア公式サイト ↗</a></p>
       </div>
     </section>
 
@@ -229,7 +219,7 @@
       <div class="container">
         <p class="kicker">当日の様子</p>
         <h2 class="section-title">ほんもののボードで あそべます</h2>
-        <p class="section-lead">イベント会場のテントで、大きな盤面と職業カードを使ってあそびます。</p>
+        <p class="section-lead">イベント会場のテントで、大きな盤面と職業カードを使ってあそびます。写真はこれまでの出店のようすです。</p>
       </div>
       <div class="scene-wrap">
         <a class="round-badge" href="#flow"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbflow" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rbflow" textLength="480" lengthAdjust="spacingAndGlyphs">REAL BOARD ★ ほんものの盤面 ★ </textPath></text></svg><span>当日の<br><b>ようす</b></span></a>
@@ -249,7 +239,7 @@
           <li class="flow-step sq-green"><span class="flow-num">3</span><h3>親子であそぶ</h3><p>1回15〜30分。何人でも参加できます。</p></li>
           <li class="flow-step sq-blue"><img class="flow-flag" src="images/board/goal-flag.webp" alt="" aria-hidden="true"><span class="flow-num">GOAL</span><h3>カードの会社を見てみる</h3><p>気になったおしごとを、家族で話してみてください。</p></li>
         </ol>
-        <p class="flow-note">会場や時間はイベントごとに異なります。<a href="#schedule">今後のスケジュール</a>をご確認ください。</p>
+        <p class="flow-note">吹田産業フェアの会場のどこに出店するかは、決まりしだい<a href="#visit">ここ</a>でお知らせします。</p>
       </div>
     </section>
 
@@ -311,12 +301,15 @@
         <div class="faq-kid" aria-hidden="true"><span class="bubble">なんでも<br>きいてね！</span><img src="images/board/boy.webp" alt=""></div>
         <h2 class="section-title">気になることは ありますか？</h2>
         <div class="faq faq-list">
-          <details><summary>何歳から遊べますか？</summary><p>小学生とその保護者の方を対象にしています。親子で一緒にご参加ください。</p></details>
+          <details><summary>何歳から遊べますか？</summary><p>小学生とその保護者の方を対象にしています。小学生より小さいお子さんも、ルールがわかって遊べるようなら一緒に参加できます。</p></details>
           <details><summary>どれくらい時間がかかりますか？</summary><p>1回あたり15〜30分ほどです。</p></details>
           <details><summary>ルールを知らなくても遊べますか？</summary><p>はい。ルールはスタッフが説明しますので、はじめてでも大丈夫です。</p></details>
           <details><summary>何人で参加できますか？</summary><p>何人でも参加できます。ご家族やお友だちと一緒にどうぞ。</p></details>
-          <details><summary>参加費はかかりますか？</summary><p>イベントごとに異なります。各イベントの案内をご確認ください。</p></details>
-          <details><summary>予約は必要ですか？</summary><p>イベントごとに異なります。最新情報はInstagramでお知らせします。</p></details>
+          <details><summary>混んでいるときはどうなりますか？</summary><p>席が空くまで、少しお待ちいただきます。1回15〜30分ほどで入れかわります。</p></details>
+          <details><summary>参加費はかかりますか？</summary><p>吹田産業フェアでの参加費は調整中です。決まりしだい、このページとInstagramでお知らせします。</p></details>
+          <details><summary>予約は必要ですか？</summary><p>吹田産業フェアでの予約の有無は調整中です。決まりしだい、このページとInstagramでお知らせします。</p></details>
+          <details><summary>雨の日もやっていますか？</summary><p>雨の日の開催は、出店するイベントの判断にしたがいます。吹田産業フェアの開催状況は<a href="https://suita.jp/" target="_blank" rel="noopener">フェア公式サイト</a>でご確認ください。</p></details>
+          <details><summary>職業カードは持ち帰れますか？</summary><p>カードはゲームで使うため、お持ち帰りはできません。カードにのっている会社は、<a href="sponsors.html">おしごと一覧</a>でいつでも見られます。</p></details>
         </div>
         <div class="faq-ask"><p>ほかに 気になることは、<br class="sp-only">InstagramのDMで お気軽にどうぞ。</p><a class="btn" href="https://www.instagram.com/aportar10626/" target="_blank" rel="noopener">InstagramでDMを送る</a></div>
       </div>
@@ -328,7 +321,7 @@
         <img class="closing-flag" src="images/board/goal-flag.webp" alt="" aria-hidden="true">
         <p class="closing-lead"><span class="nw">2027年5月22日（土）</span><span class="nw">・23日（日）</span></p>
         <h2 class="closing-title">吹田産業フェアで<br class="sp-only"> 会いましょう！</h2>
-        <p>会場のどこで遊べるかが決まったら、Instagramでお知らせします。</p>
+        <p>10:00〜16:00 ／ メイシアター（吹田市文化会館）・いずみの園公園<br><a class="closing-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%B9%E7%94%B0%E5%B8%82%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8%20%E3%83%A1%E3%82%A4%E3%82%B7%E3%82%A2%E3%82%BF%E3%83%BC" target="_blank" rel="noopener">地図を見る ↗</a></p>
         <div class="cal-btns"><a class="btn cal-btn" href="events/suita-2027.ics">カレンダーに入れる</a><a class="cal-alt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E8%81%B7%E6%A5%AD%E4%BA%BA%E7%94%9F%E3%82%B2%E3%83%BC%E3%83%A0%EF%BC%88%E5%90%B9%E7%94%B0%E7%94%A3%E6%A5%AD%E3%83%95%E3%82%A7%E3%82%A2%EF%BC%89&amp;dates=20270522T100000%2F20270522T160000&amp;ctz=Asia%2FTokyo&amp;recur=RRULE%3AFREQ%3DDAILY%3BCOUNT%3D2&amp;location=%E5%90%B9%E7%94%B0%E5%B8%82%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8%EF%BC%88%E3%83%A1%E3%82%A4%E3%82%B7%E3%82%A2%E3%82%BF%E3%83%BC%EF%BC%89%E3%83%BB%E3%81%84%E3%81%9A%E3%81%BF%E3%81%AE%E5%9C%92%E5%85%AC%E5%9C%92&amp;details=%E8%A6%AA%E5%AD%90%E3%81%A7%E3%81%82%E3%81%9D%E3%81%B9%E3%82%8B%E8%81%B7%E6%A5%AD%E4%BD%93%E9%A8%93%E3%81%99%E3%81%94%E3%82%8D%E3%81%8F%E3%80%821%E5%9B%9E15%E3%80%9C30%E5%88%86%E3%80%82+https%3A%2F%2Fhacot0600.github.io%2Fcareer-life-game%2F" target="_blank" rel="noopener">Googleカレンダーの方はこちら</a></div>
         <p class="closing-btns">
           <a class="btn btn-outline closing-btn" href="https://www.instagram.com/aportar10626/" target="_blank" rel="noopener">Instagramをフォロー</a>

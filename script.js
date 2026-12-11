@@ -192,3 +192,42 @@ setupSchedule();
 setupBackToTop();
 setupSlideshow();
 setupRegionTabs();
+
+// ---------- アクセス解析（Google アナリティクス 4） ----------
+// 測定ID（G-から始まる）をここに入れると計測が始まる。空のあいだは何も送らない。
+const GA_ID = "G-YY7T31K2RE";
+window.track = function (name, params) {
+  if (window.gtag) window.gtag("event", name, params || {});
+};
+(function () {
+  if (!GA_ID) return;
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID);
+  // 来場につながるリンクのクリックを数える
+  const kinds = [
+    [/\.ics$/, "calendar_add", "iphone"],
+    [/calendar\.google\.com/, "calendar_add", "google"],
+    [/line\.me/, "line_share"],
+    [/google\.com\/maps/, "map_open"],
+    [/instagram\.com/, "instagram_open"],
+    [/suita\.jp/, "fair_site_open"],
+  ];
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    for (const [re, name, method] of kinds) {
+      if (re.test(href)) {
+        const section = a.closest("section, footer");
+        window.track(name, { method: method || "", section: section ? section.id || section.className : "" });
+        break;
+      }
+    }
+  });
+})();

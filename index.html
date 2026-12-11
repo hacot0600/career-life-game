@@ -106,15 +106,7 @@
         <div id="mg-result" class="mg-screen mg-panel" hidden>
           <h3>ゴール！</h3>
           <ol id="mg-ranking" class="mg-ranking"></ol>
-          <!-- ゴール後の吹田への案内。日程・会場が決まったら mg-invite-date を書きかえる -->
-          <div class="mg-invite">
-            <p class="mg-invite-kicker">つづきは イベントで！</p>
-            <p class="mg-invite-title">ほんものの ボードで<br>あそぼう</p>
-            <p class="mg-invite-date"><span>つぎの出店</span><b>2027年5月22日（土）・23日（日）</b> <b>吹田産業フェア</b></p>
-            <p class="mg-muted">ほんものは もっと 大きな ボードで、たくさんの おしごとカードが あるよ。</p>
-            <div class="cal-btns"><a class="btn cal-btn" href="events/suita-2027.ics">カレンダーに入れる</a><a class="cal-alt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E8%81%B7%E6%A5%AD%E4%BA%BA%E7%94%9F%E3%82%B2%E3%83%BC%E3%83%A0%EF%BC%88%E5%90%B9%E7%94%B0%E7%94%A3%E6%A5%AD%E3%83%95%E3%82%A7%E3%82%A2%EF%BC%89&amp;dates=20270522T100000%2F20270522T160000&amp;ctz=Asia%2FTokyo&amp;recur=RRULE%3AFREQ%3DDAILY%3BCOUNT%3D2&amp;location=%E5%90%B9%E7%94%B0%E5%B8%82%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8%EF%BC%88%E3%83%A1%E3%82%A4%E3%82%B7%E3%82%A2%E3%82%BF%E3%83%BC%EF%BC%89%E3%83%BB%E3%81%84%E3%81%9A%E3%81%BF%E3%81%AE%E5%9C%92%E5%85%AC%E5%9C%92&amp;details=%E8%A6%AA%E5%AD%90%E3%81%A7%E3%81%82%E3%81%9D%E3%81%B9%E3%82%8B%E8%81%B7%E6%A5%AD%E4%BD%93%E9%A8%93%E3%81%99%E3%81%94%E3%82%8D%E3%81%8F%E3%80%821%E5%9B%9E15%E3%80%9C30%E5%88%86%E3%80%82+https%3A%2F%2Fhacot0600.github.io%2Fcareer-life-game%2F" target="_blank" rel="noopener">Googleカレンダーの方はこちら</a></div>
-            <a class="btn btn-outline" href="#visit">日にちと場所を見る</a>
-          </div>
+          <p class="mg-result-next">つぎは <a href="#visit">5月22日・23日の 吹田産業フェア</a> で、ほんものの ボードで あそぼう！</p>
           <div id="mg-companies-panel" class="mg-companies-panel">
             <h3>あつめた カードの かいしゃ</h3>
             <p class="mg-muted">カードの うらには、その しごとを している 地元の会社が のっています。</p>
@@ -143,13 +135,13 @@
           </li>
           <li class="how-step">
             <span class="how-num">2</span>
-            <div class="how-icon sq-red how-icon-img"><img class="hi-card" src="images/cards/01-front.webp" alt="" width="44" height="68"></div>
+            <div class="how-icon sq-red"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="22" height="31" rx="3" fill="#fff" stroke="#2b2118" stroke-width="2.5" transform="rotate(-12 20 24)"/><g transform="rotate(8 29 24)"><rect x="17" y="7" width="23" height="33" rx="3" fill="#fff" stroke="#2b2118" stroke-width="2.5"/><rect x="20.5" y="11" width="16" height="11" rx="1.5" fill="#ffd84d"/><circle cx="28.5" cy="16.5" r="3" fill="#e2483d"/><path d="M21 27h15M21 31.5h11M21 36h13" stroke="#2b2118" stroke-width="2" stroke-linecap="round"/></g></svg></div>
             <h3>カードマス</h3>
             <p>職業カードをもらえます。うらには地元の会社がのっています。</p>
           </li>
           <li class="how-step">
             <span class="how-num">3</span>
-            <div class="how-icon sq-green how-icon-img"><img class="hi-mission" src="images/board/icon-truck.webp" alt="" width="50" height="50"><span class="hi-check" aria-hidden="true">✓</span></div>
+            <div class="how-icon sq-green how-icon-img"><img class="hi-mission" src="images/board/icon-worker.webp" alt="" width="52" height="52"></div>
             <h3>おしごとマス</h3>
             <p>読まれたおしごとのカードを持っていたら、ポイントゲット！</p>
           </li>
@@ -335,6 +327,31 @@
   </main>
 
   <!-- デモのカードやクイズを表示するダイアログ -->
+  <!-- ミニゲームのゴール後に出る「おめでとう」のポップ。日程が変わったら clear-ticket を書きかえる -->
+  <div id="mg-clear" class="mg-clear" hidden>
+    <div id="mg-confetti" class="mg-confetti" aria-hidden="true"></div>
+    <div class="mg-clear-box" role="dialog" aria-modal="true" aria-labelledby="mg-clear-title">
+      <div class="clear-ribbon" aria-hidden="true">GOAL!</div>
+      <img class="clear-kid clear-boy" src="images/board/boy.webp" alt="" aria-hidden="true">
+      <img class="clear-kid clear-girl" src="images/board/girl.webp" alt="" aria-hidden="true">
+      <h2 id="mg-clear-title" class="clear-title">ゴール おめでとう！</h2>
+      <p class="clear-sub">さいごまで よく がんばったね</p>
+      <div class="clear-stats">
+        <div><span>あつめた カード</span><b><span id="mg-clear-cards">0</span>まい</b></div>
+        <div><span>ポイント</span><b><span id="mg-clear-points">0</span>pt</b></div>
+      </div>
+      <div id="mg-clear-chips" class="clear-chips"></div>
+      <div class="clear-ticket">
+        <p class="clear-ticket-kicker">つづきは ほんものの ボードで！</p>
+        <p class="clear-ticket-date">2027年5月22日（土）・23日（日）</p>
+        <p class="clear-ticket-place">吹田産業フェア<br>（メイシアター・いずみの園公園）</p>
+        <p class="clear-ticket-note">ほんものは もっと 大きな ボードで、<br>たくさんの おしごとカードが まってるよ。</p>
+        <div class="cal-btns"><a class="btn cal-btn" href="events/suita-2027.ics">カレンダーに入れる</a><a class="cal-alt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E8%81%B7%E6%A5%AD%E4%BA%BA%E7%94%9F%E3%82%B2%E3%83%BC%E3%83%A0%EF%BC%88%E5%90%B9%E7%94%B0%E7%94%A3%E6%A5%AD%E3%83%95%E3%82%A7%E3%82%A2%EF%BC%89&amp;dates=20270522T100000%2F20270522T160000&amp;ctz=Asia%2FTokyo&amp;recur=RRULE%3AFREQ%3DDAILY%3BCOUNT%3D2&amp;location=%E5%90%B9%E7%94%B0%E5%B8%82%E6%96%87%E5%8C%96%E4%BC%9A%E9%A4%A8%EF%BC%88%E3%83%A1%E3%82%A4%E3%82%B7%E3%82%A2%E3%82%BF%E3%83%BC%EF%BC%89%E3%83%BB%E3%81%84%E3%81%9A%E3%81%BF%E3%81%AE%E5%9C%92%E5%85%AC%E5%9C%92&amp;details=%E8%A6%AA%E5%AD%90%E3%81%A7%E3%81%82%E3%81%9D%E3%81%B9%E3%82%8B%E8%81%B7%E6%A5%AD%E4%BD%93%E9%A8%93%E3%81%99%E3%81%94%E3%82%8D%E3%81%8F%E3%80%821%E5%9B%9E15%E3%80%9C30%E5%88%86%E3%80%82+https%3A%2F%2Fhacot0600.github.io%2Fcareer-life-game%2F" target="_blank" rel="noopener">Googleカレンダーの方はこちら</a></div>
+      </div>
+      <button type="button" id="mg-clear-close" class="clear-close">けっかを 見る</button>
+    </div>
+  </div>
+
   <div id="mg-modal" class="mg-modal" hidden>
     <div class="mg-modal-box" role="dialog" aria-modal="true" aria-labelledby="mg-modal-title">
       <p id="mg-modal-kind" class="mg-modal-kind"></p>

@@ -343,6 +343,8 @@
     player.finishOrder = state.finishedCount;
     renderScoreboard();
     addLog(`${player.name} が ゴール！（${player.finishOrder}ばん）`);
+    // デモはゴール後に「おめでとう」のポップを出すので、ここのモーダルは出さない
+    if (DEMO) return;
     await showModal({
       kind: "ゴール",
       title: `${player.name} が ゴール！`,
@@ -476,6 +478,53 @@
     });
     if (DEMO) renderCompanies(state.players[0]);
     showScreen("result");
+    if (DEMO) openClear(state.players[0]);
+  }
+
+  if ($("clear")) {
+    $("clear-close").addEventListener("click", closeClear);
+    $("clear").addEventListener("click", (e) => { if (e.target === $("clear")) closeClear(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("clear").hidden) closeClear(); });
+  }
+
+  // ---------- デモのゴール：おめでとうのポップ ----------
+  function openClear(player) {
+    const pop = $("clear");
+    if (!pop) return;
+    $("clear-cards").textContent = String(player.cards.length);
+    $("clear-points").textContent = String(player.points);
+    const chips = $("clear-chips");
+    chips.replaceChildren(
+      ...player.cards.slice(0, 6).map((id) => {
+        const job = jobById(id);
+        return el("span", { class: "clear-chip", text: `${job.icon} ${job.name}` });
+      })
+    );
+    const confetti = $("confetti");
+    confetti.replaceChildren();
+    const colors = ["#e2483d", "#f5b400", "#3aa55b", "#3b7be0"];
+    for (let i = 0; i < 36; i++) {
+      confetti.append(
+        el("i", {
+          style: {
+            left: `${Math.random() * 100}%`,
+            background: colors[i % 4],
+            animationDelay: `${Math.random() * 0.8}s`,
+            animationDuration: `${1.8 + Math.random() * 1.4}s`,
+            transform: `rotate(${Math.random() * 360}deg)`,
+          },
+        })
+      );
+    }
+    pop.hidden = false;
+    document.body.classList.add("mg-no-scroll");
+    $("clear-close").focus();
+  }
+
+  function closeClear() {
+    $("clear").hidden = true;
+    document.body.classList.remove("mg-no-scroll");
+    $("result").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // デモの結果：集めたカードに載っている協賛企業を見せて、協賛企業ページへつなぐ

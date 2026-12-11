@@ -259,3 +259,12 @@ main { overflow-x: hidden; overflow-x: clip; }
 @media (max-width: 760px) {
   .nums .num-label { white-space: nowrap; font-size: 13px; }
 }
+
+/* 代表のことば */
+.org-rep { background: #fff6cc; padding: 80px 0; }
+.rep-box { display: flex; gap: 28px; align-items: flex-start; max-width: 820px; margin: 0 auto; background: #fff; border-radius: 24px; padding: 28px; }
+.rep-photo::after { content: "写真 準備中"; }
+.rep-photo { flex: 0 0 160px; height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; color: var(--muted); background: #fff6cc; border: 3px dashed #d9c37a; border-radius: 20px; }
+.rep-text p { margin: 0 0 1em; line-height: 1.9; }
+.rep-text .rep-name { margin: 0; font-weight: 700; text-align: right; }
+@media (max-width: 640px) { .rep-box { flex-direction: column; align-items: center; padding: 20px; } .rep-photo { flex-basis: auto; width: 160px; } }

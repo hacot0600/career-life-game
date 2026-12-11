@@ -195,7 +195,7 @@ setupRegionTabs();
 
 // ---------- アクセス解析（Google アナリティクス 4） ----------
 // 測定ID（G-から始まる）をここに入れると計測が始まる。空のあいだは何も送らない。
-const GA_ID = "";
+const GA_ID = "G-YY7T31K2RE";
 window.track = function (name, params) {
   if (window.gtag) window.gtag("event", name, params || {});
 };

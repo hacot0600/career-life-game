@@ -81,7 +81,7 @@
             <li><img src="images/board/icon-print.webp" alt=""></li><li><img src="images/board/icon-tree.webp" alt=""></li><li><img src="images/board/icon-truck.webp" alt=""></li><li><img src="images/board/icon-denki.webp" alt=""></li><li><img src="images/board/icon-meat.webp" alt=""></li><li><img src="images/board/icon-care.webp" alt=""></li><li><img src="images/board/icon-hammer.webp" alt=""></li><li><img src="images/board/icon-water.webp" alt=""></li>
           </ul>
           <form id="mg-setup-form">
-            <p>サイコロをふって すすもう。<br>カードを あつめて、クイズや おしごとマスで ポイントを ためよう！</p>
+            <p><b class="demo-goal">ゴールまで すすめば クリア！</b><br>とちゅうで おしごとカードを あつめて、クイズや ミッションで ポイントを ためよう。</p>
             <button type="submit" class="btn mg-btn-big">あそんでみる</button>
           </form>
         </div>
@@ -91,9 +91,11 @@
             <div>
               <span id="mg-turn-token" class="mg-token-dot"></span>
               <strong id="mg-turn-name"></strong> の ばん
+              <p id="mg-left" class="mg-left"></p>
             </div>
             <div class="mg-dice-area">
-              <div id="mg-dice" class="mg-dice" aria-live="polite">🎲</div>
+              <div id="mg-dice" class="mg-dice" data-v="1" role="img" aria-label="サイコロ"><i></i><i></i><i></i></div>
+              <span id="mg-dice-say" class="mg-dice-say" aria-live="polite"></span>
               <button id="mg-roll-btn" class="btn">サイコロを ふる</button>
             </div>
           </div>
@@ -141,15 +143,15 @@
           </li>
           <li class="how-step">
             <span class="how-num">2</span>
-            <div class="how-icon sq-red"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="12" width="20" height="28" rx="3" fill="#ffd54a" transform="rotate(-10 19 26)"/><rect x="20" y="9" width="20" height="28" rx="3" fill="#ff5fa2" transform="rotate(8 30 23)"/></svg></div>
+            <div class="how-icon sq-red how-icon-img"><img class="hi-card" src="images/cards/01-front.webp" alt="" width="44" height="68"></div>
             <h3>カードマス</h3>
             <p>職業カードをもらえます。カードのうらには、そのおしごとをしている地元の会社がのっています。</p>
           </li>
           <li class="how-step">
             <span class="how-num">3</span>
-            <div class="how-icon sq-green"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="16" width="32" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M18 16v-4h12v4M8 25h32" fill="none" stroke="currentColor" stroke-width="4"/></svg></div>
+            <div class="how-icon sq-green how-icon-img"><img class="hi-mission" src="images/board/icon-truck.webp" alt="" width="50" height="50"><span class="hi-check" aria-hidden="true">✓</span></div>
             <h3>おしごとマス</h3>
-            <p>読まれたおしごとのカードを持っていたら、ポイントゲット！</p>
+            <p>読まれたおしごとのカードを持っていたら、ポイントゲット！（もらったカードが ここで役に立つ）</p>
           </li>
           <li class="how-step">
             <span class="how-num">4</span>
@@ -224,6 +226,7 @@
       <div class="scene-wrap">
         <a class="round-badge" href="#flow"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbflow" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#rbflow" textLength="480" lengthAdjust="spacingAndGlyphs">REAL BOARD ★ ほんものの盤面 ★ </textPath></text></svg><span>当日の<br><b>ようす</b></span></a>
         <div class="scene-flow" aria-label="当日の写真"><ul class="scene-track"><li class="s-tall"><img src="images/event/event-2.webp" alt="のぼりが目印の職業人生ゲームのブース"><span class="s-cap">のぼりが目印</span></li><li class="s-wide"><img src="images/event/event-9.webp" alt="子どもたちがボードをのぞきこんであそぶ様子"><span class="s-cap">カードを見ながら すすむ</span></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt=""></li><li class="s-tall"><img src="images/event/event-7.webp" alt="親子でボードをかこむ様子"><span class="s-cap">ボードをかこんで あそぶ</span></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt=""></li><li class="s-wide"><img src="images/event/event-10.webp" alt="学生スタッフと子どもたちがあそぶ様子"><span class="s-cap">学生スタッフと いっしょに</span></li><li class="s-round"><img src="images/event/event-4.webp" alt="カードを受け取って笑顔の参加者"><span class="s-cap">カードを もらえる</span></li><li class="s-tall"><img src="images/event/event-8.webp" alt="AporTarのテント"><span class="s-cap">AporTarのテント</span></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt=""></li><li class="s-wide"><img src="images/event/event-6.webp" alt="盤面を囲んであそぶ様子"><span class="s-cap">盤面をかこんで あそぶ</span></li><li class="s-wide"><img src="images/event/event-11.webp" alt="親子と学生スタッフがボードをかこむ様子"><span class="s-cap">家族みんなで あそべる</span></li><li class="s-round"><img src="images/event/event-5.webp" alt="スタッフがルールを説明している様子"><span class="s-cap">ルールは スタッフが説明</span></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt=""></li></ul><ul class="scene-track" aria-hidden="true"><li class="s-tall"><img src="images/event/event-2.webp" alt=""><span class="s-cap">のぼりが目印</span></li><li class="s-wide"><img src="images/event/event-9.webp" alt=""><span class="s-cap">カードを見ながら すすむ</span></li><li class="s-round s-job"><img src="images/jobs/insatsu.webp" alt=""></li><li class="s-tall"><img src="images/event/event-7.webp" alt=""><span class="s-cap">ボードをかこんで あそぶ</span></li><li class="s-blob s-job"><img src="images/jobs/seiso.webp" alt=""></li><li class="s-wide"><img src="images/event/event-10.webp" alt=""><span class="s-cap">学生スタッフと いっしょに</span></li><li class="s-round"><img src="images/event/event-4.webp" alt=""><span class="s-cap">カードを もらえる</span></li><li class="s-tall"><img src="images/event/event-8.webp" alt=""><span class="s-cap">AporTarのテント</span></li><li class="s-blob s-job"><img src="images/jobs/denki.webp" alt=""></li><li class="s-wide"><img src="images/event/event-6.webp" alt=""><span class="s-cap">盤面をかこんで あそぶ</span></li><li class="s-wide"><img src="images/event/event-11.webp" alt=""><span class="s-cap">家族みんなで あそべる</span></li><li class="s-round"><img src="images/event/event-5.webp" alt=""><span class="s-cap">ルールは スタッフが説明</span></li><li class="s-tall s-job"><img src="images/jobs/unso.webp" alt=""></li></ul></div>
+        <p class="scene-hint">← よこにスワイプして見られます →</p>
       </div>
     </section>
 

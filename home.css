@@ -1090,3 +1090,20 @@
 /* 縦長の写真を横長に切るときは、ボードが写る下側を見せる */
 .s-wide img { object-position: 50% 80%; }
 .mv-photo img { object-position: 50% 75%; }
+
+/* ---------- 2026-12-11 動きをしぼる（目が散らないように） ----------
+   残す動き：ミニゲームのサイコロとコマ、職業カードのめくり、表示時のふわっと */
+.home .mv-card, .home .mv-track, .home .mv-kid img, .home .faq-kid img,
+.home .round-badge svg, .home .cta-dice { animation: none; }
+.home .mv > * { transform: none; }
+.home .scene-track { animation: none; padding-left: 22px; }
+.home .scene-track[aria-hidden="true"] { display: none; }
+.home .scene-flow { overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding: 40px 0; }
+.home .scene-track li { scroll-snap-align: center; }
+.scene-hint { text-align: center; margin: 4px 0 0; font-size: 13px; font-weight: 700; color: var(--muted, #6b5d50); }
+/* あそびかた2・3：ほんもののカードとミッションの絵を使う */
+.how-icon-img { position: relative; }
+.hi-card { width: 44px; height: auto; border-radius: 5px; border: 2px solid #fff; transform: rotate(-8deg); box-shadow: 3px 3px 0 var(--ink); }
+.hi-mission { width: 52px; height: 52px; border-radius: 50%; background: #fff; border: 2px solid #fff; }
+.hi-check { position: absolute; right: -8px; bottom: -8px; width: 30px; height: 30px; border-radius: 50%; background: var(--sq-gold); color: var(--ink); border: 3px solid var(--ink); display: grid; place-items: center; font-weight: 800; font-size: 16px; line-height: 1; }
+@media (max-width: 600px) { .hi-card { width: 30px; } .hi-mission { width: 38px; height: 38px; } .hi-check { width: 24px; height: 24px; font-size: 13px; } }

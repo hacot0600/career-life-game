@@ -5,7 +5,7 @@
   const MIN_PLAYERS = 1;
   const MAX_PLAYERS = 4;
   const BOARD_COLUMNS = 6;
-  const STEP_MS = 220;
+  const STEP_MS = 420;
 
   // 他ページのスタイルとぶつからないよう、ゲームのIDとクラスには mg- を付ける
   const $ = (id) => document.getElementById(`mg-${id}`);
@@ -179,6 +179,14 @@
     $("turn-name").textContent = player.name;
     $("turn-token").style.background = player.color;
     $("roll-btn").disabled = state.busy;
+    updateLeft(player);
+  }
+
+  function updateLeft(player) {
+    const left = $("left");
+    if (!left) return;
+    const rest = squares.length - 1 - player.pos;
+    left.textContent = rest > 0 ? `ゴールまで あと ${rest}マス` : "ゴール！";
   }
 
   function addLog(text) {
@@ -344,20 +352,63 @@
   }
 
   // ---------- ターン進行 ----------
+  // サイコロ：ころがって、だんだんゆっくりになって止まる
+  function setDice(value) {
+    const dice = $("dice");
+    dice.dataset.v = String(value);
+    dice.setAttribute("aria-label", `サイコロ ${value}`);
+  }
+
   async function rollDice() {
     const dice = $("dice");
+    const say = $("dice-say");
+    if (say) say.textContent = "";
+    dice.classList.remove("mg-landed");
     dice.classList.add("mg-rolling");
     // 出目は1〜3だけ（短い時間で遊べるように）
-    const faces = ["⚀", "⚁", "⚂"];
     let value = 1;
-    for (let i = 0; i < 10; i++) {
-      value = Math.floor(Math.random() * faces.length) + 1;
-      dice.textContent = faces[value - 1];
-      await wait(60);
+    const delays = [60, 60, 60, 70, 80, 90, 110, 130, 160, 200, 250];
+    for (const d of delays) {
+      let next = Math.floor(Math.random() * 3) + 1;
+      if (next === value) next = (next % 3) + 1;
+      value = next;
+      setDice(value);
+      await wait(d);
     }
+    value = Math.floor(Math.random() * 3) + 1;
+    setDice(value);
     dice.classList.remove("mg-rolling");
-    dice.textContent = faces[value - 1];
+    void dice.offsetWidth;
+    dice.classList.add("mg-landed");
+    if (say) say.textContent = `${value}マス すすむ！`;
+    await wait(500);
     return value;
+  }
+
+  // コマが1マスずつ、ぴょんとはねて進む
+  async function hopTo(player, steps) {
+    for (let n = 1; n <= steps; n++) {
+      player.pos += 1;
+      renderTokens();
+      updateLeft(player);
+      const box = document.querySelector(`.mg-sq-tokens[data-index="${player.pos}"]`);
+      const square = box && box.parentElement;
+      const token = box && box.lastElementChild;
+      if (token) token.classList.add("mg-hop");
+      if (square) {
+        const count = el("span", { class: "step-count", text: String(n) });
+        square.append(count);
+        setTimeout(() => count.remove(), STEP_MS + 200);
+      }
+      await wait(STEP_MS);
+    }
+    const box = document.querySelector(`.mg-sq-tokens[data-index="${player.pos}"]`);
+    const square = box && box.parentElement;
+    if (square) {
+      square.classList.add("mg-landing");
+      await wait(450);
+      square.classList.remove("mg-landing");
+    }
   }
 
   async function takeTurn() {
@@ -371,11 +422,7 @@
 
     const goalIndex = squares.length - 1;
     const target = Math.min(player.pos + value, goalIndex);
-    while (player.pos < target) {
-      player.pos += 1;
-      renderTokens();
-      await wait(STEP_MS);
-    }
+    await hopTo(player, target - player.pos);
 
     const type = squares[player.pos];
     if (type === "card") await doCardSquare(player, 1);

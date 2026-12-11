@@ -484,6 +484,11 @@
   if ($("clear")) {
     $("clear-close").addEventListener("click", closeClear);
     $("clear").addEventListener("click", (e) => { if (e.target === $("clear")) closeClear(); });
+    // 「会場・参加方法を見る」はポップを閉じて #visit へ
+    $("clear").querySelector("[data-clear-close]")?.addEventListener("click", () => {
+      $("clear").hidden = true;
+      document.body.classList.remove("mg-no-scroll");
+    });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("clear").hidden) closeClear(); });
   }
 

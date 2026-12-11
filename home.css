@@ -1113,3 +1113,4 @@
 .how-why-line { font-family: var(--round); font-weight: 800; font-size: clamp(1.1rem, 3.6vw, 1.6rem); line-height: 1.5; margin: 0 0 12px !important; color: var(--ink); }
 .how-why-more { margin-top: 10px !important; font-weight: 800; }
 .how-why-more a { color: var(--sq-red); }
+.realcard-note { font-size: 0.85rem; color: var(--muted); }

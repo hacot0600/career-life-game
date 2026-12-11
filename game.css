@@ -652,3 +652,6 @@
   .clear-ticket-place { font-size: 0.78rem; }
   .clear-close { margin-top: 6px; }
 }
+.clear-ticket-time { margin: 0; font-weight: 800; }
+.clear-visit { display: block; margin: 12px auto 0; max-width: 280px; }
+@media (max-width: 560px) { .clear-ticket-note { display: none; } .clear-visit { margin-top: 10px; } }

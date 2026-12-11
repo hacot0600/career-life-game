@@ -7,12 +7,17 @@ const REPO = "hacot0600/career-life-game";
 const BRANCH = new URLSearchParams(location.search).get("branch") || "main";
 const TOKEN_KEY = "cle-edit-token";
 
-const PAGES = [
+// 通常は全ページの本文を直せる。edit.html?only=1 でその場所だけに絞れる。
+const ALL = new URLSearchParams(location.search).get("only") !== "1";
+
+const ALL_PAGES = [
   { path: "index.html", label: "トップ" },
   { path: "sponsors.html", label: "各地の協賛企業" },
   { path: "organizer.html", label: "主催団体" },
   { path: "contact.html", label: "お問い合わせ" },
 ];
+
+const PAGES = ALL ? ALL_PAGES : ALL_PAGES.filter((p) => p.path === "organizer.html");
 
 // プレビュー用に edit.html を1ファイルにまとめたときは window.EDIT_DEMO にページの中身が入る。
 // その場合は GitHub に保存せず、変更内容を見せるだけにする。
@@ -77,7 +82,7 @@ function findEditable(root) {
       else walk(child);
     }
   })(root);
-  return found;
+  return ALL ? found : found.filter((el) => el.closest("[data-editable]"));
 }
 
 // ---------- GitHub とのやりとり ----------

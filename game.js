@@ -79,6 +79,7 @@
   }
 
   function startGame(names) {
+    if (DEMO && window.track) window.track("demo_start");
     state = {
       players: names.map((name, i) => ({
         name,
@@ -402,6 +403,7 @@
 
   // ---------- けっか ----------
   function showResult() {
+    if (DEMO && window.track) window.track("demo_goal");
     const ranked = state.players
       .slice()
       .sort((a, b) => b.points - a.points || b.cards.length - a.cards.length || a.finishOrder - b.finishOrder);

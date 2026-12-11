@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>あそびかた（ブースで読むページ）｜職業人生ゲーム</title>
+  <!-- ブースのQRから来る人だけが見るページ。検索には出さない -->
+  <meta name="robots" content="noindex">
+  <meta name="description" content="職業人生ゲームのブースで、待っているあいだに読むページです。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Yomogi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="today.css">
+</head>
+<body class="home today-page">
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <!-- ブースのQRコードはこのページ（today.html）へ。チラシ・事前告知のQRはトップ（index.html）へ -->
+    <section class="today-hero">
+      <div class="container">
+        <p class="today-kicker">職業人生ゲームの ブースへ ようこそ！</p>
+        <h1 class="today-title">まっている あいだに<br>よんでみてね</h1>
+        <div class="today-kids" aria-hidden="true"><img src="images/board/boy.webp" alt=""><img src="images/board/girl.webp" alt=""></div>
+        <nav class="today-nav" aria-label="このページの中">
+          <a class="sq-red" href="#rules">あそびかた</a>
+          <a class="sq-green" href="#deep">おしごとの<br>ひみつ</a>
+          <a class="sq-blue" href="#after">あそんだ<br>あとに</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="container">
+        <p class="kicker">あそびかた</p>
+        <h2 class="section-title">マスは 4しゅるい</h2>
+        <p class="section-lead">サイコロをふって、ゴールまで すすもう。くわしいルールは スタッフが せつめいします。</p>
+        <ol class="how-steps">
+          <li class="how-step">
+            <span class="how-num">1</span>
+            <div class="how-icon sq-white"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="7" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="17" cy="17" r="3.2"/><circle cx="24" cy="24" r="3.2"/><circle cx="31" cy="31" r="3.2"/></svg></div>
+            <h3>サイコロをふる</h3>
+            <p>出た目の数だけ、コマをすすめます。</p>
+          </li>
+          <li class="how-step">
+            <span class="how-num">2</span>
+            <div class="how-icon sq-red how-icon-img"><img class="hi-card" src="images/cards/01-front.webp" alt="" width="44" height="68"></div>
+            <h3>カードマス</h3>
+            <p>職業カードをもらえます。カードのうらには、そのおしごとをしている地元の会社がのっています。</p>
+          </li>
+          <li class="how-step">
+            <span class="how-num">3</span>
+            <div class="how-icon sq-green how-icon-img"><img class="hi-mission" src="images/board/icon-truck.webp" alt="" width="50" height="50"><span class="hi-check" aria-hidden="true">✓</span></div>
+            <h3>おしごとマス</h3>
+            <p>読まれたおしごとのカードを持っていたら、ポイントゲット！（もらったカードが ここで役に立つ）</p>
+          </li>
+          <li class="how-step">
+            <span class="how-num">4</span>
+            <div class="how-icon sq-blue"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="36" text-anchor="middle" font-size="32" font-weight="800" fill="currentColor">?</text></svg></div>
+            <h3>クイズマス</h3>
+            <p>おしごとのクイズにちょうせん。正解でポイントゲット！</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- おしごとの深掘り：カードに載せきれなかった話。はぜさんの材料がとどいたら .deep-item を足す -->
+    <section class="section section-alt" id="deep">
+      <div class="container">
+        <p class="kicker">おしごとの ひみつ</p>
+        <h2 class="section-title">カードに のらなかった おはなし</h2>
+        <div class="deep-wip">
+          <p>じゅんびちゅう です。地元の会社の人に聞いた「おしごとの ひみつ」を、ここに のせていきます。</p>
+          <a class="btn" href="sponsors.html">いまは おしごと図鑑を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="after">
+      <div class="container">
+        <p class="kicker">あそんだ あとに</p>
+        <h2 class="section-title">気になった おしごとは あった？</h2>
+        <ul class="after-list">
+          <li class="sq-red"><h3>カードの会社を 見てみる</h3><p>カードの うらに のっている会社を、おしごと図鑑で さがせます。</p><a class="btn" href="sponsors.html">おしごと図鑑へ</a></li>
+          <li class="sq-gold"><h3>おうちの人と はなしてみる</h3><p>「どのカードが 気になった？」と 聞いてみてください。</p></li>
+          <li class="sq-green"><h3>感想を おしえてね</h3><p>あそんだ感想は、ゲームを もっと たのしくするために つかいます。</p><a class="btn" href="contact.html">感想をおくる</a></li>
+          <li class="sq-blue"><h3>つぎの 出店を チェック</h3><p>Instagramで、つぎの出店を お知らせしています。</p><a class="btn" href="https://www.instagram.com/aportar10626/" target="_blank" rel="noopener">Instagramを見る</a> <a class="btn btn-outline" href="index.html#schedule">スケジュール</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="script.js"></script>
+</body>
+</html>

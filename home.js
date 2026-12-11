@@ -23,7 +23,6 @@
     { id: "intro", label: "あそびかた" },
     { id: "jobs", label: "おしごと" },
     { id: "scene", label: "当日の様子" },
-    { id: "flow", label: "参加の流れ" },
     { id: "schedule", label: "スケジュール" },
     { id: "faq", label: "よくある質問" },
     { id: "closing", label: "GOAL" },

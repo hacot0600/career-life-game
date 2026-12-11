@@ -1087,3 +1087,6 @@
 @media (max-width: 600px) { .visit-list > div { grid-template-columns: 3.5em minmax(0, 1fr); } }
 @media (max-width: 600px) { .jobs .flip { width: min(250px, 64vw); } }
 .closing-map { color: #fff; font-weight: 800; }
+/* 縦長の写真を横長に切るときは、ボードが写る下側を見せる */
+.s-wide img { object-position: 50% 80%; }
+.mv-photo img { object-position: 50% 75%; }

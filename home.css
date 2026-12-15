@@ -1114,3 +1114,16 @@
 .how-why-more { margin-top: 10px !important; font-weight: 800; }
 .how-why-more a { color: var(--sq-red); }
 .realcard-note { font-size: 0.85rem; color: var(--muted); }
+/* 2026-12-15 冒頭で参加を判断できるように */
+.mv-chips li { color: #fff; }
+.mv-visit { margin-top: 10px; background: #fff; }
+.visit-real { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: center; text-align: left; margin: 4px 0 20px; padding: 14px; background: var(--cream); border-radius: 18px; }
+.visit-real figure { margin: 0; position: relative; }
+.visit-real img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 70%; border-radius: 14px; border: 3px solid var(--ink); display: block; }
+.visit-real figcaption { font-size: 11px; color: var(--muted); margin-top: 4px; text-align: center; }
+.visit-real-title { margin: 0 0 8px; font-weight: 800; }
+.visit-real-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.visit-real-list li { border-left: 6px solid var(--c); padding: 2px 0 2px 10px; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+.visit-real-list li.vr-red { --c: var(--sq-red); } .visit-real-list li.vr-gold { --c: var(--sq-gold); } .visit-real-list li.vr-green { --c: var(--sq-green); }
+.visit-real-list b { display: block; color: var(--ink); font-size: 0.95rem; }
+@media (max-width: 600px) { .visit-real { grid-template-columns: 1fr; } .mv-next b { font-size: 14px; } }

@@ -1,7 +1,7 @@
 // ブースで読むページ（today.html）の「まちながら あそぶ」
 // JOBS は game-data.js のカードデータ。絵は images/jobs/ のイラストを使う
 (() => {
-  const root = document.getElementById("play");
+  const root = document.getElementById("k-play");
   if (!root || typeof JOBS === "undefined") return;
 
   const IMG = {
@@ -26,13 +26,13 @@
   // ---------- タブ ----------
   const panels = root.querySelectorAll(".pl-panel");
   const tabs = root.querySelectorAll(".pl-tab");
-  function openTab(name) {
+  function openTab(name, quiet) {
     tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === name)));
     panels.forEach((p) => (p.hidden = p.dataset.panel !== name));
     if (name === "quiz" && !quiz.started) quiz.start();
     if (name === "seeno" && !seeno.started) seeno.start();
     if (name === "book") book.render();
-    track(`today_${name}`);
+    if (!quiet) track(`today_${name}`);
   }
   tabs.forEach((t) => t.addEventListener("click", () => openTab(t.dataset.tab)));
   root.addEventListener("click", (e) => {
@@ -163,5 +163,53 @@
     },
   };
 
-  openTab("quiz");
+  openTab("quiz", true);
+})();
+
+// ---------- おとな向け：カードをタップすると おもて・うら ----------
+(() => {
+  const modal = document.getElementById("card-modal");
+  if (!modal) return;
+  const flip = document.getElementById("modal-flip");
+  const front = document.getElementById("modal-front");
+  const back = document.getElementById("modal-back");
+  const btn = document.getElementById("modal-flip-btn");
+  const hp = document.getElementById("modal-hp");
+  let opener = null;
+  const close = () => { modal.hidden = true; document.body.style.overflow = ""; if (opener) opener.focus(); };
+  document.querySelectorAll(".job-tile").forEach((tile) => {
+    tile.addEventListener("click", () => {
+      const n = tile.dataset.card;
+      opener = tile;
+      front.src = `images/cards/${n}-front.webp`;
+      back.src = `images/cards/${n}-back.webp`;
+      hp.hidden = !tile.dataset.url;
+      if (tile.dataset.url) hp.href = tile.dataset.url;
+      flip.classList.remove("is-flipped");
+      btn.textContent = "うらがえす";
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      btn.focus();
+      if (window.track) window.track("today_card_open");
+    });
+  });
+  const toggle = () => { const on = flip.classList.toggle("is-flipped"); btn.textContent = on ? "おもてに もどす" : "うらがえす"; };
+  btn.addEventListener("click", toggle);
+  flip.addEventListener("click", toggle);
+  document.getElementById("card-modal-close").addEventListener("click", close);
+  modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+})();
+
+// ---------- こども向け：ほんものの ボードで さがそう ----------
+(() => {
+  const items = document.querySelectorAll(".bs-item");
+  const done = document.querySelector(".bs-done");
+  items.forEach((b) => b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", String(on));
+    const all = [...items].every((x) => x.getAttribute("aria-pressed") === "true");
+    if (done) done.hidden = !all;
+    if (all && window.track) window.track("today_board_done");
+  }));
 })();

@@ -17,6 +17,8 @@
 
   // トップページのデモ（#mg-root に data-mode="demo"）は、ひとりで短い盤面を遊ぶ
   const DEMO = $("root").dataset.mode === "demo";
+  // 会場用ページ（today.html）のデモは data-place="today"。アクセス解析の名前を分ける
+  const PLACE = $("root").dataset.place === "today" ? "today_" : "";
   const squares = DEMO ? DEMO_BOARD : BOARD;
 
   // ---------- ユーティリティ ----------
@@ -79,7 +81,7 @@
   }
 
   function startGame(names) {
-    if (DEMO && window.track) window.track("demo_start");
+    if (DEMO && window.track) window.track(PLACE + "demo_start");
     state = {
       players: names.map((name, i) => ({
         name,
@@ -452,7 +454,7 @@
 
   // ---------- けっか ----------
   function showResult() {
-    if (DEMO && window.track) window.track("demo_goal");
+    if (DEMO && window.track) window.track(PLACE + "demo_goal");
     const ranked = state.players
       .slice()
       .sort((a, b) => b.points - a.points || b.cards.length - a.cards.length || a.finishOrder - b.finishOrder);

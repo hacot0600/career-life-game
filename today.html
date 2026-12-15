@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>あそびかた（ブースで読むページ）｜職業人生ゲーム</title>
+  <title>あそぶ前に読んでね（会場用）｜職業人生ゲーム</title>
   <!-- ブースのQRから来る人だけが見るページ。検索には出さない -->
   <meta name="robots" content="noindex">
-  <meta name="description" content="職業人生ゲームのブースで、待っているあいだに読むページです。">
+  <meta name="description" content="職業人生ゲームのブースで、まっているあいだに見るページです。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Yomogi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="game.css">
   <link rel="stylesheet" href="today.css">
 </head>
 <body class="home today-page">
@@ -21,22 +22,81 @@
     <section class="today-hero">
       <div class="container">
         <p class="today-kicker">職業人生ゲームの ブースへ ようこそ！</p>
-        <h1 class="today-title">まっている あいだに<br>あそんでみよう</h1>
-        <div class="today-kids" aria-hidden="true"><img src="images/board/boy.webp" alt=""><img src="images/board/girl.webp" alt=""></div>
-        <nav class="today-nav" aria-label="このページの中">
-          <a class="sq-red" href="#play">まちながら<br>あそぶ</a>
-          <a class="sq-green" href="#rules">あそびかた</a>
-          <a class="sq-blue" href="#after">あそび<br>おわったら</a>
-        </nav>
+        <h1 class="today-title">まっている あいだに<br>あそんで、知ろう</h1>
         <p class="today-call">よばれたら、とちゅうでも スマホを しまって だいじょうぶ！</p>
+        <ol class="today-flow" aria-label="今日の流れ">
+          <li class="sq-red"><b>1</b>ならぶ</li><li class="sq-gold"><b>2</b>スタッフが せつめい</li><li class="sq-green"><b>3</b>親子で あそぶ</li><li class="sq-blue"><b>4</b>カードの 会社を 見る</li>
+        </ol>
+        <div class="today-split">
+          <a class="split-kid" href="#kids"><img src="images/board/boy.webp" alt=""><span>こどもは<br><b>あそぼう</b></span></a>
+          <a class="split-adult" href="#adults"><img src="images/board/girl.webp" alt=""><span>おとなは<br><b>よんでみて</b></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ こども向け ============ -->
+    <div class="lane lane-kid" id="kids">
+      <div class="lane-head"><div class="container"><p>こども むけ</p><h2>あそんで まとう</h2></div></div>
+
+    <section class="section section-alt demo kid-block" id="k-demo">
+      <div class="container mg-root" id="mg-root" data-mode="demo" data-place="today">
+        <p class="kicker">ミニゲーム</p>
+        <h2 class="section-title">ミニゲームで れんしゅう</h2>
+        <p class="section-lead">1〜2分で あそべる ミニ版です。ほんものの ボードの まえに、れんしゅうしてみよう。</p>
+
+        <div id="mg-setup" class="mg-screen mg-panel demo-start">
+          <div class="demo-visual" aria-hidden="true">
+            <img class="demo-path" src="images/board/path.webp" alt="">
+            <img class="demo-kids" src="images/board/kids.webp" alt="">
+            <div class="demo-time"><img src="images/board/clock.webp" alt=""><span>1〜2分</span></div>
+          </div>
+          <p class="demo-icons-label">こんな おしごとが でてくるよ</p>
+          <ul class="demo-icons" aria-hidden="true">
+            <li><img src="images/board/icon-print.webp" alt=""></li><li><img src="images/board/icon-tree.webp" alt=""></li><li><img src="images/board/icon-truck.webp" alt=""></li><li><img src="images/board/icon-denki.webp" alt=""></li><li><img src="images/board/icon-meat.webp" alt=""></li><li><img src="images/board/icon-care.webp" alt=""></li><li><img src="images/board/icon-hammer.webp" alt=""></li><li><img src="images/board/icon-water.webp" alt=""></li>
+          </ul>
+          <form id="mg-setup-form">
+            <p><b class="demo-goal">ゴールまで すすめば クリア！</b><br>とちゅうで おしごとカードを あつめて、クイズや ミッションで ポイントを ためよう。</p>
+            <button type="submit" class="btn mg-btn-big">あそんでみる</button>
+          </form>
+        </div>
+
+        <div id="mg-game" class="mg-screen" hidden>
+          <div class="mg-turn-bar mg-panel">
+            <div>
+              <span id="mg-turn-token" class="mg-token-dot"></span>
+              <strong id="mg-turn-name"></strong> の ばん
+              <p id="mg-left" class="mg-left"></p>
+            </div>
+            <div class="mg-dice-area">
+              <div id="mg-dice" class="mg-dice" data-v="1" role="img" aria-label="サイコロ"><i></i><i></i><i></i></div>
+              <span id="mg-dice-say" class="mg-dice-say" aria-live="polite"></span>
+              <button id="mg-roll-btn" class="btn">サイコロを ふる</button>
+            </div>
+          </div>
+          <div id="mg-board" class="mg-board" aria-label="ゲームばん"></div>
+          <div id="mg-scoreboard" class="mg-scoreboard"></div>
+        </div>
+
+        <div id="mg-result" class="mg-screen mg-panel" hidden>
+          <h3>ゴール！</h3>
+          <ol id="mg-ranking" class="mg-ranking"></ol>
+          <p class="mg-result-next">つぎは 目の前の ほんものの ボードで あそぼう！</p>
+          <div id="mg-companies-panel" class="mg-companies-panel">
+            <h3>あつめた カードの かいしゃ</h3>
+            <p class="mg-muted">カードの うらには、その しごとを している 高槻の会社が のっています。</p>
+            <ul id="mg-companies" class="mg-companies"></ul>
+            <a class="btn btn-outline" href="sponsors.html">おしごと一覧を見る</a>
+          </div>
+          <button id="mg-again-btn" class="btn mg-btn-big">もういちど あそぶ</button>
+        </div>
       </div>
     </section>
 
     <!-- まちながら あそぶ：3択クイズ／親子くらべ／手帳（today.js） -->
-    <section class="section play" id="play">
+    <section class="section play kid-block" id="k-play">
       <div class="container">
-        <p class="kicker">まちながら あそぶ</p>
-        <h2 class="section-title">スマホで おしごと あそび</h2>
+        <p class="kicker">スマホで あそぶ</p>
+        <h2 class="section-title">おしごと あそび</h2>
         <div class="pl-tabs" role="tablist">
           <button type="button" role="tab" class="pl-tab sq-red" data-tab="quiz" aria-selected="true">だれに<br>おねがい？</button>
           <button type="button" role="tab" class="pl-tab sq-gold" data-tab="seeno" aria-selected="false">親子で<br>せーの！</button>
@@ -48,11 +108,36 @@
       </div>
     </section>
 
-    <section class="section" id="rules">
+    <!-- 目の前のボードを見て探す。項目を変えるときは .bs-item を書きかえる -->
+    <section class="section kid-block" id="k-board">
       <div class="container">
-        <p class="kicker">あそびかた</p>
-        <h2 class="section-title">すすみかたと マスの しゅるい</h2>
-        <p class="section-lead">サイコロをふって、ゴールまで すすもう。とまったマスで いろいろな ことが おこるよ。くわしいルールは スタッフが せつめいします。</p>
+        <p class="kicker">ボードを 見てみよう</p>
+        <h2 class="section-title">ほんものの ボードで さがそう</h2>
+        <p class="section-lead">いま あそんでいる ボードを 見て、みつけたら タップしてね。</p>
+        <ul class="bs-list">
+          <li><button type="button" class="bs-item bs-red" aria-pressed="false">スタート</button></li>
+          <li><button type="button" class="bs-item bs-blue" aria-pressed="false">ゴール</button></li>
+          <li><button type="button" class="bs-item bs-red" aria-pressed="false">あかい マス</button></li>
+          <li><button type="button" class="bs-item bs-gold" aria-pressed="false">きいろい マス</button></li>
+          <li><button type="button" class="bs-item bs-green" aria-pressed="false">みどりの マス</button></li>
+          <li><button type="button" class="bs-item bs-blue" aria-pressed="false">あおい マス</button></li>
+          <li><button type="button" class="bs-item bs-gold" aria-pressed="false">おしごとカードの やま</button></li>
+          <li><button type="button" class="bs-item bs-green" aria-pressed="false">サイコロ</button></li>
+        </ul>
+        <p class="bs-done" hidden>ぜんぶ みつけたね！ ボード はかせだ！</p>
+      </div>
+    </section>
+    </div>
+
+    <!-- ============ おとな向け ============ -->
+    <div class="lane lane-adult" id="adults">
+      <div class="lane-head"><div class="container"><p>おとな むけ</p><h2>知ってから あそぶ</h2></div></div>
+
+    <section class="section" id="a-about">
+      <div class="container">
+        <p class="kicker">職業人生ゲームって？</p>
+        <h2 class="section-title">サイコロをふって、<br class="sp-only">おしごとカードを集める すごろく</h2>
+        <p class="section-lead">止まったマスで、いろいろな おしごとに出会います。くわしいルールは、順番がきたら スタッフが説明します。</p>
         <ol class="how-steps">
           <li class="how-step">
             <span class="how-num">1</span>
@@ -64,24 +149,75 @@
             <span class="how-num">2</span>
             <div class="how-icon sq-red"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="22" height="31" rx="3" fill="#fff" stroke="#2b2118" stroke-width="2.5" transform="rotate(-12 20 24)"/><g transform="rotate(8 29 24)"><rect x="17" y="7" width="23" height="33" rx="3" fill="#fff" stroke="#2b2118" stroke-width="2.5"/><rect x="20.5" y="11" width="16" height="11" rx="1.5" fill="#ffd84d"/><circle cx="28.5" cy="16.5" r="3" fill="#e2483d"/><path d="M21 27h15M21 31.5h11M21 36h13" stroke="#2b2118" stroke-width="2" stroke-linecap="round"/></g></svg></div>
             <h3>カードマス</h3>
-            <p>職業カードをもらえます。カードのうらには、そのおしごとをしている地元の会社がのっています。</p>
+            <p>職業カードをもらえます。うらには地元の会社がのっています。</p>
           </li>
           <li class="how-step">
             <span class="how-num">3</span>
             <div class="how-icon sq-green how-icon-img"><img class="hi-mission" src="images/board/icon-worker.webp" alt="" width="52" height="52"></div>
             <h3>おしごとマス</h3>
-            <p>読まれたおしごとのカードを持っていたら、ポイントゲット！（もらったカードが ここで役に立つ）</p>
+            <p>読まれたおしごとのカードを持っていたら、ポイントゲット！</p>
           </li>
           <li class="how-step">
             <span class="how-num">4</span>
             <div class="how-icon sq-blue"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="36" text-anchor="middle" font-size="32" font-weight="800" fill="currentColor">?</text></svg></div>
             <h3>クイズマス</h3>
-            <p>おしごとのクイズにちょうせん。正解でポイントゲット！</p>
+            <p>おしごとクイズに正解で、ポイントゲット！</p>
           </li>
         </ol>
+        <div class="how-why">
+          <div>
+            <h3>なぜ、このゲームをつくったの？</h3>
+            <p class="how-why-line"><span class="nw">まだ知らない 地元のおしごとに、</span><span class="nw">遊びながら 出会ってほしい。</span></p>
+            <p>学校の職業体験で触れられる仕事は限られていて、親や身近な大人の仕事以外を知る機会はなかなかありません。遊びながらたくさんの仕事と地元の企業に出会い、「どのカードが気になった？」と親子で話すきっかけにしてほしいと考えています。</p>
+            <p class="how-why-more"><a href="organizer.html#message">つくった人たちの想いを読む →</a></p>
+            <p class="how-org">企画・運営：<a href="organizer.html">AporTar</a>（高槻市・吹田市で地域のイベントを手伝っているボランティア団体）<br>共同企画：<a href="https://mtk-jp.co.jp/" target="_blank" rel="noopener">株式会社MTK</a>（高槻市の人材派遣会社）</p>
+          </div>
+        </div>
       </div>
     </section>
 
+    <section class="section section-alt" id="a-jobs">
+      <div class="container">
+        <p class="kicker">出てくる おしごと</p>
+        <h2 class="section-title">16しゅるいの 職業カード</h2>
+        <p class="section-lead">タップすると、ほんもののカードの おもて・うらが見られます。うらには、そのおしごとをしている高槻市の会社が のっています。</p>
+        <ul class="jobs-grid is-open" id="jobs-grid">
+          <li><button type="button" class="job-tile" data-card="01" data-url="https://www.kanpuri.co.jp/" aria-label="印刷会社のカードを見る"><img src="images/jobs/insatsu.webp" alt="" loading="lazy" width="380" height="285"><span>印刷会社</span></button></li>
+          <li><button type="button" class="job-tile" data-card="02" data-url="https://daikoumokuzai.co.jp/smarts/index/" aria-label="林業・木材加工のカードを見る"><img src="images/jobs/ringyo.webp" alt="" loading="lazy" width="380" height="285"><span>林業・木材加工</span></button></li>
+          <li><button type="button" class="job-tile" data-card="03" aria-label="造園業のカードを見る"><img src="images/jobs/zoen.webp" alt="" loading="lazy" width="380" height="285"><span>造園業</span></button></li>
+          <li><button type="button" class="job-tile" data-card="04" data-url="https://www.takajyo.co.jp/" aria-label="清掃会社のカードを見る"><img src="images/jobs/seiso.webp" alt="" loading="lazy" width="380" height="285"><span>清掃会社</span></button></li>
+          <li><button type="button" class="job-tile" data-card="05" data-url="https://www.39sankyu.co.jp/" aria-label="福祉のカードを見る"><img src="images/jobs/fukushi.webp" alt="" loading="lazy" width="380" height="285"><span>福祉</span></button></li>
+          <li><button type="button" class="job-tile" data-card="06" data-url="https://tanaka-gyoseishoshi.com/" aria-label="行政書士のカードを見る"><img src="images/jobs/gyoseishoshi.webp" alt="" loading="lazy" width="380" height="285"><span>行政書士</span></button></li>
+          <li><button type="button" class="job-tile" data-card="07" data-url="https://tanabe-iin.jp/" aria-label="病院のカードを見る"><img src="images/jobs/byoin.webp" alt="" loading="lazy" width="380" height="285"><span>病院</span></button></li>
+          <li><button type="button" class="job-tile" data-card="08" data-url="https://smilebase.stores.jp/" aria-label="古着屋のカードを見る"><img src="images/jobs/furugi.webp" alt="" loading="lazy" width="380" height="285"><span>古着屋</span></button></li>
+          <li><button type="button" class="job-tile" data-card="09" data-url="https://www.kaw.co.jp/" aria-label="不動産のカードを見る"><img src="images/jobs/fudosan.webp" alt="" loading="lazy" width="380" height="285"><span>不動産</span></button></li>
+          <li><button type="button" class="job-tile" data-card="10" data-url="https://iritanishokai.co.jp/" aria-label="消防のカードを見る"><img src="images/jobs/shobo.webp" alt="" loading="lazy" width="380" height="285"><span>消防</span></button></li>
+          <li><button type="button" class="job-tile" data-card="11" data-url="https://www.moritaya.com/" aria-label="精肉屋・スーパーのカードを見る"><img src="images/jobs/seiniku.webp" alt="" loading="lazy" width="380" height="285"><span>精肉屋・スーパー</span></button></li>
+          <li><button type="button" class="job-tile" data-card="12" data-url="https://www.iwse.co.jp/" aria-label="電気屋のカードを見る"><img src="images/jobs/denki.webp" alt="" loading="lazy" width="380" height="285"><span>電気屋</span></button></li>
+          <li><button type="button" class="job-tile" data-card="13" data-url="https://www.inoco2071.com/" aria-label="工務店のカードを見る"><img src="images/jobs/komuten.webp" alt="" loading="lazy" width="380" height="285"><span>工務店</span></button></li>
+          <li><button type="button" class="job-tile" data-card="14" data-url="https://www.sky-cp.co.jp/" aria-label="運送業のカードを見る"><img src="images/jobs/unso.webp" alt="" loading="lazy" width="380" height="285"><span>運送業</span></button></li>
+          <li><button type="button" class="job-tile" data-card="15" data-url="https://www.automasala.co.jp/" aria-label="自動車のカードを見る"><img src="images/jobs/jidosha.webp" alt="" loading="lazy" width="380" height="285"><span>自動車</span></button></li>
+          <li><button type="button" class="job-tile" data-card="16" data-url="http://www.okaken.jp/" aria-label="水道会社のカードを見る"><img src="images/jobs/suido.webp" alt="" loading="lazy" width="380" height="285"><span>水道会社</span></button></li>
+        </ul>
+        <p class="a-note">※ カードはゲームの中で使うもので、持ち帰りはできません。</p>
+        <p class="a-more"><a class="btn" href="sponsors.html">おしごと一覧で くわしく見る</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="a-org">
+      <div class="container">
+        <p class="kicker">つくっている 人たち</p>
+        <h2 class="section-title">AporTar（アポルター）</h2>
+        <div class="a-org">
+          <img src="images/aportar-logo.webp" alt="AporTar">
+          <div>
+            <p>高槻市・吹田市で、地域のイベントを手伝っているボランティア団体です。今日のブースも、学生スタッフが運営しています。</p>
+            <a class="btn btn-outline" href="organizer.html">主催について くわしく見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
 
     <section class="section" id="after">
       <div class="container">
@@ -97,23 +233,60 @@
         </details>
       </div>
     </section>
+  </main>
 
-    <!-- おしごとの深掘り：カードに載せきれなかった話。はぜさんの材料がとどいたら .deep-item を足す -->
-    <section class="section section-alt" id="deep">
-      <div class="container">
-        <p class="kicker">おしごとの ひみつ</p>
-        <h2 class="section-title">カードに のらなかった おはなし</h2>
-        <div class="deep-wip">
-          <p>じゅんびちゅう です。地元の会社の人に聞いた「おしごとの ひみつ」を、ここに のせていきます。</p>
-          <a class="btn" href="sponsors.html">いまは おしごと図鑑を見る</a>
+  <div class="card-modal" id="card-modal" hidden>
+    <div class="card-modal-box" role="dialog" aria-modal="true" aria-label="職業カード">
+      <button type="button" class="card-modal-close" id="card-modal-close" aria-label="とじる">×</button>
+      <div class="flip" id="modal-flip">
+        <div class="flip-inner">
+          <img class="flip-face flip-front" id="modal-front" src="" alt="カードのおもて">
+          <img class="flip-face flip-back" id="modal-back" src="" alt="カードのうら">
         </div>
       </div>
-    </section>
-  </main>
+      <div class="card-modal-btns">
+        <button type="button" class="btn" id="modal-flip-btn">うらがえす</button>
+        <a class="btn btn-hp" id="modal-hp" href="#" target="_blank" rel="noopener" hidden>会社のホームページ ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ミニゲームのゴール後のポップ（会場用：日程ではなく「目の前のボードへ」） -->
+  <div id="mg-clear" class="mg-clear" hidden>
+    <div id="mg-confetti" class="mg-confetti" aria-hidden="true"></div>
+    <div class="mg-clear-box" role="dialog" aria-modal="true" aria-labelledby="mg-clear-title">
+      <div class="clear-ribbon" aria-hidden="true">GOAL!</div>
+      <img class="clear-kid clear-boy" src="images/board/boy.webp" alt="" aria-hidden="true">
+      <img class="clear-kid clear-girl" src="images/board/girl.webp" alt="" aria-hidden="true">
+      <h2 id="mg-clear-title" class="clear-title">ゴール おめでとう！</h2>
+      <p class="clear-sub">れんしゅう ばっちりだね</p>
+      <div class="clear-stats">
+        <div><span>あつめた カード</span><b><span id="mg-clear-cards">0</span>まい</b></div>
+        <div><span>ポイント</span><b><span id="mg-clear-points">0</span>pt</b></div>
+      </div>
+      <div id="mg-clear-chips" class="clear-chips"></div>
+      <div class="clear-ticket">
+        <p class="clear-ticket-kicker">つぎは 目の前の ボードで！</p>
+        <p class="clear-ticket-date">ほんものは もっと 大きいよ</p>
+        <p class="clear-ticket-place">じゅんばんが きたら、スタッフが せつめいするね。</p>
+      </div>
+      <button type="button" id="mg-clear-close" class="clear-close">けっかを 見る</button>
+    </div>
+  </div>
+
+  <div id="mg-modal" class="mg-modal" hidden>
+    <div class="mg-modal-box" role="dialog" aria-modal="true" aria-labelledby="mg-modal-title">
+      <p id="mg-modal-kind" class="mg-modal-kind"></p>
+      <h2 id="mg-modal-title"></h2>
+      <div id="mg-modal-body"></div>
+      <div id="mg-modal-actions" class="mg-modal-actions"></div>
+    </div>
+  </div>
 
   <footer id="site-footer" class="site-footer"></footer>
   <script src="script.js"></script>
   <script src="game-data.js"></script>
+  <script src="game.js"></script>
   <script src="today.js"></script>
 </body>
 </html>

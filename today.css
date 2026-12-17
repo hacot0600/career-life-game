@@ -79,3 +79,9 @@
 .a-org img { width: 100%; height: auto; }
 .a-org p { margin: 0 0 12px; }
 @media (max-width: 600px) { .a-org { grid-template-columns: 1fr; text-align: center; } .a-org img { width: 120px; margin: 0 auto; } }
+/* こども／おとな 切り替え */
+.today-split a { opacity: 0.55; transform: translateY(0); transition: opacity .15s, transform .15s, box-shadow .15s; }
+.today-split a.is-on { opacity: 1; transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); outline: 3px solid #fff; outline-offset: -7px; }
+.lane-head .container { position: relative; }
+.lane-swap { display: inline-block; margin-top: 10px; padding: 6px 14px; border: 2px solid #fff; border-radius: 999px; color: #fff; font-weight: 800; font-size: 0.9rem; text-decoration: none; }
+.lane[hidden] { display: none; }

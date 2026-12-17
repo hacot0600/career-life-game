@@ -213,3 +213,27 @@
     if (all && window.track) window.track("today_board_done");
   }));
 })();
+
+/* こども／おとな を ボタンで切り替える */
+(function () {
+  var lanes = { kids: document.getElementById("kids"), adults: document.getElementById("adults") };
+  if (!lanes.kids || !lanes.adults) return;
+  function show(name, scroll) {
+    Object.keys(lanes).forEach(function (k) { lanes[k].hidden = k !== name; });
+    document.querySelectorAll(".today-split a[data-lane]").forEach(function (a) {
+      var on = a.getAttribute("data-lane") === name;
+      a.classList.toggle("is-on", on);
+      a.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (scroll) lanes[name].scrollIntoView({ behavior: "smooth", block: "start" });
+    if (window.track) window.track("today_lane_" + name);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-lane]");
+    if (!a) return;
+    e.preventDefault();
+    show(a.getAttribute("data-lane"), true);
+    history.replaceState(null, "", "#" + a.getAttribute("data-lane"));
+  });
+  if (location.hash === "#adults" || /^#a-/.test(location.hash)) show("adults", true);
+})();

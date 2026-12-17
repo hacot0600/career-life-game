@@ -28,15 +28,15 @@
           <li class="sq-red"><b>1</b>ならぶ</li><li class="sq-gold"><b>2</b>スタッフが せつめい</li><li class="sq-green"><b>3</b>親子で あそぶ</li><li class="sq-blue"><b>4</b>カードの 会社を 見る</li>
         </ol>
         <div class="today-split">
-          <a class="split-kid" href="#kids"><img src="images/board/boy.webp" alt=""><span>こどもは<br><b>あそぼう</b></span></a>
-          <a class="split-adult" href="#adults"><img src="images/board/girl.webp" alt=""><span>おとなは<br><b>よんでみて</b></span></a>
+          <a class="split-kid is-on" href="#kids" data-lane="kids" aria-pressed="true"><img src="images/board/boy.webp" alt=""><span>こどもは<br><b>あそぼう</b></span></a>
+          <a class="split-adult" href="#adults" data-lane="adults" aria-pressed="false"><img src="images/board/girl.webp" alt=""><span>おとなは<br><b>よんでみて</b></span></a>
         </div>
       </div>
     </section>
 
     <!-- ============ こども向け ============ -->
     <div class="lane lane-kid" id="kids">
-      <div class="lane-head"><div class="container"><p>こども むけ</p><h2>あそんで まとう</h2></div></div>
+      <div class="lane-head"><div class="container"><p>こども むけ</p><h2>あそんで まとう</h2><a class="lane-swap" href="#adults" data-lane="adults">おとな むけに きりかえる →</a></div></div>
 
     <section class="section section-alt demo kid-block" id="k-demo">
       <div class="container mg-root" id="mg-root" data-mode="demo" data-place="today">
@@ -130,8 +130,8 @@
     </div>
 
     <!-- ============ おとな向け ============ -->
-    <div class="lane lane-adult" id="adults">
-      <div class="lane-head"><div class="container"><p>おとな むけ</p><h2>知ってから あそぶ</h2></div></div>
+    <div class="lane lane-adult" id="adults" hidden>
+      <div class="lane-head"><div class="container"><p>おとな むけ</p><h2>知ってから あそぶ</h2><a class="lane-swap" href="#kids" data-lane="kids">← こども むけに きりかえる</a></div></div>
 
     <section class="section" id="a-about">
       <div class="container">
